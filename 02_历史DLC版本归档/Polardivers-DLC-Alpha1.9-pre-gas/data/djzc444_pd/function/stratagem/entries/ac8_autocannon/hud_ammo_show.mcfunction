@@ -1,1 +1,0 @@
-$title @s actionbar [{text:"[AC-8 机炮 · ",color:"white"},{text:"$(mode)",color:"$(mc)",bold:true},{text:"] ",color:"white"},{text:"弹夹 $(mag)/10",color:"yellow"},{text:" ｜ ",color:"dark_gray"},{text:"备弹 $(res)",color:"gray"},{text:"  (左键切模式 / Shift蹲下换弹)",color:"dark_gray"}]

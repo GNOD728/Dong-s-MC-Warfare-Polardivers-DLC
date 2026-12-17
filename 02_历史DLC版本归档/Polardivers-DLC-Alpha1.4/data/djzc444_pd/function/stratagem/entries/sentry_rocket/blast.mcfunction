@@ -1,4 +1,0 @@
-# 宏函数：火箭哨戒炮烟花弹爆炸伤害 30（3.5 格范围，过滤己方阵营玩家与己方哨戒）。
-$execute if score @s djzc444_pd.team matches 1 if entity @a[scores={djzc444_pd.uid=$(owner)}] as @e[type=!#djzc444_pd:ray_ignore,team=!CT,tag=!pd_sentry_ct,distance=..3.5] unless entity @s[type=player,gamemode=spectator] run damage @s 30 minecraft:explosion by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
-$execute if score @s djzc444_pd.team matches 2 if entity @a[scores={djzc444_pd.uid=$(owner)}] as @e[type=!#djzc444_pd:ray_ignore,team=!T,tag=!pd_sentry_t,distance=..3.5] unless entity @s[type=player,gamemode=spectator] run damage @s 30 minecraft:explosion by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
-$execute if score @s djzc444_pd.team matches 0 as @e[type=!#djzc444_pd:ray_ignore,tag=!pd_rocket_sentry,tag=!pd_sentry,distance=..3.5] unless entity @s[type=player,gamemode=spectator] run damage @s 30 minecraft:explosion

@@ -1,3 +1,0 @@
-scoreboard players reset @s djzc444_pd.dlc
-give @s minecraft:allay_spawn_egg[minecraft:custom_name={text:"标准铁甲假人刷怪蛋 (20 HP)",color:"aqua",italic:false},minecraft:lore=[{text:"右键放置 · 真实玩家 20 HP + 保护5铁甲 · 专测击杀枪数/TTK",color:"gray",italic:false}],minecraft:entity_data={id:"minecraft:husk",Tags:["pd_dummy","pd_dummy_init","pd_dummy_iron20"],NoAI:1b,PersistenceRequired:1b,Silent:1b,IsBaby:0b,CanPickUpLoot:0b,DeathLootTable:"minecraft:empty",CustomNameVisible:1b,attributes:[{id:"minecraft:max_health",base:20.0d},{id:"minecraft:knockback_resistance",base:1.0d}],Health:20.0f}] 1
-tellraw @s [{text:"▌ 测试假人 ",color:"gold"},{text:"已发放「标准铁甲假人刷怪蛋 (20 HP)」，右键任意方块放置。",color:"aqua"}]

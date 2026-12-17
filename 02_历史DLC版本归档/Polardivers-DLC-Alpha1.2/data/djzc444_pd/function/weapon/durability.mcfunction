@@ -1,2 +1,0 @@
-$execute if items entity @s weapon.mainhand *[minecraft:custom_data~{tags:["pd_liberator"]}] run return run item modify entity @s weapon.mainhand {function:"minecraft:set_components",components:{"minecraft:damage":$(damage)}}
-$execute if items entity @s weapon.offhand *[minecraft:custom_data~{tags:["pd_liberator"]}] run item modify entity @s weapon.offhand {function:"minecraft:set_components",components:{"minecraft:damage":$(damage)}}

@@ -1,3 +1,0 @@
-scoreboard players reset @s djzc444_pd.dlc
-give @s minecraft:husk_spawn_egg[minecraft:custom_name={text:"无甲测试假人刷怪蛋 (200 HP)",color:"white",italic:false},minecraft:lore=[{text:"右键放置 · 0 护甲 · 自动加入敌对阵营并播报精确掉血",color:"gray",italic:false}],minecraft:entity_data={id:"minecraft:husk",Tags:["pd_dummy","pd_dummy_init","pd_dummy_none"],NoAI:1b,PersistenceRequired:1b,Silent:1b,IsBaby:0b,CanPickUpLoot:0b,DeathLootTable:"minecraft:empty",CustomNameVisible:1b,attributes:[{id:"minecraft:max_health",base:200.0d},{id:"minecraft:knockback_resistance",base:1.0d}],Health:200.0f}] 1
-tellraw @s [{text:"▌ 测试假人 ",color:"gold"},{text:"已发放「无甲测试假人刷怪蛋 (200 HP)」，右键任意方块放置。",color:"white"}]

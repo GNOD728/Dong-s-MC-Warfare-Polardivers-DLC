@@ -1,1 +1,0 @@
-$title @s actionbar [{text:"[解放者] ",color:"gold",bold:true},{text:"躯$(hp)/550",color:"green"},{text:" ｜ ",color:"dark_gray"},{text:"左臂$(hal)/325·$(al)发",color:"yellow"},{text:" ｜ ",color:"dark_gray"},{text:"右臂$(har)/325·$(ar)发",color:"yellow"},{text:" ｜ ",color:"dark_gray"},{text:"左腿$(hll)/250 右腿$(hlr)/250",color:"aqua"}]
