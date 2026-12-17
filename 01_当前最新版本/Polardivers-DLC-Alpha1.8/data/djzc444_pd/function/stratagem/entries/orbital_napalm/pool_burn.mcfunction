@@ -1,8 +1,0 @@
-# 宏函数：虚拟凝固汽油火海持续灼烧伤害 12（半径 7 格，每 0.5 秒结算，敌我、友军误伤与自伤全部生效）。
-$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=CT] as @e[type=!#djzc444_pd:ray_ignore,team=!CT,distance=..7] unless entity @s[type=player,gamemode=spectator] run damage @s 12 minecraft:on_fire by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
-$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=CT] as @e[type=!#djzc444_pd:ray_ignore,team=CT,distance=..7] unless entity @s[type=player,gamemode=spectator] run damage @s 12 minecraft:on_fire
-$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=T] as @e[type=!#djzc444_pd:ray_ignore,team=!T,distance=..7] unless entity @s[type=player,gamemode=spectator] run damage @s 12 minecraft:on_fire by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
-$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=T] as @e[type=!#djzc444_pd:ray_ignore,team=T,distance=..7] unless entity @s[type=player,gamemode=spectator] run damage @s 12 minecraft:on_fire
-$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=] as @e[type=!#djzc444_pd:ray_ignore,distance=..7] unless entity @s[type=player,gamemode=spectator] unless entity @s[scores={djzc444_pd.uid=$(owner)}] run damage @s 12 minecraft:on_fire by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
-$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=] as @a[scores={djzc444_pd.uid=$(owner)},gamemode=!spectator,distance=..7] run damage @s 12 minecraft:on_fire
-$execute unless entity @a[scores={djzc444_pd.uid=$(owner)}] as @e[type=!#djzc444_pd:ray_ignore,distance=..7] unless entity @s[type=player,gamemode=spectator] run damage @s 12 minecraft:on_fire

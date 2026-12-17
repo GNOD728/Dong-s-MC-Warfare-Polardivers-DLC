@@ -1,3 +1,0 @@
-scoreboard players reset @s djzc444_pd.dlc
-give @s minecraft:bee_spawn_egg[minecraft:custom_name={text:"潜兵轻甲假人刷怪蛋 (200 HP)",color:"yellow",italic:false},minecraft:lore=[{text:"右键放置 · 潜兵轻甲 (EPF 19 · 保护4+5+5+5) · 自动敌对阵营",color:"gray",italic:false}],minecraft:entity_data={id:"minecraft:husk",Tags:["pd_dummy","pd_dummy_init","pd_dummy_light"],NoAI:1b,PersistenceRequired:1b,Silent:1b,IsBaby:0b,CanPickUpLoot:0b,DeathLootTable:"minecraft:empty",CustomNameVisible:1b,attributes:[{id:"minecraft:max_health",base:200.0d},{id:"minecraft:knockback_resistance",base:1.0d}],Health:200.0f}] 1
-tellraw @s [{text:"▌ 测试假人 ",color:"gold"},{text:"已发放「潜兵轻甲假人刷怪蛋 (200 HP)」，右键任意方块放置。",color:"yellow"}]

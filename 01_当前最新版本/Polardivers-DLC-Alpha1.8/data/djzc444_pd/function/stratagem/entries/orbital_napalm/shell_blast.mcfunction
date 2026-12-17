@@ -1,8 +1,0 @@
-# 宏函数：单发轨道凝固汽油弹触地爆炸伤害 40（半径 5 格，敌我、友军误伤与自伤全部生效）。
-$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=CT] as @e[type=!#djzc444_pd:ray_ignore,team=!CT,distance=..5] unless entity @s[type=player,gamemode=spectator] run damage @s 40 minecraft:explosion by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
-$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=CT] as @e[type=!#djzc444_pd:ray_ignore,team=CT,distance=..5] unless entity @s[type=player,gamemode=spectator] run damage @s 40 minecraft:explosion
-$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=T] as @e[type=!#djzc444_pd:ray_ignore,team=!T,distance=..5] unless entity @s[type=player,gamemode=spectator] run damage @s 40 minecraft:explosion by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
-$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=T] as @e[type=!#djzc444_pd:ray_ignore,team=T,distance=..5] unless entity @s[type=player,gamemode=spectator] run damage @s 40 minecraft:explosion
-$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=] as @e[type=!#djzc444_pd:ray_ignore,distance=..5] unless entity @s[type=player,gamemode=spectator] unless entity @s[scores={djzc444_pd.uid=$(owner)}] run damage @s 40 minecraft:explosion by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
-$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=] as @a[scores={djzc444_pd.uid=$(owner)},gamemode=!spectator,distance=..5] run damage @s 40 minecraft:explosion
-$execute unless entity @a[scores={djzc444_pd.uid=$(owner)}] as @e[type=!#djzc444_pd:ray_ignore,distance=..5] unless entity @s[type=player,gamemode=spectator] run damage @s 40 minecraft:explosion

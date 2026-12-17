@@ -1,9 +1,0 @@
-# 宏函数：飞鹰500kg爆炸伤害 80（10×10×4，敌我、友军误伤与自伤全部生效）。
-# 对敌方保留 by $(owner) 归属击杀；对同阵营友军与自身省略 by 以绕过原版冬战队伍 friendlyFire:false 限制。
-$execute positioned ~-5 ~-1 ~-5 if entity @a[scores={djzc444_pd.uid=$(owner)},team=CT] as @e[type=!#djzc444_pd:ray_ignore,team=!CT,dx=10,dy=4,dz=10] unless entity @s[type=player,gamemode=spectator] run damage @s 80 minecraft:explosion by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
-$execute positioned ~-5 ~-1 ~-5 if entity @a[scores={djzc444_pd.uid=$(owner)},team=CT] as @e[type=!#djzc444_pd:ray_ignore,team=CT,dx=10,dy=4,dz=10] unless entity @s[type=player,gamemode=spectator] run damage @s 80 minecraft:explosion
-$execute positioned ~-5 ~-1 ~-5 if entity @a[scores={djzc444_pd.uid=$(owner)},team=T] as @e[type=!#djzc444_pd:ray_ignore,team=!T,dx=10,dy=4,dz=10] unless entity @s[type=player,gamemode=spectator] run damage @s 80 minecraft:explosion by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
-$execute positioned ~-5 ~-1 ~-5 if entity @a[scores={djzc444_pd.uid=$(owner)},team=T] as @e[type=!#djzc444_pd:ray_ignore,team=T,dx=10,dy=4,dz=10] unless entity @s[type=player,gamemode=spectator] run damage @s 80 minecraft:explosion
-$execute positioned ~-5 ~-1 ~-5 if entity @a[scores={djzc444_pd.uid=$(owner)},team=] as @e[type=!#djzc444_pd:ray_ignore,dx=10,dy=4,dz=10] unless entity @s[type=player,gamemode=spectator] unless entity @s[scores={djzc444_pd.uid=$(owner)}] run damage @s 80 minecraft:explosion by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
-$execute positioned ~-5 ~-1 ~-5 if entity @a[scores={djzc444_pd.uid=$(owner)},team=] as @a[scores={djzc444_pd.uid=$(owner)},gamemode=!spectator,dx=10,dy=4,dz=10] run damage @s 80 minecraft:explosion
-$execute positioned ~-5 ~-1 ~-5 unless entity @a[scores={djzc444_pd.uid=$(owner)}] as @e[type=!#djzc444_pd:ray_ignore,dx=10,dy=4,dz=10] unless entity @s[type=player,gamemode=spectator] run damage @s 80 minecraft:explosion
