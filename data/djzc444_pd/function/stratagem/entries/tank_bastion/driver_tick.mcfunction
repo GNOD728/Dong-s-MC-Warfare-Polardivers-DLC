@@ -25,6 +25,10 @@ execute if entity @e[type=horse,tag=pd_bastion_cur,tag=pd_trig_l] run function d
 # 右键：同轴重机枪（箭矢）
 execute if entity @e[type=horse,tag=pd_bastion_cur,tag=pd_trig_r] run function djzc444_pd:stratagem/entries/tank_bastion/fire_mg
 
+# 倒车速度补偿：原版骑马按 S 后退固定乘以 0.25x，动态提升底盘移速使倒车流畅自然（约前进速度的 85%）
+execute if predicate djzc444_pd:input_backward run attribute @e[type=horse,tag=pd_bastion_cur,limit=1] minecraft:movement_speed base set 0.30
+execute unless predicate djzc444_pd:input_backward run attribute @e[type=horse,tag=pd_bastion_cur,limit=1] minecraft:movement_speed base set 0.088
+
 # 空格：发射原版冬季战场「地对空导弹」（6 发备弹）
 execute if predicate djzc444_pd:input_jump run function djzc444_pd:stratagem/entries/tank_bastion/fire_sam
 

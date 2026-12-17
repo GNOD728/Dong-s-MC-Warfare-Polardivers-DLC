@@ -18,9 +18,10 @@ scoreboard players set @e[type=horse,tag=pd_bastion_new,limit=1] djzc444_pd.m_le
 scoreboard players set @e[type=horse,tag=pd_bastion_new,limit=1] djzc444_pd.m_stomp 0
 scoreboard players set @e[type=horse,tag=pd_bastion_new,limit=1] djzc444_pd.orient 0
 
-# 前后车体统一伤害中继受击箱（匹配 12.5×6.0×4.5 巨型车体，800 HP · 甲18 · 韧9，所有伤害实时 1:1 转发至主车体 800 HP 血池）
+# 前中后车体统一伤害中继受击箱（匹配 12.5×6.0×4.5 巨型车体，800 HP · 甲18 · 韧9，所有伤害纯扣血实时转发至主车体 800 HP 血池）
 kill @e[tag=pd_bastion_hb_new]
 summon minecraft:villager ~ ~0.4 ~3.2 {Tags:["pd_bastion_hb","pd_bastion_hb_f","pd_bastion_hb_new"],NoAI:1b,Silent:1b,PersistenceRequired:1b,CanPickUpLoot:0b,DeathLootTable:"minecraft:empty",active_effects:[{id:"minecraft:invisibility",duration:-1,amplifier:0b,show_particles:0b,show_icon:0b}],attributes:[{id:"minecraft:max_health",base:800.0d},{id:"minecraft:scale",base:2.5d},{id:"minecraft:knockback_resistance",base:1.0d},{id:"minecraft:armor",base:18.0d},{id:"minecraft:armor_toughness",base:9.0d}],Health:800.0f}
+summon minecraft:villager ~ ~0.4 ~ {Tags:["pd_bastion_hb","pd_bastion_hb_c","pd_bastion_hb_new"],NoAI:1b,Silent:1b,PersistenceRequired:1b,CanPickUpLoot:0b,DeathLootTable:"minecraft:empty",active_effects:[{id:"minecraft:invisibility",duration:-1,amplifier:0b,show_particles:0b,show_icon:0b}],attributes:[{id:"minecraft:max_health",base:800.0d},{id:"minecraft:scale",base:0.06d},{id:"minecraft:knockback_resistance",base:1.0d},{id:"minecraft:armor",base:18.0d},{id:"minecraft:armor_toughness",base:9.0d}],Health:800.0f}
 summon minecraft:villager ~ ~0.4 ~-3.4 {Tags:["pd_bastion_hb","pd_bastion_hb_r","pd_bastion_hb_new"],NoAI:1b,Silent:1b,PersistenceRequired:1b,CanPickUpLoot:0b,DeathLootTable:"minecraft:empty",active_effects:[{id:"minecraft:invisibility",duration:-1,amplifier:0b,show_particles:0b,show_icon:0b}],attributes:[{id:"minecraft:max_health",base:800.0d},{id:"minecraft:scale",base:2.5d},{id:"minecraft:knockback_resistance",base:1.0d},{id:"minecraft:armor",base:18.0d},{id:"minecraft:armor_toughness",base:9.0d}],Health:800.0f}
 scoreboard players operation @e[type=villager,tag=pd_bastion_hb_new] djzc444_pd.mech_id = #next_mid djzc444_pd.mech_id
 

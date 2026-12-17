@@ -23,6 +23,13 @@ execute as @e[type=interaction,tag=pd_mech_ctrl] if score @s djzc444_pd.mech_id 
 execute if entity @e[type=horse,tag=pd_mech_cur,tag=pd_trig_l] run function djzc444_pd:stratagem/entries/mech_emancipator/fire_left
 execute if entity @e[type=horse,tag=pd_mech_cur,tag=pd_trig_r] run function djzc444_pd:stratagem/entries/mech_emancipator/fire_right
 
+# 倒车速度补偿（兼容双腿/单腿/断腿状态，补偿原版骑马 S 键 0.25x 移速衰减）
+execute if predicate djzc444_pd:input_backward as @e[type=horse,tag=pd_mech_cur,limit=1] if score @s djzc444_pd.m_legs matches 2.. run attribute @s minecraft:movement_speed base set 0.34
+execute unless predicate djzc444_pd:input_backward as @e[type=horse,tag=pd_mech_cur,limit=1] if score @s djzc444_pd.m_legs matches 2.. run attribute @s minecraft:movement_speed base set 0.102
+execute if predicate djzc444_pd:input_backward as @e[type=horse,tag=pd_mech_cur,limit=1] if score @s djzc444_pd.m_legs matches 1 run attribute @s minecraft:movement_speed base set 0.22
+execute unless predicate djzc444_pd:input_backward as @e[type=horse,tag=pd_mech_cur,limit=1] if score @s djzc444_pd.m_legs matches 1 run attribute @s minecraft:movement_speed base set 0.0663
+execute as @e[type=horse,tag=pd_mech_cur,limit=1] if score @s djzc444_pd.m_legs matches ..0 run attribute @s minecraft:movement_speed base set 0.0
+
 # 每 5 tick 刷新驾驶员机甲仪表盘 ActionBar
 execute if score #clock djzc444_pd.tick20 matches 0 run function djzc444_pd:stratagem/entries/mech_emancipator/hud_prep
 execute if score #clock djzc444_pd.tick20 matches 5 run function djzc444_pd:stratagem/entries/mech_emancipator/hud_prep

@@ -58,9 +58,12 @@ function djzc444_pd:stratagem/entries/tank_bastion/sync_hull with storage djzc44
 # 4) 转发前后中继受击箱的任意伤害至主车体 800 HP 血池
 execute as @e[type=villager,tag=pd_bastion_hb] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run function djzc444_pd:stratagem/entries/tank_bastion/relay_hb
 
-# 有人驾驶时解锁 NoAI；无人驾驶时锁定 NoAI 禁止乱跑
+# 有人驾驶时解锁 NoAI 并开启主坐骑 Invulnerable（由前/中/后村民中继箱无损承伤，彻底消除马匹受惊停滞）；无人驾驶时锁定 NoAI 且允许直接受击与无遮挡登车
 execute if entity @s[tag=!pd_bastion_dropping,tag=pd_has_driver] run data modify entity @s NoAI set value 0b
 execute if entity @s[tag=!pd_bastion_dropping,tag=!pd_has_driver] run data modify entity @s NoAI set value 1b
+execute if entity @s[tag=pd_has_driver] run data modify entity @s Invulnerable set value 1b
+execute if entity @s[tag=!pd_has_driver] run data modify entity @s Invulnerable set value 0b
+execute if entity @s[tag=!pd_has_driver] run attribute @s minecraft:movement_speed base set 0.088
 
 # 驱动主驾驶位
 execute on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/tank_bastion/driver_tick

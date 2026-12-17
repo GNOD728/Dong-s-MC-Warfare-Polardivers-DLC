@@ -49,12 +49,22 @@ execute if score #clock djzc444_pd.tick20 matches 5 if entity @s[tag=!pd_ok_ar] 
 execute if score #clock djzc444_pd.tick20 matches 10 if entity @s[tag=!pd_ok_ll] rotated ~ 0 run particle minecraft:lava ^0.8 ^0.5 ^ 0.12 0.12 0.12 0.02 3 force
 execute if score #clock djzc444_pd.tick20 matches 15 if entity @s[tag=!pd_ok_lr] rotated ~ 0 run particle minecraft:lava ^-0.8 ^0.5 ^ 0.12 0.12 0.12 0.02 3 force
 
-# 4) 驾驶员联动：有人驾驶时解锁 NoAI 并激活左右键双机炮；无人驾驶时锁定 NoAI 彻底禁止乱跑
+# 4) 驾驶员联动：有人驾驶时解锁 NoAI 并由躯干中继箱无损承伤（彻底消除马匹受惊停滞）；无人驾驶时锁定 NoAI 且无遮挡登机
 tag @s remove pd_has_pilot
 execute on passengers if entity @s[type=player] run tag @e[type=horse,tag=pd_mech_cur,limit=1] add pd_has_pilot
 execute if entity @s[tag=!pd_mech_dropping,tag=pd_has_pilot] run data modify entity @s NoAI set value 0b
 execute if entity @s[tag=!pd_mech_dropping,tag=!pd_has_pilot] run data modify entity @s NoAI set value 1b
+execute if entity @s[tag=pd_has_pilot] run data modify entity @s Invulnerable set value 1b
+execute if entity @s[tag=!pd_has_pilot] run data modify entity @s Invulnerable set value 0b
+execute if entity @s[tag=pd_has_pilot] positioned ~ ~0.4 ~ as @e[type=villager,tag=pd_mech_hb_body] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
+execute if entity @s[tag=pd_has_pilot] as @e[type=villager,tag=pd_mech_hb_body] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run attribute @s minecraft:scale base set 1.9
+execute if entity @s[tag=!pd_has_pilot] positioned ~ ~0.2 ~ as @e[type=villager,tag=pd_mech_hb_body] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
+execute if entity @s[tag=!pd_has_pilot] as @e[type=villager,tag=pd_mech_hb_body] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run attribute @s minecraft:scale base set 0.06
+execute as @e[type=villager,tag=pd_mech_hb_body] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run function djzc444_pd:stratagem/entries/mech_emancipator/relay_body
 execute on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/mech_emancipator/pilot_tick
+execute if entity @s[tag=!pd_has_pilot] if score @s djzc444_pd.m_legs matches 2.. run attribute @s minecraft:movement_speed base set 0.102
+execute if entity @s[tag=!pd_has_pilot] if score @s djzc444_pd.m_legs matches 1 run attribute @s minecraft:movement_speed base set 0.0663
+execute if entity @s[tag=!pd_has_pilot] if score @s djzc444_pd.m_legs matches ..0 run attribute @s minecraft:movement_speed base set 0.0
 execute if entity @s[tag=!pd_has_pilot] positioned ~ ~6.0 ~ as @e[type=interaction,tag=pd_mech_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 
 # 5) 行走践踏伤害：仅有人驾驶且真实移动时，对脚下 3.2 格内非驾驶员实体造成 25 点穿盾伤害（敌我不分）
