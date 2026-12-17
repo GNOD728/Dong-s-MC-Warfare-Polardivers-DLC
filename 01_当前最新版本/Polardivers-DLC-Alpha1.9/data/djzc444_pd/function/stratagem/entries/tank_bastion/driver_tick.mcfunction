@@ -1,5 +1,5 @@
-# 堡垒驾驶员每 tick 驱动（@s = 驾驶员玩家）
-# 左键 = 120mm 反坦克主炮（无炮手时由驾驶员沿车头正前方发射）；右键 = 同轴重机枪（始终可由驾驶员射击）
+# 堡垒主驾驶每 tick 驱动（@s = 主驾驶玩家）
+# 左键 = 120mm 反坦克主炮 ｜ 右键 = 同轴重机枪（箭矢） ｜ 空格 = 原版冬战地对空导弹（6发）
 tag @s add pd_bastion_crew_cur
 tag @s add pd_in_mech
 effect give @s minecraft:resistance 1 4 true
@@ -19,14 +19,16 @@ execute as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_
 execute as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction run tag @e[type=horse,tag=pd_bastion_cur,limit=1] add pd_trig_r
 execute as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction run data remove entity @s interaction
 
-# 左键：无炮手时发射 120mm 主炮（沿车体正前方）；有炮手时提示主炮由炮手接管
-execute if entity @e[type=horse,tag=pd_bastion_cur,tag=pd_trig_l,tag=!pd_has_gunner] run function djzc444_pd:stratagem/entries/tank_bastion/fire_main_driver
-execute if entity @e[type=horse,tag=pd_bastion_cur,tag=pd_trig_l,tag=pd_has_gunner] run title @s actionbar {text:"[堡垒] 炮手已就位 · 主炮由炮手左键控制（你可右键同轴机枪）",color:"yellow"}
+# 左键：120mm 反坦克主炮
+execute if entity @e[type=horse,tag=pd_bastion_cur,tag=pd_trig_l] run function djzc444_pd:stratagem/entries/tank_bastion/fire_main_driver
 
-# 右键：同轴重机枪（5发/s，12伤/发）
+# 右键：同轴重机枪（箭矢）
 execute if entity @e[type=horse,tag=pd_bastion_cur,tag=pd_trig_r] run function djzc444_pd:stratagem/entries/tank_bastion/fire_mg
 
-# 每 5 tick 刷新驾驶员 HUD
+# 空格：发射原版冬季战场「地对空导弹」（6 发备弹）
+execute if predicate djzc444_pd:input_jump run function djzc444_pd:stratagem/entries/tank_bastion/fire_sam
+
+# 每 5 tick 刷新主驾驶 HUD
 execute if score #clock djzc444_pd.tick20 matches 0 run function djzc444_pd:stratagem/entries/tank_bastion/hud_prep
 execute if score #clock djzc444_pd.tick20 matches 5 run function djzc444_pd:stratagem/entries/tank_bastion/hud_prep
 execute if score #clock djzc444_pd.tick20 matches 10 run function djzc444_pd:stratagem/entries/tank_bastion/hud_prep

@@ -53,7 +53,7 @@ execute if score @s djzc444_pd.dlc matches 32 run give @s minecraft:golden_carro
 execute if score @s djzc444_pd.dlc matches 32 run function djzc444_pd:weapon/give_caller
 
 # 33: 堡垒坦克歼击车
-execute if score @s djzc444_pd.dlc matches 33 run give @s minecraft:snowball[minecraft:item_model="minecraft:lapis_lazuli",minecraft:custom_name={text:"堡垒坦克歼击车",color:"aqua",italic:false},minecraft:lore=[{text:"右键远投 · 鹈鹕号空投堡垒 (800HP甲18韧9 · 左键120mm主炮/右键机枪 · 支持双人炮手)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_bastion"]}] 1
+execute if score @s djzc444_pd.dlc matches 33 run give @s minecraft:snowball[minecraft:item_model="minecraft:lapis_lazuli",minecraft:custom_name={text:"堡垒坦克歼击车",color:"aqua",italic:false},minecraft:lore=[{text:"右键远投 · 3人堡垒 (800HP甲18韧9 · 左主炮/右箭矢机枪/空格防空导弹6发 · 双副驾空格探头)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_bastion"]}] 1
 
 playsound minecraft:entity.item.pickup player @s ~ ~ ~ 0.8 1.2
 scoreboard players reset @s djzc444_pd.dlc

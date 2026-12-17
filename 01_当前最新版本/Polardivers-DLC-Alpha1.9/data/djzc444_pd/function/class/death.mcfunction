@@ -4,6 +4,7 @@ tag @s remove pd_editing
 tag @s remove pd_amr_scope
 scoreboard players set @s djzc444_pd.drop_invul 0
 attribute @s minecraft:fall_damage_multiplier base set 1.0
+attribute @s minecraft:jump_strength base set 0.42
 scoreboard players set @s djzc444_pd.lib_burst -1
 scoreboard players set @s djzc444_pd.amr_ammo 0
 scoreboard players set @s djzc444_pd.amr_cd 0

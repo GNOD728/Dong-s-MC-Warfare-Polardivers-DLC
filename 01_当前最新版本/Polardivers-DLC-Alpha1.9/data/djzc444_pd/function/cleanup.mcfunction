@@ -2,6 +2,7 @@ function djzc444_pd:stratagem/cleanup
 kill @e[type=husk,tag=pd_dummy]
 tag @a remove pd_dropping
 execute as @a run attribute @s minecraft:fall_damage_multiplier base set 1.0
+execute as @a run attribute @s minecraft:jump_strength base set 0.42
 tag @a remove pd_editing
 tag @a remove pd_dive_locked
 scoreboard players reset * djzc444_pd.ui

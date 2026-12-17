@@ -11,6 +11,7 @@ scoreboard players operation @s djzc444_pd.ac_res -= #load djzc444_pd.calc
 
 scoreboard players set @s djzc444_pd.ac_rld 0
 tag @s remove pd_ac_reloading
+attribute @s minecraft:jump_strength base set 0.42
 playsound minecraft:block.piston.contract player @s ~ ~ ~ 0.8 1.5
 playsound minecraft:entity.experience_orb.pickup player @s ~ ~ ~ 0.5 1.5
 function djzc444_pd:stratagem/entries/ac8_autocannon/hud_ammo

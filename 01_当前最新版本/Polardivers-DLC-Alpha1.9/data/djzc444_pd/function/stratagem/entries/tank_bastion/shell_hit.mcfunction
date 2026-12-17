@@ -9,7 +9,7 @@ execute store result storage djzc444_pd:stratagem combat.owner int 1 run scorebo
 
 # 1) 直击目标判定（最近 1 个命中目标）
 tag @e[tag=pd_b_direct] remove pd_b_direct
-execute positioned ~ ~-0.8 ~ as @e[type=!#djzc444_pd:ray_ignore,tag=!pd_bastion_gseat,distance=..2.2,sort=nearest,limit=1] unless entity @s[type=player,gamemode=spectator] unless score @s djzc444_pd.mech_id = #sh_mid djzc444_pd.mech_id run tag @s add pd_b_direct
+execute positioned ~ ~-0.8 ~ as @e[type=!#djzc444_pd:ray_ignore,tag=!pd_bastion_sub,distance=..2.2,sort=nearest,limit=1] unless entity @s[type=player,gamemode=spectator] unless score @s djzc444_pd.mech_id = #sh_mid djzc444_pd.mech_id run tag @s add pd_b_direct
 execute as @e[tag=pd_b_direct,limit=1] run function djzc444_pd:stratagem/api/check_heavy
 execute as @e[tag=pd_b_direct,limit=1] run function djzc444_pd:stratagem/entries/tank_bastion/shell_direct with storage djzc444_pd:stratagem combat
 

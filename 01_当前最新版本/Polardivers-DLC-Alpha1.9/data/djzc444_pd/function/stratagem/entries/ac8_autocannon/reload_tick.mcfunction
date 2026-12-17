@@ -14,9 +14,9 @@ execute if score @s djzc444_pd.ac_rld matches 0 run scoreboard players set @s dj
 execute if entity @s[tag=!pd_ac_reloading] run playsound minecraft:block.iron_trapdoor.open player @s ~ ~ ~ 0.8 1.2
 tag @s add pd_ac_reloading
 
-# 换弹期间强行施加缓慢 VII + 禁跳定身
+# 换弹期间强行施加缓慢 VII + 属性禁跳定身（禁止使用 jump_boost 128 以免 1.21.11 跳上天）
 effect give @s minecraft:slowness 1 6 true
-effect give @s minecraft:jump_boost 1 128 true
+attribute @s minecraft:jump_strength base set 0.0
 scoreboard players remove @s djzc444_pd.ac_rld 1
 execute if score @s djzc444_pd.ac_rld matches 25 run playsound minecraft:block.iron_trapdoor.close player @s ~ ~ ~ 0.8 1.4
 
