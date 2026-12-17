@@ -9,9 +9,9 @@ scoreboard players remove @s[scores={djzc444_pd.m_stomp=1..}] djzc444_pd.m_stomp
 # 兜底确保主体马、双副驾坐骑与前后中继受击箱始终完全隐身，且马鞍绝对无法取下
 effect give @s minecraft:invisibility 5 0 true
 execute as @e[type=villager,tag=pd_bastion_hb] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run effect give @s minecraft:invisibility 5 0 true
-execute as @e[type=horse,tag=pd_bastion_sub] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run effect give @s minecraft:invisibility 5 0 true
+execute as @e[type=mule,tag=pd_bastion_sub] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run effect give @s minecraft:invisibility 5 0 true
 execute unless items entity @s saddle minecraft:saddle run item replace entity @s saddle with minecraft:saddle[minecraft:equippable={slot:"saddle"},minecraft:enchantments={"minecraft:binding_curse":1},minecraft:custom_data={tags:["pd_bastion_saddle"]}]
-execute as @e[type=horse,tag=pd_bastion_sub] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id unless items entity @s saddle minecraft:saddle run item replace entity @s saddle with minecraft:saddle[minecraft:equippable={slot:"saddle"},minecraft:enchantments={"minecraft:binding_curse":1},minecraft:custom_data={tags:["pd_bastion_saddle"]}]
+execute as @e[type=mule,tag=pd_bastion_sub] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id unless items entity @s saddle minecraft:saddle run item replace entity @s saddle with minecraft:saddle[minecraft:equippable={slot:"saddle"},minecraft:enchantments={"minecraft:binding_curse":1},minecraft:custom_data={tags:["pd_bastion_saddle"]}]
 clear @a minecraft:saddle[minecraft:custom_data={tags:["pd_bastion_saddle"]}]
 
 # 0) 离地 6 格垂直空投阶段
@@ -25,10 +25,10 @@ scoreboard players set #b_crew djzc444_pd.calc 0
 execute on passengers if entity @s[type=player] run tag @e[type=horse,tag=pd_bastion_cur,limit=1] add pd_has_driver
 execute if entity @s[tag=pd_has_driver] run scoreboard players add #b_crew djzc444_pd.calc 1
 
-execute as @e[type=horse,tag=pd_bastion_sub_l] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] run scoreboard players add #b_crew djzc444_pd.calc 1
-execute as @e[type=horse,tag=pd_bastion_sub_r] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] run scoreboard players add #b_crew djzc444_pd.calc 1
-execute as @e[type=horse,tag=pd_bastion_sub_l] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/tank_bastion/sub_l_tick
-execute as @e[type=horse,tag=pd_bastion_sub_r] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/tank_bastion/sub_r_tick
+execute as @e[type=mule,tag=pd_bastion_sub_l] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] run scoreboard players add #b_crew djzc444_pd.calc 1
+execute as @e[type=mule,tag=pd_bastion_sub_r] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] run scoreboard players add #b_crew djzc444_pd.calc 1
+execute as @e[type=mule,tag=pd_bastion_sub_l] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/tank_bastion/sub_l_tick
+execute as @e[type=mule,tag=pd_bastion_sub_r] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/tank_bastion/sub_r_tick
 
 # 2) 重型履带慢速水平转向阻尼（上限 2.5°/tick = 50°/秒）
 execute if entity @s[tag=pd_has_driver,tag=!pd_bastion_dropping] store result score #tgt_yaw djzc444_pd.calc run data get entity @s Rotation[0] 10

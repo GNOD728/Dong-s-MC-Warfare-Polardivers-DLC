@@ -26,14 +26,14 @@ scoreboard players operation @e[type=villager,tag=pd_bastion_hb_new] djzc444_pd.
 
 # 左右双副驾驶位（参考潜兵原著后置战斗室两侧乘员舱：默认缩回舱内无敌，按住空格探出头自由攻击且可受击）
 kill @e[tag=pd_bastion_sub_new]
-summon minecraft:horse ~1.6 ~ ~-2.6 {Tags:["pd_bastion_sub","pd_bastion_sub_l","pd_bastion_sub_new"],Tame:1b,NoAI:1b,Invulnerable:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",active_effects:[{id:"minecraft:invisibility",duration:-1,amplifier:0b,show_particles:0b,show_icon:0b}],equipment:{saddle:{id:"minecraft:saddle",count:1,components:{"minecraft:equippable":{slot:"saddle"},"minecraft:enchantments":{"minecraft:binding_curse":1},"minecraft:custom_data":{tags:["pd_bastion_saddle"]}}}},attributes:[{id:"minecraft:scale",base:1.65d},{id:"minecraft:movement_speed",base:0.0d},{id:"minecraft:jump_strength",base:0.0d}]}
-summon minecraft:horse ~-1.6 ~ ~-2.6 {Tags:["pd_bastion_sub","pd_bastion_sub_r","pd_bastion_sub_new"],Tame:1b,NoAI:1b,Invulnerable:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",active_effects:[{id:"minecraft:invisibility",duration:-1,amplifier:0b,show_particles:0b,show_icon:0b}],equipment:{saddle:{id:"minecraft:saddle",count:1,components:{"minecraft:equippable":{slot:"saddle"},"minecraft:enchantments":{"minecraft:binding_curse":1},"minecraft:custom_data":{tags:["pd_bastion_saddle"]}}}},attributes:[{id:"minecraft:scale",base:1.65d},{id:"minecraft:movement_speed",base:0.0d},{id:"minecraft:jump_strength",base:0.0d}]}
-scoreboard players operation @e[type=horse,tag=pd_bastion_sub_new] djzc444_pd.mech_id = #next_mid djzc444_pd.mech_id
+summon minecraft:mule ~1.6 ~ ~-2.6 {Tags:["pd_bastion_sub","pd_bastion_sub_l","pd_bastion_sub_new"],Tame:1b,NoAI:1b,Invulnerable:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",active_effects:[{id:"minecraft:invisibility",duration:-1,amplifier:0b,show_particles:0b,show_icon:0b}],equipment:{saddle:{id:"minecraft:saddle",count:1,components:{"minecraft:equippable":{slot:"saddle"},"minecraft:enchantments":{"minecraft:binding_curse":1},"minecraft:custom_data":{tags:["pd_bastion_saddle"]}}}},attributes:[{id:"minecraft:scale",base:1.65d},{id:"minecraft:movement_speed",base:0.0d},{id:"minecraft:jump_strength",base:0.0d}]}
+summon minecraft:mule ~-1.6 ~ ~-2.6 {Tags:["pd_bastion_sub","pd_bastion_sub_r","pd_bastion_sub_new"],Tame:1b,NoAI:1b,Invulnerable:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",active_effects:[{id:"minecraft:invisibility",duration:-1,amplifier:0b,show_particles:0b,show_icon:0b}],equipment:{saddle:{id:"minecraft:saddle",count:1,components:{"minecraft:equippable":{slot:"saddle"},"minecraft:enchantments":{"minecraft:binding_curse":1},"minecraft:custom_data":{tags:["pd_bastion_saddle"]}}}},attributes:[{id:"minecraft:scale",base:1.65d},{id:"minecraft:movement_speed",base:0.0d},{id:"minecraft:jump_strength",base:0.0d}]}
+scoreboard players operation @e[type=mule,tag=pd_bastion_sub_new] djzc444_pd.mech_id = #next_mid djzc444_pd.mech_id
 
 # 加入无碰撞且开启友伤的 pd_mech_nocol 队
 team join pd_mech_nocol @e[type=horse,tag=pd_bastion_new,limit=1]
 team join pd_mech_nocol @e[type=villager,tag=pd_bastion_hb_new]
-team join pd_mech_nocol @e[type=horse,tag=pd_bastion_sub_new]
+team join pd_mech_nocol @e[type=mule,tag=pd_bastion_sub_new]
 
 # 生成 GPT-6.3-Astra 135 部件高精堡垒 3D 模型
 kill @e[tag=pd_bastion_part_new]
@@ -56,7 +56,7 @@ scoreboard players operation @e[type=interaction,tag=pd_bastion_ctrl_new,limit=1
 tag @e[type=interaction,tag=pd_bastion_ctrl_new] remove pd_bastion_ctrl_new
 
 tag @e[type=villager,tag=pd_bastion_hb_new] remove pd_bastion_hb_new
-tag @e[type=horse,tag=pd_bastion_sub_new] remove pd_bastion_sub_new
+tag @e[type=mule,tag=pd_bastion_sub_new] remove pd_bastion_sub_new
 tag @e[type=horse,tag=pd_bastion_new] remove pd_bastion_new
 
 playsound minecraft:block.piston.extend master @a[distance=..48] ~ ~ ~ 1.0 0.6

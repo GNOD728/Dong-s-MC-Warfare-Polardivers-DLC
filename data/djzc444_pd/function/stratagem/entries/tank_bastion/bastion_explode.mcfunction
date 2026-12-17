@@ -6,7 +6,7 @@ playsound minecraft:entity.generic.explode master @a[distance=..80] ~ ~ ~ 2.0 0.
 title @a[distance=..28] actionbar {text:"✖ 堡垒坦克歼击车已被摧毁殉爆！",color:"red",bold:true}
 
 execute as @e[type=villager,tag=pd_bastion_hb] if score @s djzc444_pd.mech_id = #chk_mid djzc444_pd.mech_id run kill @s
-execute as @e[type=horse,tag=pd_bastion_sub] if score @s djzc444_pd.mech_id = #chk_mid djzc444_pd.mech_id run kill @s
+execute as @e[tag=pd_bastion_sub] if score @s djzc444_pd.mech_id = #chk_mid djzc444_pd.mech_id run kill @s
 execute as @e[type=block_display,tag=pd_bastion_part] if score @s djzc444_pd.mech_id = #chk_mid djzc444_pd.mech_id run kill @s
 execute as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #chk_mid djzc444_pd.mech_id run kill @s
 execute as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #chk_mid djzc444_pd.mech_id run kill @s
