@@ -7,8 +7,8 @@
 
 ## 1. 生命周期入口
 在 `data/minecraft/tags/function/` 注册：
-- `load.json` → `djzc444_pd:load`（初始化计分板、战备注册表、无碰撞载具队 `pd_mech_nocol` 与 HUD 代次）
-- `tick.json` → `djzc444_pd:tick`（每 tick 驱动触发器、武器、空降无敌、战备、载具与假人）
+- `load.json` → `djzc444_pd:load`（初始化计分板、战备注册表、无碰撞载具队 `pd_mech_nocol`、HUD 代次与数据包加载顺序探针 `#order_chk`）
+- `tick.json` → `djzc444_pd:tick`（每 tick 驱动双层宿主 UI 挂载 `dialog/host_sync`、触发器、武器、空降无敌、战备、载具与假人）
 
 ---
 
@@ -71,5 +71,6 @@
 ## 5. 与冬季战场本体的联动契约
 1. **防化服兼容**：毒气地雷与矛枪持续伤害使用 `minecraft:magic`（受 `#minecraft:witch_resistant_to` 与 `djzc444:chemical_protection` 原生免疫），Debuff（`nausea`/`blindness`/`slowness`）由宿主 `lib_chemical_protection` 自动清除。
 2. **导弹锁定与防空兼容**：外骨骼与堡垒挂载 `pd_mech_lock`（`Tags:["GF"]` + `OnGround:1b` + 同步 `CT/T` 阵营）支持宿主 `djzc666` 反坦克导弹锁定；堡垒主驾按空格直接召唤原版 `CT_GA`/`T_GA` 地对空导弹。
-3. **大目标射线兼容**：通过 `data/djzc555/tags/entity_type/tall_target.json`（`replace: false`）追加 `minecraft:horse` 与 `minecraft:villager`，使原版冬战射线枪械支持全高度命中机甲与堡垒。
-4. **对局清理联动**：监控宿主 `game djzc.gameflow` 变化，对局切换时自动调用 `djzc444_pd:cleanup` 清理全部部署物、地雷、载具并恢复玩家属性。
+3. **大目标射线兼容与副驾防自碰**：通过 `data/djzc555/tags/entity_type/tall_target.json`（`replace: false`）追加 `minecraft:horse` 与 `minecraft:villager`，使原版冬战射线枪械支持全高度命中机甲与堡垒；堡垒双副驾座（`pd_bastion_sub_l/r`）独立采用 `minecraft:mule` 并加入 `#djzc444_pd:ray_ignore`，确保副驾探头射击原版/DLC 任意武器均不会误碰自身隐形坐骑。
+4. **双层自适应界面挂载（加载顺序免疫）**：同时提供 `data/djzc444/` 转发覆盖与 `djzc444_pd:dialog/host_sync` tick 级前置接管（统一调用 `djzc444_pd:dialog/open_{user,op,choose,tp}_dialog`），即使玩家在存档中后装/更新冬战主包导致主包排在 DLC 之后，成员用书、管理用书、选兵与高空空降依然 100% 正常可用，并由 `djzc444_pd:dlc/check_order` 自动给出加载顺序提示。
+5. **对局清理联动**：监控宿主 `game djzc.gameflow` 变化，对局切换时自动调用 `djzc444_pd:cleanup` 清理全部部署物、地雷、载具并恢复玩家属性。

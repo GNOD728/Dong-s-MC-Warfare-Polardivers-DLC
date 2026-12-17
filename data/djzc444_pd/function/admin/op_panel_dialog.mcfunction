@@ -8,12 +8,12 @@ $dialog show @s {\
  actions:[\
   {label:{text:"启用极地潜兵 DLC",color:"gold",bold:true},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 1"}},\
   {label:{text:"关闭极地潜兵 DLC",color:"red"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 2"}},\
-  {label:{text:"快速获取潜兵战备/装备 (Debug)",color:"aqua",bold:true},tooltip:{text:"仅 Debug 模式可用：一键直接领取全部 11 项战备与潜兵标配装备，无需搓招",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 20"}},\
+  {label:{text:"快速获取潜兵战备/装备 (Debug)",color:"aqua",bold:true},tooltip:{text:"仅 Debug 模式可用：一键直接领取全部 12 项战备与潜兵标配装备，无需搓招",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 20"}},\
   {label:{text:"一键领取潜兵标配 (Debug)",color:"gold"},tooltip:{text:"仅 Debug 模式可用：一键补齐解放者+4治疗针+32金胡萝卜+呼叫器",color:"gold"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 32"}},\
   {label:{text:"数值测试假人刷怪蛋面板",color:"yellow",bold:true},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 6"}},\
   {label:{text:"清除全部测试假人",color:"red"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 12"}},\
   {label:{text:"一键清理所有载具",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 15"}},\
   {label:{text:"一键清理所有炮台与地雷",color:"green"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 16"}},\
   {label:{text:"一键清理炮台+载具",color:"red",bold:true},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 17"}},\
-  {label:{text:"返回冬战管理用书",color:"gray"},action:{type:"run_command",command:"function djzc444:dialog/op_dialog"}}\
+  {label:{text:"返回冬战管理用书",color:"gray"},action:{type:"run_command",command:"function djzc444_pd:dialog/open_op_dialog"}}\
  ]}

@@ -79,7 +79,7 @@
             "color":"aqua",\
             "click_event": {\
                 "action": "run_command",\
-                "command":"function djzc444:dialog/op_dialog"\
+                "command":"function djzc444_pd:dialog/open_op_dialog"\
             }\
         }\
     ]\

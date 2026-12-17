@@ -35,6 +35,7 @@
 2. 将解压后包含 `pack.mcmeta` 和 `data/` 的文件夹（或直接将 Release ZIP）放入你的冬季战场世界存档目录：
    `<你的世界存档>/datapacks/`
 3. 进入游戏执行 `/reload`，在管理员用书或聊天栏运行 `/function djzc444_pd:dlc/menu` 启用 DLC。
+   > **加载顺序说明**：若你在已有存档中**后放入/替换了新的冬战本体数据包文件夹**，Minecraft 默认会将新文件夹排在最后（最高优先级）。本 DLC 已内置 `host_sync` 双层挂载确保所有书本菜单与战备照常可用；如需同时同步 ESC 快捷菜单，可执行 `/datapack disable "file/<本DLC包名>"` 后再执行 `/datapack enable "file/<本DLC包名>" last`。
 
 ### 方式二：Git 克隆源码（推荐开发者 / 测试服使用）
 ```bash

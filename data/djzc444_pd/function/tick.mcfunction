@@ -1,3 +1,5 @@
+execute if score #order_chk djzc444_pd.dlc matches 1 run function djzc444_pd:dlc/check_order
+function djzc444_pd:dialog/host_sync
 execute as @a[scores={djzc444_pd.dlc=1}] run function djzc444_pd:dlc/enable
 execute as @a[scores={djzc444_pd.dlc=2}] run function djzc444_pd:dlc/disable
 execute as @a[scores={djzc444_pd.dlc=3}] run function djzc444_pd:dlc/menu
