@@ -1,0 +1,5 @@
+give @s minecraft:warped_fungus_on_a_stick[minecraft:item_model="minecraft:fishing_rod",minecraft:custom_name=[{text:"AR-23 ",color:"gold",italic:false},{text:"解放者突击步枪",color:"yellow",italic:false}],minecraft:lore=[{text:"右键高速直射 (400发) · 左键突进飞扑 (伤害吸收 II)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_liberator"]},minecraft:enchantments={"minecraft:lunge":2},minecraft:piercing_weapon={},minecraft:minimum_attack_charge=0.8f,minecraft:unbreakable={}]
+scoreboard players set @s djzc444_pd.lib_ammo 400
+scoreboard players set @s djzc444_pd.lib_cd 0
+scoreboard players set @s djzc444_pd.lib_burst -1
+scoreboard players set @s djzc444_pd.dive_cd 0

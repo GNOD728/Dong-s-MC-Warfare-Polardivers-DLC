@@ -1,0 +1,19 @@
+{
+    "entity.piglin.admiring_item": {
+        "sounds": [
+          {
+            "name": "mob/piglin/admire1",
+            "volume": 0.8
+          }
+        ],
+        "subtitle": "subtitles.entity.piglin.admiring_item"
+      },
+      "item.chorus_fruit.teleport": {
+        "sounds": [
+          "mob/endermen/portal",
+          "mob/endermen/portal2",
+          "mob/endermen/portal3"
+        ],
+        "subtitle": "subtitles.item.chorus_fruit.teleport"
+      }
+}

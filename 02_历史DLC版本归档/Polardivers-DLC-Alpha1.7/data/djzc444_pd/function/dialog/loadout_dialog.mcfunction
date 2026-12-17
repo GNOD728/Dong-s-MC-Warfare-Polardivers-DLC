@@ -1,0 +1,21 @@
+$dialog show @s {\
+ type:"multi_action",pause:false,columns:3,title:[{text:"▌ 极地潜兵 ",color:"gold",bold:true},{text:"作战整备 · Alpha 1.7",color:"dark_gray"}],\
+ body:[{type:"plain_message",width:460,contents:[{text:"护甲 ",color:"gold"},{text:"$(armor)  ｜  ",color:"yellow"},{text:"① ",color:"gray"},{text:"$(s1)  ",color:"$(c1)"},{text:"② ",color:"gray"},{text:"$(s2)  ",color:"$(c2)"},{text:"③ ",color:"gray"},{text:"$(s3)",color:"$(c3)"}]},\
+ {type:"plain_message",width:460,contents:{text:"3 个战备槽完全自由搭配（可纯红、一蓝二绿等任意组合，点击顺次填入空槽）",color:"gray"}},\
+ {type:"plain_message",width:460,contents:{text:"标配：AR-23 解放者 (400发·左键飞扑抗性II/4.5sCD) · 治疗针 ×4 (恢复X+吸收I) · 金胡萝卜 ×32",color:"yellow"}},\
+ {type:"plain_message",width:460,contents:[{text:"红(进攻)：",color:"red"},{text:"飞鹰500kg ↑→↓↓↓ / 飞鹰空袭 ↑→↓→ / 轨道凝固汽油弹 →→↓←→↑",color:"red"}]},\
+ {type:"plain_message",width:460,contents:[{text:"绿(防御)：",color:"green"},{text:"哨戒机枪 ↓↑→→↑ / 火箭哨戒炮 ↓↑→→←",color:"green"}]},\
+ {type:"plain_message",width:460,contents:[{text:"蓝(支援)：",color:"aqua"},{text:"爆裂铳 ↓←↓↑→↓ / 反器材步枪 ↓←→↑↓",color:"aqua"}]}],\
+ actions:[\
+ {label:{text:"轻甲 (+20%移速)",color:"gold"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 1"}},\
+ {label:{text:"中甲 (常速)",color:"gold"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 2"}},\
+ {label:{text:"重甲 (-15%移速)",color:"gold"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 3"}},\
+ {label:{text:"飞鹰500kg",color:"red"},tooltip:{text:"↑→↓↓↓ · 10×10×4 范围 80 伤 · 2发/60s冷却",color:"red"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 11"}},\
+ {label:{text:"哨戒机枪",color:"green"},tooltip:{text:"↓↑→→↑ · 120 RPM 直射 12 伤 · 60 HP / 90s冷却",color:"green"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 13"}},\
+ {label:{text:"爆裂铳",color:"aqua"},tooltip:{text:"↓←↓↑→↓ · 12发母弹 60 伤 + 12破片 · 75s冷却",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 15"}},\
+ {label:{text:"飞鹰空袭",color:"red"},tooltip:{text:"↑→↓→ · 20×12×6 横扫连爆 45 伤 · 3发/45s冷却",color:"red"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 12"}},\
+ {label:{text:"火箭哨戒炮",color:"green"},tooltip:{text:"↓↑→→← · 60 RPM 烟花火箭 30 伤 · 90 HP / 120s冷却",color:"green"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 14"}},\
+ {label:{text:"反器材步枪",color:"aqua"},tooltip:{text:"↓←→↑↓ · 25发 400格穿盾 20伤(下界合金45伤) 下蹲开镜 · 75s冷却",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 16"}},\
+ {label:{text:"轨道凝固汽油弹",color:"red"},tooltip:{text:"→→↓←→↑ · 半径15格 15秒15发斜坠轰炸(40伤) + 10秒半径7格虚拟火海(12伤/0.5s) · 165s冷却",color:"red"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 17"}},\
+ {label:{text:"一键清空所有战备",color:"gray"},tooltip:{text:"一次性清空全部 3 个战备槽位",color:"gray"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 10"}},\
+ {label:{text:"确认部署",color:"gold",bold:true},action:{type:"run_command",command:"trigger djzc444_pd.ui set 99"}}]}

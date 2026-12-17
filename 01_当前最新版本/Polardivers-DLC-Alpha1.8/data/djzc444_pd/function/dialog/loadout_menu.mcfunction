@@ -1,0 +1,38 @@
+scoreboard players reset @s djzc444_pd.ui
+scoreboard players enable @s djzc444_pd.ui
+data modify storage djzc444_pd:ui menu set value {armor:"未选择",s1:"空",c1:"dark_gray",s2:"空",c2:"dark_gray",s3:"空",c3:"dark_gray"}
+execute if entity @s[tag=pd_pick_light] run data modify storage djzc444_pd:ui menu.armor set value "轻甲·+20%移速"
+execute if entity @s[tag=pd_pick_medium] run data modify storage djzc444_pd:ui menu.armor set value "中甲·常速"
+execute if entity @s[tag=pd_pick_heavy] run data modify storage djzc444_pd:ui menu.armor set value "重甲·-15%移速"
+
+# 槽 1
+execute if score @s djzc444_pd.pick_r matches 1 run data modify storage djzc444_pd:ui menu merge value {s1:"飞鹰500kg",c1:"red"}
+execute if score @s djzc444_pd.pick_r matches 2 run data modify storage djzc444_pd:ui menu merge value {s1:"飞鹰空袭",c1:"red"}
+execute if score @s djzc444_pd.pick_r matches 3 run data modify storage djzc444_pd:ui menu merge value {s1:"哨戒机枪",c1:"green"}
+execute if score @s djzc444_pd.pick_r matches 4 run data modify storage djzc444_pd:ui menu merge value {s1:"火箭哨戒炮",c1:"green"}
+execute if score @s djzc444_pd.pick_r matches 5 run data modify storage djzc444_pd:ui menu merge value {s1:"爆裂铳",c1:"aqua"}
+execute if score @s djzc444_pd.pick_r matches 6 run data modify storage djzc444_pd:ui menu merge value {s1:"反器材步枪",c1:"aqua"}
+execute if score @s djzc444_pd.pick_r matches 7 run data modify storage djzc444_pd:ui menu merge value {s1:"轨道凝固汽油弹",c1:"red"}
+execute if score @s djzc444_pd.pick_r matches 8 run data modify storage djzc444_pd:ui menu merge value {s1:"解放者外骨骼",c1:"aqua"}
+
+# 槽 2
+execute if score @s djzc444_pd.pick_g matches 1 run data modify storage djzc444_pd:ui menu merge value {s2:"飞鹰500kg",c2:"red"}
+execute if score @s djzc444_pd.pick_g matches 2 run data modify storage djzc444_pd:ui menu merge value {s2:"飞鹰空袭",c2:"red"}
+execute if score @s djzc444_pd.pick_g matches 3 run data modify storage djzc444_pd:ui menu merge value {s2:"哨戒机枪",c2:"green"}
+execute if score @s djzc444_pd.pick_g matches 4 run data modify storage djzc444_pd:ui menu merge value {s2:"火箭哨戒炮",c2:"green"}
+execute if score @s djzc444_pd.pick_g matches 5 run data modify storage djzc444_pd:ui menu merge value {s2:"爆裂铳",c2:"aqua"}
+execute if score @s djzc444_pd.pick_g matches 6 run data modify storage djzc444_pd:ui menu merge value {s2:"反器材步枪",c2:"aqua"}
+execute if score @s djzc444_pd.pick_g matches 7 run data modify storage djzc444_pd:ui menu merge value {s2:"轨道凝固汽油弹",c2:"red"}
+execute if score @s djzc444_pd.pick_g matches 8 run data modify storage djzc444_pd:ui menu merge value {s2:"解放者外骨骼",c2:"aqua"}
+
+# 槽 3
+execute if score @s djzc444_pd.pick_b matches 1 run data modify storage djzc444_pd:ui menu merge value {s3:"飞鹰500kg",c3:"red"}
+execute if score @s djzc444_pd.pick_b matches 2 run data modify storage djzc444_pd:ui menu merge value {s3:"飞鹰空袭",c3:"red"}
+execute if score @s djzc444_pd.pick_b matches 3 run data modify storage djzc444_pd:ui menu merge value {s3:"哨戒机枪",c3:"green"}
+execute if score @s djzc444_pd.pick_b matches 4 run data modify storage djzc444_pd:ui menu merge value {s3:"火箭哨戒炮",c3:"green"}
+execute if score @s djzc444_pd.pick_b matches 5 run data modify storage djzc444_pd:ui menu merge value {s3:"爆裂铳",c3:"aqua"}
+execute if score @s djzc444_pd.pick_b matches 6 run data modify storage djzc444_pd:ui menu merge value {s3:"反器材步枪",c3:"aqua"}
+execute if score @s djzc444_pd.pick_b matches 7 run data modify storage djzc444_pd:ui menu merge value {s3:"轨道凝固汽油弹",c3:"red"}
+execute if score @s djzc444_pd.pick_b matches 8 run data modify storage djzc444_pd:ui menu merge value {s3:"解放者外骨骼",c3:"aqua"}
+
+function djzc444_pd:dialog/loadout_dialog with storage djzc444_pd:ui menu

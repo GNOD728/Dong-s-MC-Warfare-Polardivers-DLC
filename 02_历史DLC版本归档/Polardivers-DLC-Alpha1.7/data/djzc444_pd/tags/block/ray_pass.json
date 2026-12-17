@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:air",
+    "#minecraft:replaceable",
+    "#minecraft:flowers",
+    "minecraft:water",
+    "minecraft:snow",
+    "minecraft:fire"
+  ]
+}

@@ -1,0 +1,8 @@
+# 宏函数：FLAK 高射空爆范围伤（半径 6 格，22 点爆炸伤，友伤与自伤全部开启）。
+$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=CT] as @e[type=!#djzc444_pd:ray_ignore,team=!CT,distance=..6] unless entity @s[type=player,gamemode=spectator] run damage @s 22 minecraft:explosion by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
+$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=CT] as @e[type=!#djzc444_pd:ray_ignore,team=CT,distance=..6] unless entity @s[type=player,gamemode=spectator] run damage @s 22 minecraft:explosion
+$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=T] as @e[type=!#djzc444_pd:ray_ignore,team=!T,distance=..6] unless entity @s[type=player,gamemode=spectator] run damage @s 22 minecraft:explosion by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
+$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=T] as @e[type=!#djzc444_pd:ray_ignore,team=T,distance=..6] unless entity @s[type=player,gamemode=spectator] run damage @s 22 minecraft:explosion
+$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=] as @e[type=!#djzc444_pd:ray_ignore,distance=..6] unless entity @s[type=player,gamemode=spectator] unless entity @s[scores={djzc444_pd.uid=$(owner)}] run damage @s 22 minecraft:explosion by @a[scores={djzc444_pd.uid=$(owner)},limit=1]
+$execute if entity @a[scores={djzc444_pd.uid=$(owner)},team=] as @a[scores={djzc444_pd.uid=$(owner)},gamemode=!spectator,distance=..6] run damage @s 22 minecraft:explosion
+$execute unless entity @a[scores={djzc444_pd.uid=$(owner)}] as @e[type=!#djzc444_pd:ray_ignore,distance=..6] unless entity @s[type=player,gamemode=spectator] run damage @s 22 minecraft:explosion

@@ -1,0 +1,64 @@
+scoreboard players reset @s djzc444_pd.ui
+execute if entity @s[tag=!pd_pick_light,tag=!pd_pick_medium,tag=!pd_pick_heavy] run tellraw @s {text:"请先选择护甲，战备槽可以留空。",color:"gold"}
+execute if entity @s[tag=!pd_pick_light,tag=!pd_pick_medium,tag=!pd_pick_heavy] run return run function djzc444_pd:dialog/loadout_menu
+tag @s remove pd_editing
+clear @s
+tag @s remove GF
+tag @s remove AF
+tag @s remove bzb
+tag @s remove fkb
+tag @s remove ggne
+tag @s remove jjs
+tag @s remove jzb
+tag @s remove ltjd
+tag @s remove scj
+tag @s remove yqb
+tag @s add GF
+tag @s add pd_diver
+execute if entity @s[tag=pd_pick_light] run scoreboard players set @s djzc444_pd.armor 1
+execute if entity @s[tag=pd_pick_medium] run scoreboard players set @s djzc444_pd.armor 2
+execute if entity @s[tag=pd_pick_heavy] run scoreboard players set @s djzc444_pd.armor 3
+function djzc444_pd:class/armor
+function djzc444:game/lib_armor_sync
+
+# 写入 3 个自由战备槽（slot_r=槽1, slot_g=槽2, slot_b=槽3，值 0..6）
+scoreboard players operation @s djzc444_pd.slot_r = @s djzc444_pd.pick_r
+scoreboard players operation @s djzc444_pd.slot_g = @s djzc444_pd.pick_g
+scoreboard players operation @s djzc444_pd.slot_b = @s djzc444_pd.pick_b
+
+tag @s remove pd_pick_light
+tag @s remove pd_pick_medium
+tag @s remove pd_pick_heavy
+
+# 首次初始化 6 件战备的独立冷却与充能次数（后续死亡/重选兵种继承冷却）
+scoreboard players add @s djzc444_pd.cd_1 0
+scoreboard players add @s djzc444_pd.cd_2 0
+scoreboard players add @s djzc444_pd.cd_3 0
+scoreboard players add @s djzc444_pd.cd_4 0
+scoreboard players add @s djzc444_pd.cd_5 0
+scoreboard players add @s djzc444_pd.cd_6 0
+scoreboard players add @s djzc444_pd.cd_7 0
+scoreboard players add @s djzc444_pd.cd_8 0
+execute unless score @s djzc444_pd.u_1 matches 0.. run scoreboard players set @s djzc444_pd.u_1 2
+execute unless score @s djzc444_pd.u_2 matches 0.. run scoreboard players set @s djzc444_pd.u_2 3
+execute unless score @s djzc444_pd.u_8 matches 0.. run scoreboard players set @s djzc444_pd.u_8 3
+
+scoreboard players set @s djzc444_pd.lib_cd 0
+scoreboard players set @s djzc444_pd.amr_ammo 0
+scoreboard players set @s djzc444_pd.amr_cd 0
+scoreboard players set @s djzc444_pd.rclick 0
+scoreboard players set @s djzc444_pd.death 0
+scoreboard players set @s djzc444_pd.seq_len 0
+scoreboard players set @s djzc444_pd.seq_code 0
+scoreboard players set @s djzc444_pd.in_lock 0
+scoreboard players set @s djzc444_pd.drop_invul 0
+tag @s remove pd_dropping
+tag @s remove pd_amr_scope
+function djzc444_pd:weapon/give_liberator
+function djzc444_pd:weapon/give_stim
+give @s minecraft:golden_carrot 32
+function djzc444_pd:weapon/give_caller
+function djzc444:weapon/books_all
+function djzc444_pd:stratagem/hud/ensure
+function djzc444_pd:stratagem/hud/refresh
+tellraw @s {text:"▌ 极地潜兵已整备，请选择传送点。",color:"gold"}

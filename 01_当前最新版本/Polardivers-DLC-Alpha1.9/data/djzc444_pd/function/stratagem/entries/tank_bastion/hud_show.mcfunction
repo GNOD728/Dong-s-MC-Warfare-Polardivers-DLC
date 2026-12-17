@@ -1,0 +1,1 @@
+$title @s actionbar [{text:"[堡垒·$(role)] ",color:"gold",bold:true},{text:"装甲$(hp)/800",color:"green"},{text:" ｜ ",color:"dark_gray"},{text:"120mm主炮(左键) $(am)/25 [",color:"aqua"},{text:"$(rld)",color:"$(rc)"},{text:"]",color:"aqua"},{text:" ｜ ",color:"dark_gray"},{text:"同轴机枪(右键) $(mg)/400",color:"yellow"}]

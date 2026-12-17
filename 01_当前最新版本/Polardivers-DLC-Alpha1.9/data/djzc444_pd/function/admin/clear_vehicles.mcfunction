@@ -1,0 +1,18 @@
+# 管理员一键清理：所有载具（解放者外骨骼 + 堡垒坦克歼击车 + 鹈鹕号 + 机炮/主炮弹）
+scoreboard players reset @s djzc444_pd.dlc
+kill @e[type=marker,tag=pd_pelican]
+kill @e[type=block_display,tag=pd_pelican_part]
+kill @e[type=horse,tag=pd_mech]
+kill @e[type=villager,tag=pd_mech_hb]
+kill @e[type=block_display,tag=pd_mech_part]
+kill @e[type=horse,tag=pd_bastion]
+kill @e[type=villager,tag=pd_bastion_hb]
+kill @e[type=horse,tag=pd_bastion_gseat]
+kill @e[type=block_display,tag=pd_bastion_part]
+kill @e[type=interaction,tag=pd_bastion_ctrl]
+kill @e[type=interaction,tag=pd_bastion_gctrl]
+kill @e[type=marker,tag=pd_b_shell]
+kill @e[type=armor_stand,tag=pd_mech_lock]
+kill @e[type=interaction,tag=pd_mech_ctrl]
+kill @e[type=marker,tag=pd_mech_ac]
+tellraw @a [{text:"▌ 极地潜兵 ",color:"gold"},{text:"管理员已一键清理场上所有载具。",color:"yellow"}]

@@ -1,0 +1,1 @@
+give @s minecraft:stick[minecraft:item_model="minecraft:torch",minecraft:custom_name={text:"潜兵治疗针",color:"gold",italic:false},minecraft:custom_data={tags:["pd_stim"]},minecraft:consumable={consume_seconds:0.5f,animation:"drink",has_consume_particles:false,on_consume_effects:[{type:"minecraft:apply_effects",effects:[{id:"minecraft:regeneration",amplifier:9,duration:80}]}]}] 4

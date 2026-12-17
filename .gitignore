@@ -1,0 +1,30 @@
+# === Minecraft 世界大存档与原版上游仓库 ===
+01_当前最新版本/冬季战场1.0.7.1-1213/
+03_原版冬战与旧归档/
+
+# === 嵌套独立 Git 子仓库（避免主仓报 embedded git repo 警告）===
+02_历史DLC版本归档/Polardivers-upload/
+04_极地潜兵材质与素材/03_新版迁移草稿/新版极地潜兵_迁移草稿/
+
+# === 压缩包与大二进制备份 ===
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.mca
+*.mcc
+level.dat
+level.dat_old
+session.lock
+
+# === 本地工具、临时与系统文件 ===
+.agents/
+tools/
+.dsh-bridge-probe.txt
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.log
