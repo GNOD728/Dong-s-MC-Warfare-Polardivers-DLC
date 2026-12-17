@@ -1,5 +1,12 @@
 scoreboard players reset @s djzc444_pd.dlc
+execute if score #enabled djzc444_pd.dlc matches 1 run tellraw @s [{text:"▌ 极地潜兵 ",color:"gold",bold:true},{text:"DLC 当前已处于「启用」状态（成员用书 → 选择兵种 → 极地潜兵）",color:"yellow"}]
+execute if score #enabled djzc444_pd.dlc matches 1 run playsound minecraft:ui.button.click master @s ~ ~ ~ 0.6 1.2
 execute if score #enabled djzc444_pd.dlc matches 1 run return 0
 scoreboard players reset * djzc444_pd.rclick
 scoreboard players set #enabled djzc444_pd.dlc 1
-tellraw @a {text:"▌ 已切换至极地潜兵 DLC",color:"gold"}
+tellraw @a {text:"════════════════════════════════════════",color:"gold"}
+tellraw @a [{text:"  ★ ",color:"yellow",bold:true},{text:"极地潜兵 DLC (Alpha 1.9) 已启用！",color:"gold",bold:true}]
+tellraw @a [{text:"  ▶ ",color:"aqua"},{text:"打开「成员用书」→「选择兵种」→「极地潜兵」即可整备出击",color:"white"}]
+tellraw @a {text:"════════════════════════════════════════",color:"gold"}
+title @a actionbar [{text:"★ ",color:"yellow",bold:true},{text:"极地潜兵 DLC 已启用！",color:"gold",bold:true}]
+playsound minecraft:ui.toast.challenge_complete master @a ~ ~ ~ 0.65 1.1

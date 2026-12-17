@@ -1,6 +1,6 @@
 $dialog show @s {\
  type:"multi_action",pause:false,columns:3,title:[{text:"▌ 极地潜兵 ",color:"gold",bold:true},{text:"作战整备 · Alpha 1.9",color:"dark_gray"}],\
- body:[{type:"plain_message",width:460,contents:[{text:"护甲 ",color:"gold"},{text:"$(armor)  ｜  ",color:"yellow"},{text:"① ",color:"gray"},{text:"$(s1)  ",color:"$(c1)"},{text:"② ",color:"gray"},{text:"$(s2)  ",color:"$(c2)"},{text:"③ ",color:"gray"},{text:"$(s3)",color:"$(c3)"}]},\
+ body:[{type:"plain_message",width:460,contents:[{text:"剩余时间：",color:"gray"},{text:"$(minute)分$(second)秒  ｜  ",color:"aqua"},{text:"护甲 ",color:"gold"},{text:"$(armor)  ｜  ",color:"yellow"},{text:"① ",color:"gray"},{text:"$(s1)  ",color:"$(c1)"},{text:"② ",color:"gray"},{text:"$(s2)  ",color:"$(c2)"},{text:"③ ",color:"gray"},{text:"$(s3)",color:"$(c3)"}]},\
  {type:"plain_message",width:460,contents:{text:"3 个战备槽完全自由搭配（可纯红、一蓝二绿等任意组合，点击顺次填入空槽）",color:"gray"}},\
  {type:"plain_message",width:460,contents:{text:"标配：AR-23 解放者 (400发·左键飞扑抗性II/2.5sCD) · 治疗针 ×4 (恢复X+吸收I) · 金胡萝卜 ×32",color:"yellow"}},\
  {type:"plain_message",width:460,contents:[{text:"红(进攻)：",color:"red"},{text:"飞鹰500kg ↑→↓↓↓ / 飞鹰空袭 ↑→↓→ / 轨道凝固汽油弹 →→↓←→↑",color:"red"}]},\

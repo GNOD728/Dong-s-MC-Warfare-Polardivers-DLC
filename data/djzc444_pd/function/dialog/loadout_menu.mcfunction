@@ -1,6 +1,8 @@
 scoreboard players reset @s djzc444_pd.ui
 scoreboard players enable @s djzc444_pd.ui
-data modify storage djzc444_pd:ui menu set value {armor:"未选择",s1:"空",c1:"dark_gray",s2:"空",c2:"dark_gray",s3:"空",c3:"dark_gray"}
+data modify storage djzc444_pd:ui menu set value {armor:"未选择",s1:"空",c1:"dark_gray",s2:"空",c2:"dark_gray",s3:"空",c3:"dark_gray",minute:0,second:0}
+execute store result storage djzc444_pd:ui menu.minute int 1 run scoreboard players get 分 djzc.time
+execute store result storage djzc444_pd:ui menu.second int 1 run scoreboard players get 秒 djzc.time
 execute if entity @s[tag=pd_pick_light] run data modify storage djzc444_pd:ui menu.armor set value "轻甲·+20%移速"
 execute if entity @s[tag=pd_pick_medium] run data modify storage djzc444_pd:ui menu.armor set value "中甲·常速"
 execute if entity @s[tag=pd_pick_heavy] run data modify storage djzc444_pd:ui menu.armor set value "重甲·-15%移速"
