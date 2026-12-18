@@ -3,13 +3,17 @@
 execute if score @s djzc444_pd.m_cdr matches 1.. run return 0
 execute if score @s djzc444_pd.m_ar matches ..0 run return 0
 
+tag @e[tag=pd_frv_cand] remove pd_frv_cand
 tag @e[tag=pd_frv_target] remove pd_frv_target
-execute if score @s djzc444_pd.team matches 1 at @s run tag @e[type=player,team=T,gamemode=!spectator,distance=..70,sort=nearest,limit=1] add pd_frv_target
-execute if score @s djzc444_pd.team matches 2 at @s run tag @e[type=player,team=CT,gamemode=!spectator,distance=..70,sort=nearest,limit=1] add pd_frv_target
-# 仅索敌地表/高差 -12..+24 格内且非本队阵营的敌对生物（防止对脚下深处洞穴怪或同队假人空射）
-execute unless entity @e[tag=pd_frv_target] if score @s djzc444_pd.team matches 1 at @s positioned ~-70 ~-12 ~-70 run tag @e[type=#djzc444_pd:sentry_hostile,dx=140,dy=36,dz=140,team=!CT,sort=nearest,limit=1] add pd_frv_target
-execute unless entity @e[tag=pd_frv_target] if score @s djzc444_pd.team matches 2 at @s positioned ~-70 ~-12 ~-70 run tag @e[type=#djzc444_pd:sentry_hostile,dx=140,dy=36,dz=140,team=!T,sort=nearest,limit=1] add pd_frv_target
-execute unless entity @e[tag=pd_frv_target] unless score @s djzc444_pd.team matches 1..2 at @s positioned ~-70 ~-12 ~-70 run tag @e[type=#djzc444_pd:sentry_hostile,dx=140,dy=36,dz=140,sort=nearest,limit=1] add pd_frv_target
+# 1) 收集 70 格内全部合法目标（敌方玩家 + 地表高差 -12..+24 格内非本队敌对生物）
+execute if score @s djzc444_pd.team matches 1 at @s run tag @e[type=player,team=T,gamemode=!spectator,distance=..70] add pd_frv_cand
+execute if score @s djzc444_pd.team matches 2 at @s run tag @e[type=player,team=CT,gamemode=!spectator,distance=..70] add pd_frv_cand
+execute if score @s djzc444_pd.team matches 1 at @s positioned ~-70 ~-12 ~-70 run tag @e[type=#djzc444_pd:sentry_hostile,dx=140,dy=36,dz=140,team=!CT] add pd_frv_cand
+execute if score @s djzc444_pd.team matches 2 at @s positioned ~-70 ~-12 ~-70 run tag @e[type=#djzc444_pd:sentry_hostile,dx=140,dy=36,dz=140,team=!T] add pd_frv_cand
+execute unless score @s djzc444_pd.team matches 1..2 at @s positioned ~-70 ~-12 ~-70 run tag @e[type=#djzc444_pd:sentry_hostile,dx=140,dy=36,dz=140] add pd_frv_cand
+# 2) 严格以车身坐标为圆心按真实距离排序，先打最近的敌人
+execute at @s run tag @e[tag=pd_frv_cand,distance=..70,sort=nearest,limit=1] add pd_frv_target
+tag @e[tag=pd_frv_cand] remove pd_frv_cand
 execute unless entity @e[tag=pd_frv_target] run return 0
 
 # 炮塔平滑转向目标（单条原子 tp facing，零抽搐）
