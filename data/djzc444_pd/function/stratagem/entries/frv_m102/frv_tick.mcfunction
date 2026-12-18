@@ -5,7 +5,8 @@ scoreboard players remove @s[scores={djzc444_pd.m_cdl=1..}] djzc444_pd.m_cdl 1
 scoreboard players remove @s[scores={djzc444_pd.m_cdr=1..}] djzc444_pd.m_cdr 1
 scoreboard players remove @s[scores={djzc444_pd.m_stomp=1..}] djzc444_pd.m_stomp 1
 
-# 兜底永久隐身 + 马鞍不可取下
+# 兜底永久隐身 + 3 格越野翻越高度 + 马鞍不可取下
+attribute @s minecraft:step_height base set 3.1
 effect give @s minecraft:invisibility 5 0 true
 execute as @e[type=villager,tag=pd_frv_hb] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run effect give @s minecraft:invisibility 5 0 true
 execute as @e[type=mule,tag=pd_frv_sub] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run effect give @s minecraft:invisibility 5 0 true
