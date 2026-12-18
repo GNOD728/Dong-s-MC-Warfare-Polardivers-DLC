@@ -8,7 +8,7 @@ execute anchored eyes run particle minecraft:smoke ^ ^-0.08 ^0.9 0.03 0.03 0.03 
 
 tag @s add pd_shooter
 scoreboard players set #steps djzc444_pd.amr_cd 400
-execute anchored eyes positioned ^ ^ ^0.8 run function djzc444_pd:stratagem/entries/apw1_amr/ray
+execute anchored eyes positioned ^ ^ ^0.8 anchored feet run function djzc444_pd:stratagem/entries/apw1_amr/ray
 tag @s remove pd_shooter
 
 execute unless score @s djzc444_pd.seq_len matches 1.. unless score debug djzc.option matches 1 run title @s actionbar [{text:"APW-1 反器材步枪 ",color:"aqua"},{text:"[",color:"white"},{score:{name:"@s",objective:"djzc444_pd.amr_ammo"},color:"yellow"},{text:"/25]",color:"white"}]

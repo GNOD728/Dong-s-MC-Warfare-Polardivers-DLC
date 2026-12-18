@@ -39,7 +39,7 @@ execute if entity @s[tag=!pd_p2_peek] rotated ~ 0 positioned ^1.05 ^ ^-0.95 as @
 execute if entity @s[tag=pd_p2_peek] rotated ~ 0 positioned ^1.75 ^0.55 ^-0.95 as @e[type=mule,tag=pd_frv_p2] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute if entity @s[tag=!pd_p3_peek] rotated ~ 0 positioned ^-1.05 ^ ^-0.95 as @e[type=mule,tag=pd_frv_p3] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute if entity @s[tag=pd_p3_peek] rotated ~ 0 positioned ^-1.75 ^0.55 ^-0.95 as @e[type=mule,tag=pd_frv_p3] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
-execute rotated ~ 0 positioned ^ ^1.15 ^-1.95 as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
+execute rotated ~ 0 positioned ^ ^2.10 ^-1.85 as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute rotated ~ 0 positioned ^ ^0.4 ^1.8 as @e[type=villager,tag=pd_frv_hb_f] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute rotated ~ 0 positioned ^ ^0.4 ^-1.4 as @e[type=villager,tag=pd_frv_hb_r] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute positioned ~ ~1.8 ~ as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~

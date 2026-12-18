@@ -11,5 +11,5 @@ tag @s add pd_hmg_shooter
 scoreboard players set #hmg_steps djzc444_pd.calc 120
 execute anchored eyes positioned ^ ^ ^1.2 run particle minecraft:flame ~ ~ ~ 0.08 0.08 0.08 0.03 4 force
 execute anchored eyes positioned ^ ^ ^1.2 run playsound minecraft:entity.firework_rocket.blast master @a[distance=..64] ~ ~ ~ 0.9 0.72
-execute anchored eyes positioned ^ ^ ^1.2 run function djzc444_pd:stratagem/entries/frv_m102/hmg_ray
+execute anchored eyes positioned ^ ^ ^1.2 anchored feet run function djzc444_pd:stratagem/entries/frv_m102/hmg_ray
 tag @s remove pd_hmg_shooter
