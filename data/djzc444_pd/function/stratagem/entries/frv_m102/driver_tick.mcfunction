@@ -1,5 +1,5 @@
 # M-102 主驾驶位每 tick 驱动（@s = 主驾驶玩家）
-# 车厢内 40% 减伤（抗性 II）；按 S 自动补偿倒车速度；按空格鸣笛
+# 车厢内 40% 减伤（抗性 II）；状态切换式倒车速度补偿（平时 0 次 attribute 写入，彻底不抽搐）；空格鸣笛
 tag @s add pd_frv_crew_cur
 effect give @s minecraft:resistance 1 1 true
 
@@ -7,9 +7,11 @@ scoreboard players operation @e[type=horse,tag=pd_frv_cur,limit=1] djzc444_pd.ow
 execute if entity @s[team=CT] as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join CT @s
 execute if entity @s[team=T] as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join T @s
 
-# 高速 20 m/s 前进（0.475）+ 倒车速度补偿（1.425 × 0.25 ≈ 15 m/s）
-execute if predicate djzc444_pd:input_backward run attribute @e[type=horse,tag=pd_frv_cur,limit=1] minecraft:movement_speed base set 1.425
-execute unless predicate djzc444_pd:input_backward run attribute @e[type=horse,tag=pd_frv_cur,limit=1] minecraft:movement_speed base set 0.475
+# 仅在按下/松开 S 键切换挡位瞬间改一次 movement_speed（20 m/s 前进 / ~15 m/s 倒车）
+execute if predicate djzc444_pd:input_backward as @e[type=horse,tag=pd_frv_cur,tag=!pd_frv_rev,limit=1] run attribute @s minecraft:movement_speed base set 1.425
+execute if predicate djzc444_pd:input_backward run tag @e[type=horse,tag=pd_frv_cur,limit=1] add pd_frv_rev
+execute unless predicate djzc444_pd:input_backward as @e[type=horse,tag=pd_frv_cur,tag=pd_frv_rev,limit=1] run attribute @s minecraft:movement_speed base set 0.475
+execute unless predicate djzc444_pd:input_backward run tag @e[type=horse,tag=pd_frv_cur,limit=1] remove pd_frv_rev
 
 # 空格鸣笛（15 tick 间隔）
 execute if predicate djzc444_pd:input_jump if score @e[type=horse,tag=pd_frv_cur,limit=1] djzc444_pd.m_cdl matches 0 run playsound minecraft:item.goat_horn.sound.1 master @a[distance=..48] ~ ~1.5 ~ 0.8 0.75
