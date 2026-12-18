@@ -31,7 +31,9 @@ execute as @e[type=mule,tag=pd_frv_p1] if score @s djzc444_pd.mech_id = #cur_mid
 execute as @e[type=mule,tag=pd_frv_p2] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/pass_p2_tick
 execute as @e[type=mule,tag=pd_frv_p3] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/pass_p3_tick
 
-# 2) 同步 71 部件 3D 模型、4 个副座（含探头位移）、前/后中继受击箱与导弹锁定信标
+# 2) 同步 122 部件 3D 模型（teleport_duration:2 消除 20 m/s 高速行驶抽搐）、4 个副座（含探头位移）、前/后中继受击箱与导弹锁定信标
+execute as @e[type=block_display,tag=pd_frv_part,tag=!pd_frv_td2] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run data modify entity @s teleport_duration set value 2
+tag @e[type=block_display,tag=pd_frv_part,tag=!pd_frv_td2] add pd_frv_td2
 execute rotated ~ 0 as @e[type=block_display,tag=pd_frv_part] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute if entity @s[tag=!pd_p1_peek] rotated ~ 0 positioned ^-1.05 ^ ^0.45 as @e[type=mule,tag=pd_frv_p1] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute if entity @s[tag=pd_p1_peek] rotated ~ 0 positioned ^-1.75 ^0.55 ^0.45 as @e[type=mule,tag=pd_frv_p1] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
