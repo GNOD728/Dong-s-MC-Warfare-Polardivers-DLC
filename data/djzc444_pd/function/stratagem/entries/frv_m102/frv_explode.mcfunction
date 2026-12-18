@@ -8,5 +8,6 @@ title @a[distance=..24] actionbar {text:"✖ M-102 快速侦察载具已被摧�
 execute as @e[type=villager,tag=pd_frv_hb] if score @s djzc444_pd.mech_id = #chk_mid djzc444_pd.mech_id run kill @s
 execute as @e[tag=pd_frv_sub] if score @s djzc444_pd.mech_id = #chk_mid djzc444_pd.mech_id run kill @s
 execute as @e[type=block_display,tag=pd_frv_part] if score @s djzc444_pd.mech_id = #chk_mid djzc444_pd.mech_id run kill @s
+execute as @e[type=block_display,tag=pd_frv_turret] if score @s djzc444_pd.mech_id = #chk_mid djzc444_pd.mech_id run kill @s
 execute as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #chk_mid djzc444_pd.mech_id run kill @s
 execute as @e[type=interaction,tag=pd_frv_gctrl] if score @s djzc444_pd.mech_id = #chk_mid djzc444_pd.mech_id run kill @s

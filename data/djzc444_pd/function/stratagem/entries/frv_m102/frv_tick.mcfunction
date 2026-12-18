@@ -60,6 +60,7 @@ execute if entity @s[tag=!pd_has_driver] run attribute @s minecraft:movement_spe
 # 驱动主驾驶位与车尾机枪手位（在炮手座坐标同步之后驱动，确保捕获体零偏移）
 execute as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/gunner_tick
 execute on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/driver_tick
+execute if entity @s[tag=!pd_has_gunner] rotated ~ 0 positioned ^ ^3.38 ^-1.10 as @e[type=block_display,tag=pd_frv_turret] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute if entity @s[tag=!pd_has_gunner] positioned ~ ~6.0 ~ as @e[type=interaction,tag=pd_frv_gctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 
 # 5) 高速撞击伤害（仅有人驾驶且移动时，对车头 2.8 格内非乘员实体造成 20 穿盾撞击伤害）

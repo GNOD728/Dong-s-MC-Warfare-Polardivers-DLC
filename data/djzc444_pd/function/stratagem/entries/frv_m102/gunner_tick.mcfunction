@@ -4,13 +4,16 @@ tag @e[type=horse,tag=pd_frv_cur,limit=1] add pd_has_gunner
 scoreboard players add #f_crew djzc444_pd.calc 1
 effect give @s minecraft:resistance 1 0 true
 
-# 捕获体同步至炮手视眼前方 1.5 格（1.1×1.1，与机甲/堡垒一致，避免视角落入碰撞箱内部）
+# 车尾 MG-206 机枪炮塔随炮手视角 360° 实时转动
+execute at @e[type=horse,tag=pd_frv_cur,limit=1] rotated ~ 0 positioned ^ ^3.38 ^-1.10 rotated as @s as @e[type=block_display,tag=pd_frv_turret] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
+
+# 捕获体同步至炮手视眼前方 1.5 格（右键连发开火）
 execute anchored eyes positioned ^ ^ ^1.5 as @e[type=interaction,tag=pd_frv_gctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~-0.55 ~
 
 tag @e[type=horse,tag=pd_frv_cur,limit=1] remove pd_trig_hmg
-execute as @e[type=interaction,tag=pd_frv_gctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s attack run tag @e[type=horse,tag=pd_frv_cur,limit=1] add pd_trig_hmg
-execute as @e[type=interaction,tag=pd_frv_gctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s attack run data remove entity @s attack
+execute as @e[type=interaction,tag=pd_frv_gctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction run tag @e[type=horse,tag=pd_frv_cur,limit=1] add pd_trig_hmg
 execute as @e[type=interaction,tag=pd_frv_gctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction run data remove entity @s interaction
+execute as @e[type=interaction,tag=pd_frv_gctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s attack run data remove entity @s attack
 
 execute if entity @e[type=horse,tag=pd_frv_cur,tag=pd_trig_hmg] run function djzc444_pd:stratagem/entries/frv_m102/fire_hmg
 
