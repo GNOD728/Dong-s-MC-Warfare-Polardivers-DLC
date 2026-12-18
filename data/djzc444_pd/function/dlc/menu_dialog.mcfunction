@@ -1,6 +1,6 @@
 $dialog show @s {\
  type:"multi_action",pause:false,columns:2,\
- title:[{text:"▌ 极地潜兵 ",color:"gold",bold:true},{text:"Alpha 1.9",color:"dark_gray"}],\
+ title:[{text:"▌ 极地潜兵 ",color:"gold",bold:true},{text:"1.0.7.1-1219-Alpha1.9",color:"dark_gray"}],\
  body:[\
   {type:"plain_message",width:380,contents:[{text:"当前模式：",color:"yellow"},{text:"$(state)",color:"$(sc)",bold:true},{text:"   ｜   重载欢迎提示：",color:"gray"},{text:"$(prompt)",color:"$(pc)"}]},\
   {type:"plain_message",width:380,contents:{text:"关闭提醒后，仍可随时在「冬战成员用书」右下角或「冬战管理用书」中开关 DLC。",color:"gray"}}\

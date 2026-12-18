@@ -30,7 +30,7 @@ scoreboard objectives add djzc444_pd.hp_prev dummy
 scoreboard objectives add djzc444_pd.hp_max dummy
 scoreboard players add #enabled djzc444_pd.dlc 0
 scoreboard players add #next_uid djzc444_pd.uid 0
-tellraw @a [{text:"▌ 极地潜兵  ",color:"gold"},{text:"Alpha 1.9 已加载 · 已接入冬季战场官方 API（扩展模式下生效）",color:"yellow"}]
+tellraw @a [{text:"▌ 极地潜兵  ",color:"gold"},{text:"1.0.7.1-1219-Alpha1.9 已加载 · 已接入冬季战场官方 API（扩展模式下生效）",color:"yellow"}]
 execute as @a[tag=!pd_no_prompt] run function djzc444_pd:dlc/menu
 function djzc444_pd:stratagem/load
 function djzc444_pd:api/register

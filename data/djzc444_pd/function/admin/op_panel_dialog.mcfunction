@@ -1,6 +1,6 @@
 $dialog show @s {\
  type:"multi_action",pause:false,columns:2,\
- title:[{text:"▌ 极地潜兵 ",color:"gold",bold:true},{text:"管理员专区 · Alpha 1.9",color:"yellow"}],\
+ title:[{text:"▌ 极地潜兵 ",color:"gold",bold:true},{text:"管理员专区 · 1.0.7.1-1219-Alpha1.9",color:"yellow"}],\
  body:[\
   {type:"plain_message",width:420,contents:[{text:"DLC 状态：",color:"gray"},{text:"$(state)",color:"$(sc)",bold:true}]},\
   {type:"plain_message",width:420,contents:{text:"集中管理极地潜兵 DLC 开关、数值测试假人、Debug 快速装备发放以及场上载具/炮台清理。",color:"gray"}}\

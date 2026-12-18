@@ -8,7 +8,7 @@ execute unless score api djzc.option matches 1 run tellraw @a [{text:"  ▶ ",co
 scoreboard players set api djzc.option 1
 function djzc444_pd:api/register
 tellraw @a {text:"════════════════════════════════════════",color:"gold"}
-tellraw @a [{text:"  ★ ",color:"yellow",bold:true},{text:"极地潜兵 DLC (Alpha 1.9) 已启用！",color:"gold",bold:true}]
+tellraw @a [{text:"  ★ ",color:"yellow",bold:true},{text:"极地潜兵 DLC (1.0.7.1-1219-Alpha1.9) 已启用！",color:"gold",bold:true}]
 tellraw @a [{text:"  ▶ ",color:"aqua"},{text:"打开「成员用书」→「选择兵种」→「极地潜兵」即可整备出击",color:"white"}]
 tellraw @a {text:"════════════════════════════════════════",color:"gold"}
 title @a actionbar [{text:"★ ",color:"yellow",bold:true},{text:"极地潜兵 DLC 已启用！",color:"gold",bold:true}]

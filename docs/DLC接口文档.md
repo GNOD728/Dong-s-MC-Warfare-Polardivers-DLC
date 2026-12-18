@@ -1,6 +1,6 @@
 # 极地潜兵 DLC 接口文档（`djzc444_pd`）
 
-> **当前版本**：`Alpha 1.9` · **适配宿主**：`Dong's MC Warfare v1.0.7.1-1219`（官方 `djzc.api` 扩展模式） · Minecraft Java `1.21.11`
+> **当前版本**：`Polardivers-DLC-1.0.7.1-1219-Alpha1.9` · **适配宿主**：`Dong's MC Warfare v1.0.7.1-1219`（官方 `djzc.api` 扩展模式） · Minecraft Java `1.21.11`
 > 宿主机原版接口见 [冬季战场宿主接口文档.md](冬季战场宿主接口文档.md)。凡修改下述任意 Trigger、计分板、Storage 键或对话框 ID，必须同步更新本文档。
 
 ---

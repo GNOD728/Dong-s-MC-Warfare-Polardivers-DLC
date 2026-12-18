@@ -1,12 +1,25 @@
 # 更新日志（CHANGELOG）
 
-> **当前版本**：`Alpha 1.9`（Tag：`alpha-1.9`）
-> **适配宿主**：`Dong's MC Warfare (冬季战场) v1.0.7.1-1213` · Minecraft Java Edition `1.21.11`
+> **当前版本**：`Polardivers-DLC-1.0.7.1-1219-Alpha1.9`（Tag：`Polardivers-DLC-1.0.7.1-1219-Alpha1.9`）
+> **适配宿主**：`Dong's MC Warfare (冬季战场) v1.0.7.1-1219`（官方 `djzc.api` 扩展模式） · Minecraft Java Edition `1.21.11`
+> 原 `v1.0.7.1-1213` 适配版已完整归档至分支 `archive/Polardivers-DLC-1.0.7.1-1213-Alpha1.9`（Tag：`Polardivers-DLC-1.0.7.1-1213-Alpha1.9`）。
 > 早期 `Alpha 1.0 ~ Alpha 1.7` 完整逐版详录见 [docs/极地潜兵DLC_Alpha1.0-1.7更新日志.md](docs/极地潜兵DLC_Alpha1.0-1.7更新日志.md)。
 
 ---
 
-## Alpha 1.9（当前版本 · 2026-12-18）
+## Polardivers-DLC-1.0.7.1-1219-Alpha1.9（当前版本 · 2026-12-19）
+
+### 宿主官方 API 接入（零覆盖本体）
+- **全面适配 `Dong's MC Warfare v1.0.7.1-1219` 官方 `djzc.api`（`djzc999`）**：
+  - 通过 `storage djzc:api` 多 Addon 分槽机制注入成员用书、管理用书、兵种选择与传送系统动态对话框，**彻底删除 `data/djzc444/` 全部历史覆盖文件与旧版对话框副本**，不再依赖数据包加载顺序。
+  - 通过 `#djzc999:on_game_start`、`#djzc999:on_game_end`、`#djzc999:on_class_change`、`#djzc999:on_second` 原生挂接开局/结算清理、切兵离队与每秒时钟。
+  - 启用 DLC 时若宿主处于兼容模式（`api=0`），自动切至扩展模式（`api=1`）且不触发示例 Addon 与 `debug=1`。
+- **新增第 13 战备 · M-102 快速侦察载具（FRV）**：`←↓→↓→↓↑`，150s CD / 无限次，4 人车组（车内 40% 减伤 / 探头全伤）、20 m/s 高速越野 + 3 格攀爬、车顶自动箭矢炮台（25 格就近索敌，16 基础 + 4 重甲伤）。
+- **旧版归档**：原 `v1.0.7.1-1213` 适配版本已按 `Polardivers-DLC-1.0.7.1-1213-Alpha1.9` 完整复制归档至独立分支与标签。
+
+---
+
+## Polardivers-DLC-1.0.7.1-1213-Alpha1.9（归档版本 · 2026-12-18）
 
 ### 仓库工程化重构
 - 将仓库从“多文件夹整包快照”迁移为标准 Git 工作流：`main` 分支根目录直接放置 `pack.mcmeta` 与 `data/`。

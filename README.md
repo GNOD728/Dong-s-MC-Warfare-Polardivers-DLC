@@ -1,6 +1,6 @@
 # 冬季战场：极地潜兵 DLC（Dong's MC Warfare: Polardivers DLC）
 
-> **当前版本**：`Alpha 1.9`（Git Tag：`alpha-1.9`）
+> **当前版本**：`Polardivers-DLC-1.0.7.1-1219-Alpha1.9`（Git Tag：`Polardivers-DLC-1.0.7.1-1219-Alpha1.9`）
 > **适配 Minecraft 版本**：Java Edition `1.21.11`
 > **适配冬季战场本体版本**：[**冬季战场（Dong's MC Warfare）v1.0.7.1-1219**](https://github.com/CEPT9857/Dong-s-MC-Warfare)（完整接入官方 `djzc.api` / `djzc999` 扩展接口，零覆盖冬战本体文件）
 
@@ -67,6 +67,7 @@ git clone -b main https://github.com/GNOD728/Dong-s-MC-Warfare-Polardivers-DLC.g
 ## 历史版本位置
 
 为保持主分支源码整洁，早期“按文件夹快照归档”的完整历史版本（`Alpha 1.0` ~ `Alpha 1.8`、`Alpha 1.9-pre-gas` 及原始素材参考）**全部完整保留，未做删除**，可通过以下任意方式找回：
+- `1.0.7.1-1213` 适配版完整归档分支 / 标签：`archive/Polardivers-DLC-1.0.7.1-1213-Alpha1.9`（Tag：`Polardivers-DLC-1.0.7.1-1213-Alpha1.9`）
 - 归档分支：`archive/legacy-versions`
 - 迁移前快照备份分支：`backup/legacy-snapshot`
 - 迁移前只读标签：`legacy-pre-migration`
