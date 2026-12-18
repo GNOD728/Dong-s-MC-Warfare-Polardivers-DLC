@@ -6,10 +6,12 @@ scoreboard players remove @s[scores={djzc444_pd.m_cdr=1..}] djzc444_pd.m_cdr 1
 scoreboard players remove @s[scores={djzc444_pd.m_stomp=1..}] djzc444_pd.m_stomp 1
 
 # 一次性热更新旧车属性（无人时 scale 1.45 方便主驾登车，仅在上下车瞬间切 0.82，并移除旧 5 座版遗留的 pd_frv_gunner 骡子）
-execute if entity @s[tag=!pd_frv_cfg3] run attribute @s minecraft:scale base set 1.45
-execute if entity @s[tag=!pd_frv_cfg3] run attribute @s minecraft:step_height base set 3.1
-execute if entity @s[tag=!pd_frv_cfg3] run attribute @s minecraft:movement_speed base set 0.475
-tag @s add pd_frv_cfg3
+execute if entity @s[tag=!pd_frv_cfg4] run attribute @s minecraft:scale base set 1.45
+execute if entity @s[tag=!pd_frv_cfg4] run attribute @s minecraft:step_height base set 3.1
+execute if entity @s[tag=!pd_frv_cfg4] run attribute @s minecraft:movement_speed base set 0.475
+execute if entity @s[tag=!pd_frv_cfg4] as @e[type=villager,tag=pd_frv_hb_f] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run attribute @s minecraft:scale base set 1.35
+execute if entity @s[tag=!pd_frv_cfg4] as @e[type=villager,tag=pd_frv_hb_r] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run attribute @s minecraft:scale base set 1.15
+tag @s add pd_frv_cfg4
 execute as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run kill @s
 
 # 兜底永久隐身 + 马鞍不可取下
