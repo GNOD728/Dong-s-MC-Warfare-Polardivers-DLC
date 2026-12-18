@@ -62,9 +62,11 @@ scoreboard players operation #mz djzc444_pd.calc = #dz djzc444_pd.calc
 scoreboard players operation #mz djzc444_pd.calc *= #2400 djzc444_pd.const
 scoreboard players operation #mz djzc444_pd.calc /= #mag djzc444_pd.calc
 
-# 从车顶炮口上方 (y+4.25) 沿瞄准方向前推 3.0 格发射无重力高速箭矢（完全避开自身受击箱 pd_frv_hb 与车厢乘员，绑定所有者防自伤）
+# 从车顶炮口上方 (y+4.25) 沿瞄准方向前推 3.0 格发射无重力高速箭矢（crit:0b 防止暴击随机翻倍；MC 箭矢实际伤 = damage × 速度≈2.45，故 normal=6.5d≈16伤，heavy=8.2d≈20伤）
 kill @e[tag=pd_frv_arrow_new]
-execute rotated ~ 0 positioned ^ ^4.25 ^-1.10 facing entity @e[tag=pd_frv_target,limit=1] eyes positioned ^ ^ ^3.0 run summon minecraft:arrow ~ ~ ~ {Tags:["pd_sentry_arrow","pd_frv_arrow_new"],NoGravity:1b,damage:16.0d,pickup:0b,crit:1b,Motion:[0.0d,0.0d,0.0d]}
+execute as @e[tag=pd_frv_target,limit=1] run function djzc444_pd:stratagem/api/check_heavy
+execute unless score #is_heavy djzc444_pd.calc matches 1 rotated ~ 0 positioned ^ ^4.25 ^-1.10 facing entity @e[tag=pd_frv_target,limit=1] eyes positioned ^ ^ ^3.0 run summon minecraft:arrow ~ ~ ~ {Tags:["pd_sentry_arrow","pd_frv_arrow_new"],NoGravity:1b,damage:6.5d,pickup:0b,crit:0b,Motion:[0.0d,0.0d,0.0d]}
+execute if score #is_heavy djzc444_pd.calc matches 1 rotated ~ 0 positioned ^ ^4.25 ^-1.10 facing entity @e[tag=pd_frv_target,limit=1] eyes positioned ^ ^ ^3.0 run summon minecraft:arrow ~ ~ ~ {Tags:["pd_sentry_arrow","pd_frv_arrow_new"],NoGravity:1b,damage:8.2d,pickup:0b,crit:0b,Motion:[0.0d,0.0d,0.0d]}
 data modify entity @e[type=minecraft:arrow,tag=pd_frv_arrow_new,limit=1] Owner set from entity @s UUID
 data modify storage djzc444_pd:stratagem combat set value {owner:0}
 execute store result storage djzc444_pd:stratagem combat.owner int 1 run scoreboard players get @s djzc444_pd.owner
