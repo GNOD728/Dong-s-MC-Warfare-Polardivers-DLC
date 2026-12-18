@@ -30,7 +30,6 @@ execute if entity @s[tag=pd_has_driver] run scoreboard players add #f_crew djzc4
 execute as @e[type=mule,tag=pd_frv_p1] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/pass_p1_tick
 execute as @e[type=mule,tag=pd_frv_p2] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/pass_p2_tick
 execute as @e[type=mule,tag=pd_frv_p3] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/pass_p3_tick
-execute as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/gunner_tick
 
 # 2) 同步 71 部件 3D 模型、4 个副座（含探头位移）、前/后中继受击箱与导弹锁定信标
 execute rotated ~ 0 as @e[type=block_display,tag=pd_frv_part] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
@@ -56,7 +55,8 @@ execute if entity @s[tag=pd_has_driver] run data modify entity @s Invulnerable s
 execute if entity @s[tag=!pd_has_driver] run data modify entity @s Invulnerable set value 0b
 execute if entity @s[tag=!pd_has_driver] run attribute @s minecraft:movement_speed base set 0.475
 
-# 驱动主驾驶位；无炮手时移开炮手捕获体避免挡住右键上车
+# 驱动主驾驶位与车尾机枪手位（在炮手座坐标同步之后驱动，确保捕获体零偏移）
+execute as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/gunner_tick
 execute on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/driver_tick
 execute if entity @s[tag=!pd_has_gunner] positioned ~ ~6.0 ~ as @e[type=interaction,tag=pd_frv_gctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 

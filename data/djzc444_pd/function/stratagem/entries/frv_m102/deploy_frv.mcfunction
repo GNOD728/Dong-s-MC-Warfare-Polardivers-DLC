@@ -48,7 +48,7 @@ tag @e[type=armor_stand,tag=pd_mech_lock_new] remove pd_mech_lock_new
 
 # 生成车尾 MG-206 机枪手开火捕获体
 kill @e[tag=pd_frv_gctrl_new]
-summon minecraft:interaction ~ ~6.0 ~ {Tags:["pd_frv_gctrl","pd_frv_gctrl_new"],width:1.5f,height:1.5f,response:0b}
+summon minecraft:interaction ~ ~6.0 ~ {Tags:["pd_frv_gctrl","pd_frv_gctrl_new"],width:1.1f,height:1.1f,response:0b}
 scoreboard players operation @e[type=interaction,tag=pd_frv_gctrl_new,limit=1] djzc444_pd.mech_id = #next_mid djzc444_pd.mech_id
 tag @e[type=interaction,tag=pd_frv_gctrl_new] remove pd_frv_gctrl_new
 
