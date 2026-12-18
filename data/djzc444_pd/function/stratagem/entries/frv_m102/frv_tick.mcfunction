@@ -51,7 +51,7 @@ execute if entity @s[tag=pd_has_gunner,tag=!pd_gunner_up] as @e[type=mule,tag=pd
 execute if entity @s[tag=pd_has_gunner,tag=!pd_gunner_up] run tag @s add pd_gunner_up
 execute if entity @s[tag=!pd_has_gunner,tag=pd_gunner_up] as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run attribute @s minecraft:scale base set 1.4
 execute if entity @s[tag=!pd_has_gunner,tag=pd_gunner_up] run tag @s remove pd_gunner_up
-execute if entity @s[tag=pd_has_gunner] rotated ~ 0 positioned ^ ^2.98 ^-1.55 as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
+execute if entity @s[tag=pd_has_gunner] rotated ~ 0 positioned ^ ^2.20 ^-1.55 as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute if entity @s[tag=!pd_has_gunner] rotated ~ 0 positioned ^ ^1.35 ^-2.35 as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 
 execute rotated ~ 0 positioned ^ ^0.4 ^1.8 as @e[type=villager,tag=pd_frv_hb_f] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
