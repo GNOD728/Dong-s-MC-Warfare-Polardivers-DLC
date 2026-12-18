@@ -15,5 +15,5 @@ $dialog show @s {\
   {label:{text:"一键清理所有载具",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 15"}},\
   {label:{text:"一键清理所有炮台与地雷",color:"green"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 16"}},\
   {label:{text:"一键清理炮台+载具",color:"red",bold:true},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 17"}},\
-  {label:{text:"返回冬战管理用书",color:"gray"},action:{type:"run_command",command:"function djzc444_pd:dialog/open_op_dialog"}}\
+  {label:{text:"返回冬战管理用书",color:"gray"},action:{type:"run_command",command:"function djzc444:dialog/op_router"}}\
  ]}

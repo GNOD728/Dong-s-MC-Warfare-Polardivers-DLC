@@ -1,14 +1,20 @@
 # 极地潜兵 DLC 接口文档（`djzc444_pd`）
 
-> **当前版本**：`Alpha 1.9` · **适配宿主**：`Dong's MC Warfare v1.0.7.1-1213` · Minecraft Java `1.21.11`
+> **当前版本**：`Alpha 1.9` · **适配宿主**：`Dong's MC Warfare v1.0.7.1-1219`（官方 `djzc.api` 扩展模式） · Minecraft Java `1.21.11`
 > 宿主机原版接口见 [冬季战场宿主接口文档.md](冬季战场宿主接口文档.md)。凡修改下述任意 Trigger、计分板、Storage 键或对话框 ID，必须同步更新本文档。
 
 ---
 
 ## 1. 生命周期入口
 在 `data/minecraft/tags/function/` 注册：
-- `load.json` → `djzc444_pd:load`（初始化计分板、战备注册表、无碰撞载具队 `pd_mech_nocol`、HUD 代次与数据包加载顺序探针 `#order_chk`）
-- `tick.json` → `djzc444_pd:tick`（每 tick 驱动双层宿主 UI 挂载 `dialog/host_sync`、触发器、武器、空降无敌、战备、载具与假人）
+- `load.json` → `djzc444_pd:load`（初始化计分板、战备注册表、无碰撞载具队 `pd_mech_nocol` 并调用 `djzc444_pd:api/register` 向 `storage djzc:api` 注册多 Addon 分槽）
+- `tick.json` → `djzc444_pd:tick`（每 tick 守护 API 注册状态、消费 `djzc.type_choose=9` / `djzc.tp=21` 与 DLC 触发器、驱动武器、空降无敌、战备、载具与假人）
+
+在 `data/djzc999/tags/function/`（均为 `"replace": false`）挂接宿主官方生命周期标签：
+- `on_game_start.json` → `djzc444_pd:api/on_game_start`（开局自动 `cleanup`）
+- `on_game_end.json` → `djzc444_pd:api/on_game_end`（结算自动 `cleanup`）
+- `on_class_change.json` → `djzc444_pd:api/on_class_change`（切换回原版兵种时立即清除 `pd_editing` 并执行 `class/leave`）
+- `on_second.json` → `djzc444_pd:api/on_second`（同步宿主每秒时钟驱动 `djzc444_pd:second`）
 
 ---
 
@@ -73,5 +79,8 @@
 1. **防化服兼容**：毒气地雷与矛枪持续伤害使用 `minecraft:magic`（受 `#minecraft:witch_resistant_to` 与 `djzc444:chemical_protection` 原生免疫），Debuff（`nausea`/`blindness`/`slowness`）由宿主 `lib_chemical_protection` 自动清除。
 2. **导弹锁定与防空兼容**：外骨骼与堡垒挂载 `pd_mech_lock`（`Tags:["GF"]` + `OnGround:1b` + 同步 `CT/T` 阵营）支持宿主 `djzc666` 反坦克导弹锁定；堡垒主驾按空格直接召唤原版 `CT_GA`/`T_GA` 地对空导弹。
 3. **大目标射线兼容与副驾防自碰**：通过 `data/djzc555/tags/entity_type/tall_target.json`（`replace: false`）追加 `minecraft:horse` 与 `minecraft:villager`，使原版冬战射线枪械支持全高度命中机甲与堡垒；堡垒双副驾座（`pd_bastion_sub_l/r`）独立采用 `minecraft:mule` 并加入 `#djzc444_pd:ray_ignore`，确保副驾探头射击原版/DLC 任意武器均不会误碰自身隐形坐骑。
-4. **双层自适应界面挂载（加载顺序免疫）**：同时提供 `data/djzc444/` 转发覆盖与 `djzc444_pd:dialog/host_sync` tick 级前置接管（统一调用 `djzc444_pd:dialog/open_{user,op,choose,tp}_dialog`），即使玩家在存档中后装/更新冬战主包导致主包排在 DLC 之后，成员用书、管理用书、选兵与高空空降依然 100% 正常可用，并由 `djzc444_pd:dlc/check_order` 自动给出加载顺序提示。
-5. **对局清理联动**：监控宿主 `game djzc.gameflow` 变化，对局切换时自动调用 `djzc444_pd:cleanup` 清理全部部署物、地雷、载具并恢复玩家属性。
+4. **官方 `djzc.api`（`djzc999`）零覆盖接入**：本 DLC **不再覆盖 `data/djzc444/` 下任何文件**，完全通过宿主官方多 Addon 分槽机制（`storage djzc:api addons` + `addon_slots.djzc444_pd.*` + `djzc999:api/build`）注入动态对话框：
+   - 常驻注入：`userbook_label_api`（成员用书「极地潜兵 DLC」）、`op_label_api`（管理用书「极地潜兵管理」）、`op_body_api`（管理用书 DLC 启用状态行）；
+   - 启用态注入：`type_choose_status_bar_api`、`type_choose_label_api`（「极地潜兵」）、`tp_system_label_api`（「轨道空降舱」）；关闭 DLC 时自动移除并重建聚合。
+   - 启用 DLC（`dlc/enable`）时若宿主处于兼容模式（`api=0`），将自动置 `api djzc.option = 1`（不激活 `djzc999` 示例 Addon 与 `debug=1`）以确保界面立即可见。
+5. **对局与兵种生命周期联动**：通过 `#djzc999:on_game_start`、`#djzc999:on_game_end`、`#djzc999:on_class_change`、`#djzc999:on_second` 原生响应开局/结算清理、切兵离队与每秒时钟。

@@ -1,5 +1,4 @@
-execute if score #order_chk djzc444_pd.dlc matches 1 run function djzc444_pd:dlc/check_order
-function djzc444_pd:dialog/host_sync
+execute unless data storage djzc:api addon_registered.djzc444_pd run function djzc444_pd:api/register
 execute as @a[scores={djzc444_pd.dlc=1}] run function djzc444_pd:dlc/enable
 execute as @a[scores={djzc444_pd.dlc=2}] run function djzc444_pd:dlc/disable
 execute as @a[scores={djzc444_pd.dlc=3}] run function djzc444_pd:dlc/menu
@@ -27,8 +26,12 @@ scoreboard players enable @a djzc444_pd.dlc
 execute as @e[type=husk,tag=pd_dummy_init] at @s run function djzc444_pd:dummy/init_spawned
 execute as @e[type=husk,tag=pd_dummy,tag=!pd_dummy_init] at @s run function djzc444_pd:dummy/tick
 execute unless score #enabled djzc444_pd.dlc matches 1 run return 0
-execute if score #game djzc444_pd.flow_prev matches -2147483648.. unless score #game djzc444_pd.flow_prev = game djzc.gameflow run function djzc444_pd:cleanup
-scoreboard players operation #game djzc444_pd.flow_prev = game djzc.gameflow
+execute if score debug djzc.option matches 0 as @a[predicate=djzc444:height_under40,scores={djzc.type_choose=9}] at @s run function djzc444_pd:class/open_loadout
+execute if score debug djzc.option matches 1 as @a[scores={djzc.type_choose=9}] at @s run function djzc444_pd:class/open_loadout
+execute if score debug djzc.option matches 0 as @a[tag=pd_diver,predicate=djzc444:height_under40,scores={djzc.tp=21}] at @s run function djzc444_pd:drop/random_drop
+execute if score debug djzc.option matches 1 as @a[tag=pd_diver,scores={djzc.tp=21}] at @s run function djzc444_pd:drop/random_drop
+execute as @a[tag=!pd_diver,scores={djzc.tp=21}] run tellraw @s [{text:"▌ 极地潜兵 ",color:"gold",bold:true},{text:"仅极地潜兵可使用轨道空降舱！",color:"red"}]
+scoreboard players reset @a[tag=!pd_diver,scores={djzc.tp=21}] djzc.tp
 execute as @a unless score @s djzc444_pd.uid matches 1.. run function djzc444_pd:class/uid
 execute as @a[tag=pd_diver] run function djzc444_pd:class/check_role
 execute as @a[tag=pd_diver,tag=!GF] run function djzc444_pd:class/leave
@@ -90,5 +93,3 @@ execute as @a[tag=!pd_dropping,scores={djzc444_pd.drop_invul=1}] run attribute @
 scoreboard players remove @a[scores={djzc444_pd.drop_invul=1..}] djzc444_pd.drop_invul 1
 execute as @a[tag=pd_dropping] at @s run function djzc444_pd:drop/tick
 function djzc444_pd:stratagem/tick
-scoreboard players add #clock djzc444_pd.tick20 1
-execute if score #clock djzc444_pd.tick20 matches 20.. run function djzc444_pd:second

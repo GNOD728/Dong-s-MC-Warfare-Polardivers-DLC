@@ -1,1 +1,0 @@
-function djzc444_pd:dialog/open_user_dialog

@@ -1,0 +1,19 @@
+execute unless data storage djzc:api addon_slots.djzc444_pd run data modify storage djzc:api addon_slots.djzc444_pd set value {}
+
+# 成员用书与管理用书常驻入口
+data modify storage djzc:api addon_slots.djzc444_pd.userbook_label_api set value ',{"label":{"text":"极地潜兵 DLC","color":"gold","bold":true},"tooltip":{"text":"打开极地潜兵 DLC 开关与说明面板"},"action":{"type":"run_command","command":"trigger djzc444_pd.dlc set 3"}}'
+data modify storage djzc:api addon_slots.djzc444_pd.op_label_api set value ',{"label":{"text":"极地潜兵管理","color":"gold","bold":true},"tooltip":{"text":"极地潜兵 DLC 开关、测试假人、Debug 装备与载具炮台清理"},"action":{"type":"run_command","command":"trigger djzc444_pd.dlc set 18"}}'
+
+# DLC 启用态：显示状态栏 + 兵种选择入口 + 轨道空降舱入口
+execute if score #enabled djzc444_pd.dlc matches 1 run data modify storage djzc:api addon_slots.djzc444_pd.op_body_api set value ',{"type":"plain_message","width":380,"contents":[{"text":"极地潜兵 DLC：","color":"gray"},{"text":"已启用","color":"gold","bold":true},{"text":" (Alpha 1.9)","color":"yellow"}]}'
+execute if score #enabled djzc444_pd.dlc matches 1 run data modify storage djzc:api addon_slots.djzc444_pd.type_choose_status_bar_api set value ',{"text":" | "},{"text":"极地潜兵","color":"gold"}'
+execute if score #enabled djzc444_pd.dlc matches 1 run data modify storage djzc:api addon_slots.djzc444_pd.type_choose_label_api set value ',{"label":{"text":"极地潜兵","color":"gold","bold":true},"tooltip":{"text":"民主降临！自由搭配 3 项战备与轻中重甲出击"},"action":{"type":"run_command","command":"trigger djzc.type_choose set 9"}}'
+execute if score #enabled djzc444_pd.dlc matches 1 run data modify storage djzc:api addon_slots.djzc444_pd.tp_system_label_api set value ',{"label":{"text":"轨道空降舱","color":"gold","bold":true},"tooltip":{"text":"仅极地潜兵可用：呼叫空降舱随机空降至战区"},"action":{"type":"run_command","command":"trigger djzc.tp set 21"}}'
+
+# DLC 关闭态：仅保留管理用书状态提示，移除选兵与空降入口
+execute unless score #enabled djzc444_pd.dlc matches 1 run data modify storage djzc:api addon_slots.djzc444_pd.op_body_api set value ',{"type":"plain_message","width":380,"contents":[{"text":"极地潜兵 DLC：","color":"gray"},{"text":"已关闭","color":"red"},{"text":" (原版冬战模式)","color":"dark_gray"}]}'
+execute unless score #enabled djzc444_pd.dlc matches 1 run data remove storage djzc:api addon_slots.djzc444_pd.type_choose_status_bar_api
+execute unless score #enabled djzc444_pd.dlc matches 1 run data remove storage djzc:api addon_slots.djzc444_pd.type_choose_label_api
+execute unless score #enabled djzc444_pd.dlc matches 1 run data remove storage djzc:api addon_slots.djzc444_pd.tp_system_label_api
+
+function djzc999:api/build

@@ -5,6 +5,7 @@ execute if score #enabled djzc444_pd.dlc matches 0 run return 0
 function djzc444_pd:cleanup
 execute as @a[tag=pd_diver] run function djzc444_pd:class/leave
 scoreboard players set #enabled djzc444_pd.dlc 0
+function djzc444_pd:api/register
 tellraw @a {text:"════════════════════════════════════════",color:"gray"}
 tellraw @a [{text:"  ▌ ",color:"gray",bold:true},{text:"已关闭极地潜兵 DLC，恢复为原版冬季战场。",color:"yellow"}]
 tellraw @a {text:"════════════════════════════════════════",color:"gray"}
