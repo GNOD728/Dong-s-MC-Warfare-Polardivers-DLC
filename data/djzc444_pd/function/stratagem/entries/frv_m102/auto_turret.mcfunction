@@ -1,20 +1,23 @@
 # M-102 车顶自动箭矢炮台（原 MG-206 重机枪位改造为无人自动索敌炮台）：
-# 数值保持不变：300 发备弹（Debug 无限）、10 发/秒（2 tick 间隔）、16 伤无重力高速直射箭矢、100 格自动索敌。
+# 数值：300 发备弹（Debug 无限）、3 发/秒（7 tick 间隔）、16 伤无重力高速直射箭矢、半径 70 格自动索敌。
 execute if score @s djzc444_pd.m_cdr matches 1.. run return 0
 execute if score @s djzc444_pd.m_ar matches ..0 run return 0
 
 tag @e[tag=pd_frv_target] remove pd_frv_target
-execute if score @s djzc444_pd.team matches 1 at @s run tag @e[type=player,team=T,gamemode=!spectator,distance=..100,sort=nearest,limit=1] add pd_frv_target
-execute if score @s djzc444_pd.team matches 2 at @s run tag @e[type=player,team=CT,gamemode=!spectator,distance=..100,sort=nearest,limit=1] add pd_frv_target
-execute unless entity @e[tag=pd_frv_target] at @s run tag @e[type=#djzc444_pd:sentry_hostile,distance=..100,sort=nearest,limit=1] add pd_frv_target
+execute if score @s djzc444_pd.team matches 1 at @s run tag @e[type=player,team=T,gamemode=!spectator,distance=..70,sort=nearest,limit=1] add pd_frv_target
+execute if score @s djzc444_pd.team matches 2 at @s run tag @e[type=player,team=CT,gamemode=!spectator,distance=..70,sort=nearest,limit=1] add pd_frv_target
+# 仅索敌地表/高差 -12..+24 格内且非本队阵营的敌对生物（防止对脚下深处洞穴怪或同队假人空射）
+execute unless entity @e[tag=pd_frv_target] if score @s djzc444_pd.team matches 1 at @s positioned ~-70 ~-12 ~-70 run tag @e[type=#djzc444_pd:sentry_hostile,dx=140,dy=36,dz=140,team=!CT,sort=nearest,limit=1] add pd_frv_target
+execute unless entity @e[tag=pd_frv_target] if score @s djzc444_pd.team matches 2 at @s positioned ~-70 ~-12 ~-70 run tag @e[type=#djzc444_pd:sentry_hostile,dx=140,dy=36,dz=140,team=!T,sort=nearest,limit=1] add pd_frv_target
+execute unless entity @e[tag=pd_frv_target] unless score @s djzc444_pd.team matches 1..2 at @s positioned ~-70 ~-12 ~-70 run tag @e[type=#djzc444_pd:sentry_hostile,dx=140,dy=36,dz=140,sort=nearest,limit=1] add pd_frv_target
 execute unless entity @e[tag=pd_frv_target] run return 0
 
 # 炮塔平滑转向目标（单条原子 tp facing，零抽搐）
 execute rotated ~ 0 positioned ^ ^3.38 ^-1.55 as @e[type=block_display,tag=pd_frv_turret] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id at @s run tp @s ~ ~ ~ facing entity @e[tag=pd_frv_target,limit=1] eyes
 
-# 扣弹与冷却（2 tick = 10 发/秒）
+# 扣弹与冷却（7 tick ≈ 3 发/秒）
 execute unless score debug djzc.option matches 1 run scoreboard players remove @s djzc444_pd.m_ar 1
-scoreboard players set @s djzc444_pd.m_cdr 2
+scoreboard players set @s djzc444_pd.m_cdr 7
 
 # 计算车顶炮口到目标的归一化高速箭矢 Motion（约 2.4 格/tick，无重力直线飞行）
 execute store result score #tx djzc444_pd.calc run data get entity @e[tag=pd_frv_target,limit=1] Pos[0] 100
