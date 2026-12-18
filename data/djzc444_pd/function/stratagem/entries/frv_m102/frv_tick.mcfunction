@@ -5,7 +5,8 @@ scoreboard players remove @s[scores={djzc444_pd.m_cdl=1..}] djzc444_pd.m_cdl 1
 scoreboard players remove @s[scores={djzc444_pd.m_cdr=1..}] djzc444_pd.m_cdr 1
 scoreboard players remove @s[scores={djzc444_pd.m_stomp=1..}] djzc444_pd.m_stomp 1
 
-# 兜底永久隐身 + 3 格越野翻越高度 + 马鞍不可取下
+# 兜底永久隐身 + 驾驶座高度 0.82 + 3 格越野翻越高度 + 马鞍不可取下
+attribute @s minecraft:scale base set 0.82
 attribute @s minecraft:step_height base set 3.1
 effect give @s minecraft:invisibility 5 0 true
 execute as @e[type=villager,tag=pd_frv_hb] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run effect give @s minecraft:invisibility 5 0 true
@@ -31,9 +32,12 @@ execute as @e[type=mule,tag=pd_frv_p1] if score @s djzc444_pd.mech_id = #cur_mid
 execute as @e[type=mule,tag=pd_frv_p2] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/pass_p2_tick
 execute as @e[type=mule,tag=pd_frv_p3] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/pass_p3_tick
 
-# 2) 同步 122 部件 3D 模型（teleport_duration:2 消除 20 m/s 高速行驶抽搐）、4 个副座（含探头位移）、前/后中继受击箱与导弹锁定信标
-execute as @e[type=block_display,tag=pd_frv_part,tag=!pd_frv_td2] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run data modify entity @s teleport_duration set value 2
-tag @e[type=block_display,tag=pd_frv_part,tag=!pd_frv_td2] add pd_frv_td2
+# 检测车尾炮手是否有人（决定炮手座自动切换：无人=车尾货箱大尺寸易上车；有人=升至圆环中心 360° 射击）
+execute as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] run tag @e[type=horse,tag=pd_frv_cur,limit=1] add pd_has_gunner
+
+# 2) 同步 3D 模型（teleport_duration:1 零滞后）、4 个副座（含探头位移与动态易登车炮手位）、前/后中继受击箱与导弹锁定信标
+execute as @e[type=block_display,tag=pd_frv_part,tag=pd_frv_td2] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run data modify entity @s teleport_duration set value 1
+tag @e[type=block_display,tag=pd_frv_part,tag=pd_frv_td2] remove pd_frv_td2
 execute rotated ~ 0 as @e[type=block_display,tag=pd_frv_part] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute if entity @s[tag=!pd_p1_peek] rotated ~ 0 positioned ^-1.05 ^ ^0.45 as @e[type=mule,tag=pd_frv_p1] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute if entity @s[tag=pd_p1_peek] rotated ~ 0 positioned ^-1.75 ^0.55 ^0.45 as @e[type=mule,tag=pd_frv_p1] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
@@ -41,8 +45,10 @@ execute if entity @s[tag=!pd_p2_peek] rotated ~ 0 positioned ^1.05 ^ ^-0.95 as @
 execute if entity @s[tag=pd_p2_peek] rotated ~ 0 positioned ^1.75 ^0.55 ^-0.95 as @e[type=mule,tag=pd_frv_p2] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute if entity @s[tag=!pd_p3_peek] rotated ~ 0 positioned ^-1.05 ^ ^-0.95 as @e[type=mule,tag=pd_frv_p3] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute if entity @s[tag=pd_p3_peek] rotated ~ 0 positioned ^-1.75 ^0.55 ^-0.95 as @e[type=mule,tag=pd_frv_p3] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
-execute as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run attribute @s minecraft:scale base set 0.5
-execute rotated ~ 0 positioned ^ ^2.98 ^-1.85 as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
+execute if entity @s[tag=pd_has_gunner] as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run attribute @s minecraft:scale base set 0.5
+execute if entity @s[tag=pd_has_gunner] rotated ~ 0 positioned ^ ^2.98 ^-1.55 as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
+execute if entity @s[tag=!pd_has_gunner] as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run attribute @s minecraft:scale base set 1.4
+execute if entity @s[tag=!pd_has_gunner] rotated ~ 0 positioned ^ ^1.35 ^-2.35 as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute rotated ~ 0 positioned ^ ^0.4 ^1.8 as @e[type=villager,tag=pd_frv_hb_f] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute rotated ~ 0 positioned ^ ^0.4 ^-1.4 as @e[type=villager,tag=pd_frv_hb_r] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute positioned ~ ~1.8 ~ as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
@@ -61,7 +67,9 @@ execute if entity @s[tag=!pd_has_driver] run attribute @s minecraft:movement_spe
 # 驱动主驾驶位与车尾机枪手位（在炮手座坐标同步之后驱动，确保捕获体零偏移）
 execute as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/gunner_tick
 execute on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/driver_tick
-execute if entity @s[tag=!pd_has_gunner] rotated ~ 0 positioned ^ ^3.38 ^-1.10 as @e[type=block_display,tag=pd_frv_turret] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
+execute if entity @s[tag=!pd_has_gunner] rotated ~ 0 positioned ^ ^3.38 ^-0.70 as @e[type=block_display,tag=pd_frv_turret] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
+execute if entity @s[tag=!pd_has_gunner] as @e[type=block_display,tag=pd_frv_turret] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run data modify entity @s Rotation[0] set from entity @e[type=horse,tag=pd_frv_cur,limit=1] Rotation[0]
+execute if entity @s[tag=!pd_has_gunner] as @e[type=block_display,tag=pd_frv_turret] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run data modify entity @s Rotation[1] set value 0.0f
 execute if entity @s[tag=!pd_has_gunner] positioned ~ ~6.0 ~ as @e[type=interaction,tag=pd_frv_gctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 
 # 5) 高速撞击伤害（仅有人驾驶且移动时，对车头 2.8 格内非乘员实体造成 20 穿盾撞击伤害）
