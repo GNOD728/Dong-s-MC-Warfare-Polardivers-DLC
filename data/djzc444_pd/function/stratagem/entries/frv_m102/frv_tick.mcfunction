@@ -39,7 +39,7 @@ execute if entity @s[tag=!pd_p2_peek] rotated ~ 0 positioned ^1.05 ^ ^-0.95 as @
 execute if entity @s[tag=pd_p2_peek] rotated ~ 0 positioned ^1.75 ^0.55 ^-0.95 as @e[type=mule,tag=pd_frv_p2] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute if entity @s[tag=!pd_p3_peek] rotated ~ 0 positioned ^-1.05 ^ ^-0.95 as @e[type=mule,tag=pd_frv_p3] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute if entity @s[tag=pd_p3_peek] rotated ~ 0 positioned ^-1.75 ^0.55 ^-0.95 as @e[type=mule,tag=pd_frv_p3] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
-execute rotated ~ 0 positioned ^ ^0.55 ^-2.35 as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
+execute rotated ~ 0 positioned ^ ^1.15 ^-1.95 as @e[type=mule,tag=pd_frv_gunner] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
 execute rotated ~ 0 positioned ^ ^0.4 ^1.8 as @e[type=villager,tag=pd_frv_hb_f] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute rotated ~ 0 positioned ^ ^0.4 ^-1.4 as @e[type=villager,tag=pd_frv_hb_r] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute positioned ~ ~1.8 ~ as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
@@ -53,7 +53,7 @@ execute if entity @s[tag=!pd_frv_dropping,tag=pd_has_driver] run data modify ent
 execute if entity @s[tag=!pd_frv_dropping,tag=!pd_has_driver] run data modify entity @s NoAI set value 1b
 execute if entity @s[tag=pd_has_driver] run data modify entity @s Invulnerable set value 1b
 execute if entity @s[tag=!pd_has_driver] run data modify entity @s Invulnerable set value 0b
-execute if entity @s[tag=!pd_has_driver] run attribute @s minecraft:movement_speed base set 0.24
+execute if entity @s[tag=!pd_has_driver] run attribute @s minecraft:movement_speed base set 0.475
 
 # 驱动主驾驶位；无炮手时移开炮手捕获体避免挡住右键上车
 execute on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/driver_tick

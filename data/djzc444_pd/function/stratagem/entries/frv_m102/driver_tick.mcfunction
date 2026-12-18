@@ -7,9 +7,9 @@ scoreboard players operation @e[type=horse,tag=pd_frv_cur,limit=1] djzc444_pd.ow
 execute if entity @s[team=CT] as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join CT @s
 execute if entity @s[team=T] as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join T @s
 
-# 倒车速度补偿（0.76 × 0.25 = 0.19 ≈ 前进速度 0.24 的 80%）
-execute if predicate djzc444_pd:input_backward run attribute @e[type=horse,tag=pd_frv_cur,limit=1] minecraft:movement_speed base set 0.76
-execute unless predicate djzc444_pd:input_backward run attribute @e[type=horse,tag=pd_frv_cur,limit=1] minecraft:movement_speed base set 0.24
+# 高速 20 m/s 前进（0.475）+ 倒车速度补偿（1.425 × 0.25 ≈ 15 m/s）
+execute if predicate djzc444_pd:input_backward run attribute @e[type=horse,tag=pd_frv_cur,limit=1] minecraft:movement_speed base set 1.425
+execute unless predicate djzc444_pd:input_backward run attribute @e[type=horse,tag=pd_frv_cur,limit=1] minecraft:movement_speed base set 0.475
 
 # 空格鸣笛（15 tick 间隔）
 execute if predicate djzc444_pd:input_jump if score @e[type=horse,tag=pd_frv_cur,limit=1] djzc444_pd.m_cdl matches 0 run playsound minecraft:item.goat_horn.sound.1 master @a[distance=..48] ~ ~1.5 ~ 0.8 0.75
