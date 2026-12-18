@@ -1,0 +1,1 @@
+$title @s actionbar [{text:"[M-102 侦察车] ",color:"gold",bold:true},{text:"车体 $(hp)/320",color:"green"},{text:"  |  ",color:"dark_gray"},{text:"乘员 $(crew)/5",color:"aqua"},{text:"  |  ",color:"dark_gray"},{text:"MG-206重机枪 $(ammo)/300",color:"yellow"}]

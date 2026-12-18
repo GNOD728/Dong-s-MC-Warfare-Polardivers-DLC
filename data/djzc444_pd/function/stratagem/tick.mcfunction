@@ -27,10 +27,12 @@ tag @a remove pd_in_mech
 execute as @e[type=marker,tag=pd_pelican] at @s run function djzc444_pd:stratagem/entries/mech_emancipator/pelican_tick
 execute as @e[type=horse,tag=pd_mech] at @s run function djzc444_pd:stratagem/entries/mech_emancipator/mech_tick
 execute as @e[type=horse,tag=pd_bastion] at @s run function djzc444_pd:stratagem/entries/tank_bastion/bastion_tick
+execute as @e[type=horse,tag=pd_frv] at @s run function djzc444_pd:stratagem/entries/frv_m102/frv_tick
 execute as @a[tag=pd_was_in_mech,tag=!pd_in_mech] run effect clear @s minecraft:resistance
 tag @a remove pd_was_in_mech
 execute as @e[type=interaction,tag=pd_mech_ctrl] at @s run function djzc444_pd:stratagem/entries/mech_emancipator/ctrl_orphan_check
 execute as @e[type=interaction,tag=pd_bastion_ctrl] at @s run function djzc444_pd:stratagem/entries/tank_bastion/cleanup_orphans
+execute as @e[type=interaction,tag=pd_frv_gctrl] at @s run function djzc444_pd:stratagem/entries/frv_m102/cleanup_orphans
 execute as @e[type=marker,tag=pd_mech_ac] at @s run function djzc444_pd:stratagem/entries/mech_emancipator/ac_tick
 execute as @e[type=marker,tag=pd_b_shell] at @s run function djzc444_pd:stratagem/entries/tank_bastion/shell_tick
 execute as @e[type=marker,tag=pd_ac_proj] at @s run function djzc444_pd:stratagem/entries/ac8_autocannon/proj_tick

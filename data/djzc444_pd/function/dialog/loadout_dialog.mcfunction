@@ -5,7 +5,7 @@ $dialog show @s {\
  {type:"plain_message",width:460,contents:{text:"标配：AR-23 解放者 (400发·左键飞扑抗性II/2.5sCD) · 治疗针 ×4 (恢复X+吸收I) · 金胡萝卜 ×32",color:"yellow"}},\
  {type:"plain_message",width:460,contents:[{text:"红(进攻)：",color:"red"},{text:"飞鹰500kg ↑→↓↓↓ / 飞鹰空袭 ↑→↓→ / 轨道凝固汽油弹 →→↓←→↑",color:"red"}]},\
  {type:"plain_message",width:460,contents:[{text:"绿(防御)：",color:"green"},{text:"哨戒机枪 ↓↑→→↑ / 火箭哨戒炮 ↓↑→→← / 毒气地雷 ↓←←→",color:"green"}]},\
- {type:"plain_message",width:460,contents:[{text:"蓝(支援)：",color:"aqua"},{text:"爆裂铳 ↓←↓↑→↓ / 反器材步枪 ↓←→↑↓ / 解放者外骨骼 ←↓→↑←↓↓ / 机炮 ↓←↓↑↑→ / 矛枪 ↓→↓←↑→ / 堡垒坦克歼击车 ←↓→↓←↓↑↓↑",color:"aqua"}]}],\
+ {type:"plain_message",width:460,contents:[{text:"蓝(支援)：",color:"aqua"},{text:"爆裂铳 ↓←↓↑→↓ / 反器材步枪 ↓←→↑↓ / 解放者外骨骼 ←↓→↑←↓↓ / 机炮 ↓←↓↑↑→ / 矛枪 ↓→↓←↑→ / 堡垒 ←↓→↓←↓↑↓↑ / M-102侦察车 ←↓→↓→↓↑",color:"aqua"}]}],\
  actions:[\
  {label:{text:"轻甲 (+20%移速)",color:"gold"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 1"}},\
  {label:{text:"中甲 (常速)",color:"gold"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 2"}},\
@@ -22,5 +22,6 @@ $dialog show @s {\
  {label:{text:"毒气地雷",color:"green"},tooltip:{text:"↓←←→ · 旋转布雷器辐射24枚毒雷(全攻击/碰撞可引爆·整局常驻) · 8s半径4.5格毒雾(15伤/s+恶心缓慢·载具炮台1伤/s·联动防化服) · 32sCD",color:"green"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 20"}},\
  {label:{text:"矛枪",color:"aqua"},tooltip:{text:"↓→↓←↑→ · 快速装填III弩(12发) · 直击35(重甲50)穿盾+1.5s缓慢IV · 落点6s半径4.5格浓毒雾(16伤/s·联动防化服) · 90sCD",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 21"}},\
  {label:{text:"堡垒坦克歼击车",color:"aqua"},tooltip:{text:"←↓→↓←↓↑↓↑ · 3人重型坦克歼击车(800HP甲18韧9) · 左键120mm主炮/右键箭矢机枪/空格原版防空导弹(6发) · 双副驾空格探头作战 · 240sCD/限2次",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 22"}},\
+ {label:{text:"M-102快速侦察载具",color:"aqua"},tooltip:{text:"←↓→↓→↓↑ · 5人高速突击侦察车(320HP甲12韧4 · 1主驾+3车厢乘员40%减伤空格探头+1车尾MG-206重机枪手20%减伤300发) · 150sCD/无限次数",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 23"}},\
  {label:{text:"一键清空所有战备",color:"gray"},tooltip:{text:"一次性清空全部 3 个战备槽位",color:"gray"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 10"}},\
  {label:{text:"确认部署",color:"gold",bold:true},action:{type:"run_command",command:"trigger djzc444_pd.ui set 99"}}]}

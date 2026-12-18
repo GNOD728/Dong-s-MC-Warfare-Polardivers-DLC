@@ -14,6 +14,7 @@ scoreboard players add @s djzc444_pd.cd_9 0
 scoreboard players add @s djzc444_pd.cd_10 0
 scoreboard players add @s djzc444_pd.cd_11 0
 scoreboard players add @s djzc444_pd.cd_12 0
+scoreboard players add @s djzc444_pd.cd_13 0
 execute unless score @s djzc444_pd.u_1 matches 0.. run scoreboard players set @s djzc444_pd.u_1 2
 execute unless score @s djzc444_pd.u_2 matches 0.. run scoreboard players set @s djzc444_pd.u_2 3
 execute unless score @s djzc444_pd.u_8 matches 0.. run scoreboard players set @s djzc444_pd.u_8 3
@@ -27,19 +28,19 @@ scoreboard players set #hud_max djzc444_pd.hud_calc 0
 scoreboard players operation #slot_id djzc444_pd.hud_calc = @s djzc444_pd.slot_r
 execute store result storage djzc444_pd:stratagem hud.id int 1 run scoreboard players get #slot_id djzc444_pd.hud_calc
 data modify storage djzc444_pd:stratagem hud.p set value "r"
-execute if score #slot_id djzc444_pd.hud_calc matches 1..12 run function djzc444_pd:stratagem/hud/eval_slot with storage djzc444_pd:stratagem hud
+execute if score #slot_id djzc444_pd.hud_calc matches 1..13 run function djzc444_pd:stratagem/hud/eval_slot with storage djzc444_pd:stratagem hud
 
 # --- 2 号槽 (slot_g) ---
 scoreboard players operation #slot_id djzc444_pd.hud_calc = @s djzc444_pd.slot_g
 execute store result storage djzc444_pd:stratagem hud.id int 1 run scoreboard players get #slot_id djzc444_pd.hud_calc
 data modify storage djzc444_pd:stratagem hud.p set value "g"
-execute if score #slot_id djzc444_pd.hud_calc matches 1..12 run function djzc444_pd:stratagem/hud/eval_slot with storage djzc444_pd:stratagem hud
+execute if score #slot_id djzc444_pd.hud_calc matches 1..13 run function djzc444_pd:stratagem/hud/eval_slot with storage djzc444_pd:stratagem hud
 
 # --- 3 号槽 (slot_b) ---
 scoreboard players operation #slot_id djzc444_pd.hud_calc = @s djzc444_pd.slot_b
 execute store result storage djzc444_pd:stratagem hud.id int 1 run scoreboard players get #slot_id djzc444_pd.hud_calc
 data modify storage djzc444_pd:stratagem hud.p set value "b"
-execute if score #slot_id djzc444_pd.hud_calc matches 1..12 run function djzc444_pd:stratagem/hud/eval_slot with storage djzc444_pd:stratagem hud
+execute if score #slot_id djzc444_pd.hud_calc matches 1..13 run function djzc444_pd:stratagem/hud/eval_slot with storage djzc444_pd:stratagem hud
 
 # --- 实时输入提示 ---
 execute if score @s djzc444_pd.seq_len matches 1.. if predicate djzc444_pd:holding_caller run function djzc444_pd:stratagem/hud/read_code with storage djzc444_pd:stratagem hud

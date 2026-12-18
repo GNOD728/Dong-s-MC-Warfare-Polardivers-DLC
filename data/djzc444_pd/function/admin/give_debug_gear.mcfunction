@@ -55,6 +55,9 @@ execute if score @s djzc444_pd.dlc matches 32 run function djzc444_pd:weapon/giv
 # 33: 堡垒坦克歼击车
 execute if score @s djzc444_pd.dlc matches 33 run give @s minecraft:snowball[minecraft:item_model="minecraft:lapis_lazuli",minecraft:custom_name={text:"堡垒坦克歼击车",color:"aqua",italic:false},minecraft:lore=[{text:"右键远投 · 3人堡垒 (800HP甲18韧9 · 左主炮/右箭矢机枪/空格防空导弹6发 · 双副驾空格探头)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_bastion"]}] 1
 
+# 34: M-102 快速侦察载具
+execute if score @s djzc444_pd.dlc matches 34 run give @s minecraft:snowball[minecraft:item_model="minecraft:lapis_lazuli",minecraft:custom_name={text:"M-102快速侦察载具",color:"aqua",italic:false},minecraft:lore=[{text:"右键远投 · 5人高速突击侦察车 (320HP甲12韧4 · 车尾MG-206重机枪300发)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_frv"]}] 1
+
 playsound minecraft:entity.item.pickup player @s ~ ~ ~ 0.8 1.2
 scoreboard players reset @s djzc444_pd.dlc
 scoreboard players enable @s djzc444_pd.dlc

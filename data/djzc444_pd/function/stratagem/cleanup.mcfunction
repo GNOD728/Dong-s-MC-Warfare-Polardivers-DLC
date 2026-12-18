@@ -23,6 +23,11 @@ kill @e[type=horse,tag=pd_bastion_gseat]
 kill @e[type=block_display,tag=pd_bastion_part]
 kill @e[type=interaction,tag=pd_bastion_ctrl]
 kill @e[type=interaction,tag=pd_bastion_gctrl]
+kill @e[type=horse,tag=pd_frv]
+kill @e[type=villager,tag=pd_frv_hb]
+kill @e[tag=pd_frv_sub]
+kill @e[type=block_display,tag=pd_frv_part]
+kill @e[type=interaction,tag=pd_frv_gctrl]
 kill @e[type=marker,tag=pd_b_shell]
 kill @e[type=armor_stand,tag=pd_mech_lock]
 kill @e[type=interaction,tag=pd_mech_ctrl]
@@ -78,6 +83,7 @@ scoreboard players reset * djzc444_pd.cd_9
 scoreboard players reset * djzc444_pd.cd_10
 scoreboard players reset * djzc444_pd.cd_11
 scoreboard players reset * djzc444_pd.cd_12
+scoreboard players reset * djzc444_pd.cd_13
 scoreboard players reset * djzc444_pd.u_1
 scoreboard players reset * djzc444_pd.u_2
 scoreboard players reset * djzc444_pd.u_8

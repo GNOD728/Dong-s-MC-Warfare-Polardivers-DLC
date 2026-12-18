@@ -27,19 +27,19 @@
 | `15` / `16` / `17` | 一键清理载具 / 炮台 / 全部部署物 | `djzc444_pd:admin/clear_*` |
 | `18` | 打开「极地潜兵管理专区」主面板 | `djzc444_pd:admin/op_panel` |
 | `20` | 打开 Debug 快速装备库 | `djzc444_pd:admin/debug_gear` |
-| `21`–`33` | Debug 一键领取对应战备/装备（仅 `debug djzc.option=1`） | `djzc444_pd:admin/give_debug_gear` |
+| `21`–`34` | Debug 一键领取对应战备/装备（仅 `debug djzc.option=1`） | `djzc444_pd:admin/give_debug_gear` |
 
 ### 2.2 `djzc444_pd.ui`（潜兵整备界面）
 | 分值 | 对应功能 |
 | :--- | :--- |
 | `1` / `2` / `3` | 选择轻甲（+20%移速）/ 中甲（常速）/ 重甲（-15%移速） |
 | `10` | 一键清空全部 3 个战备槽 |
-| `11`–`22` | 顺次向空槽填入战备 ID `1..12`（支持任意跨色自由组合） |
+| `11`–`23` | 顺次向空槽填入战备 ID `1..13`（支持任意跨色自由组合） |
 | `99` | 确认部署并进入传送选择 |
 
 ---
 
-## 3. 注册战备表（ID `1..12`）
+## 3. 注册战备表（ID `1..13`）
 
 | ID | 名称 | 颜色 | 代码序列 | 编码 | 冷却 / 次数 | 函数目录 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -55,11 +55,12 @@
 | `10` | 毒气地雷 | `green` | `↓←←→` | `2334` | 32s | `stratagem/entries/gas_mines` |
 | `11` | 矛枪 | `aqua` | `↓→↓←↑→` | `242314` | 90s | `stratagem/entries/speargun` |
 | `12` | 堡垒坦克歼击车 | `aqua` | `←↓→↓←↓↑↓↑` | `324232121` | 240s / 限2次 | `stratagem/entries/tank_bastion` |
+| `13` | M-102快速侦察载具 | `aqua` | `←↓→↓→↓↑` | `3242421` | 150s / 无限次 | `stratagem/entries/frv_m102` |
 
 ---
 
 ## 4. 核心计分板与 Storage 键
-- **玩家状态计分板**：`djzc444_pd.uid`、`armor`、`slot_r/g/b`、`pick_r/g/b`、`cd_1..12`、`u_1/2/8/12`、`seq_len`、`seq_code`、`drop_invul`、`dive_cd`、`lib_ammo/cd/burst`、`amr_ammo/cd`、`ac_mag/res/cd/mode/rld`。
+- **玩家状态计分板**：`djzc444_pd.uid`、`armor`、`slot_r/g/b`、`pick_r/g/b`、`cd_1..13`、`u_1/2/8/12`、`seq_len`、`seq_code`、`drop_invul`、`dive_cd`、`lib_ammo/cd/burst`、`amr_ammo/cd`、`ac_mag/res/cd/mode/rld`。
 - **实体与载具计分板**：`djzc444_pd.pid`、`sentry_id`、`mech_id`（外骨骼与堡垒共享单调递增 ID）、`m_al/m_ar`、`m_cdl/m_cdr`、`m_flags`（堡垒防空导弹备弹）、`m_legs`（机甲完好腿数 / 堡垒防空导弹 CD）、`m_stomp`、`orient`（堡垒 0.1° 精度阻尼朝向）。
 - **Storage 命名空间**：
   - `djzc444_pd:stratagem`：`defs.s1..s12`、`hud`、`match`、`combat`、`mech_hud`、`b_hud`、`b_rot`、`b_aim`、`bastion`

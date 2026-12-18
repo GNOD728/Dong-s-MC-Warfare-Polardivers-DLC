@@ -20,6 +20,7 @@ execute if score @s djzc444_pd.pick_r matches 9 run data modify storage djzc444_
 execute if score @s djzc444_pd.pick_r matches 10 run data modify storage djzc444_pd:ui menu merge value {s1:"毒气地雷",c1:"green"}
 execute if score @s djzc444_pd.pick_r matches 11 run data modify storage djzc444_pd:ui menu merge value {s1:"矛枪",c1:"aqua"}
 execute if score @s djzc444_pd.pick_r matches 12 run data modify storage djzc444_pd:ui menu merge value {s1:"堡垒坦克歼击车",c1:"aqua"}
+execute if score @s djzc444_pd.pick_r matches 13 run data modify storage djzc444_pd:ui menu merge value {s1:"M-102快速侦察载具",c1:"aqua"}
 
 # 槽 2
 execute if score @s djzc444_pd.pick_g matches 1 run data modify storage djzc444_pd:ui menu merge value {s2:"飞鹰500kg",c2:"red"}
@@ -34,6 +35,7 @@ execute if score @s djzc444_pd.pick_g matches 9 run data modify storage djzc444_
 execute if score @s djzc444_pd.pick_g matches 10 run data modify storage djzc444_pd:ui menu merge value {s2:"毒气地雷",c2:"green"}
 execute if score @s djzc444_pd.pick_g matches 11 run data modify storage djzc444_pd:ui menu merge value {s2:"矛枪",c2:"aqua"}
 execute if score @s djzc444_pd.pick_g matches 12 run data modify storage djzc444_pd:ui menu merge value {s2:"堡垒坦克歼击车",c2:"aqua"}
+execute if score @s djzc444_pd.pick_g matches 13 run data modify storage djzc444_pd:ui menu merge value {s2:"M-102快速侦察载具",c2:"aqua"}
 
 # 槽 3
 execute if score @s djzc444_pd.pick_b matches 1 run data modify storage djzc444_pd:ui menu merge value {s3:"飞鹰500kg",c3:"red"}
@@ -48,5 +50,6 @@ execute if score @s djzc444_pd.pick_b matches 9 run data modify storage djzc444_
 execute if score @s djzc444_pd.pick_b matches 10 run data modify storage djzc444_pd:ui menu merge value {s3:"毒气地雷",c3:"green"}
 execute if score @s djzc444_pd.pick_b matches 11 run data modify storage djzc444_pd:ui menu merge value {s3:"矛枪",c3:"aqua"}
 execute if score @s djzc444_pd.pick_b matches 12 run data modify storage djzc444_pd:ui menu merge value {s3:"堡垒坦克歼击车",c3:"aqua"}
+execute if score @s djzc444_pd.pick_b matches 13 run data modify storage djzc444_pd:ui menu merge value {s3:"M-102快速侦察载具",c3:"aqua"}
 
 function djzc444_pd:dialog/loadout_dialog with storage djzc444_pd:ui menu

@@ -42,6 +42,7 @@ scoreboard objectives add djzc444_pd.cd_9 dummy
 scoreboard objectives add djzc444_pd.cd_10 dummy
 scoreboard objectives add djzc444_pd.cd_11 dummy
 scoreboard objectives add djzc444_pd.cd_12 dummy
+scoreboard objectives add djzc444_pd.cd_13 dummy
 scoreboard objectives add djzc444_pd.u_1 dummy
 scoreboard objectives add djzc444_pd.u_2 dummy
 scoreboard objectives add djzc444_pd.u_8 dummy

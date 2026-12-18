@@ -9,5 +9,7 @@ execute if score @s djzc444_pd.kind matches 2 run function djzc444_pd:stratagem/
 execute if score @s djzc444_pd.kind matches 5 run function djzc444_pd:stratagem/entries/sentry_mg43/beam_tick
 execute if score @s djzc444_pd.kind matches 8 run function djzc444_pd:stratagem/entries/sentry_mg43/beam_tick
 execute if score @s djzc444_pd.kind matches 7 run function djzc444_pd:stratagem/entries/mech_emancipator/beam_tick
+execute if score @s djzc444_pd.kind matches 9 run function djzc444_pd:stratagem/entries/mech_emancipator/beam_tick
+execute if score @s djzc444_pd.kind matches 10 run function djzc444_pd:stratagem/entries/mech_emancipator/beam_tick
 
 execute if score @s djzc444_pd.fuse matches ..0 run function djzc444_pd:stratagem/projectile/detonate

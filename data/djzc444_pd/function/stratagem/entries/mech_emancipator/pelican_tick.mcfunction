@@ -10,8 +10,9 @@ execute if score @s djzc444_pd.fuse matches 60 run playsound minecraft:entity.fi
 
 # 投放瞬间 (fuse=55)：熄灭蓝光柱 + 在信标正上方垂直投放对应重型载具（外骨骼或堡垒坦克歼击车，零水平位移）
 execute if score @s djzc444_pd.fuse matches 55 run function djzc444_pd:stratagem/fx/beam_kill
-execute if score @s djzc444_pd.fuse matches 55 if entity @s[tag=!pd_pelican_bastion] positioned ~ ~-3.5 ~ run function djzc444_pd:stratagem/entries/mech_emancipator/deploy_mech
+execute if score @s djzc444_pd.fuse matches 55 if entity @s[tag=!pd_pelican_bastion,tag=!pd_pelican_frv] positioned ~ ~-3.5 ~ run function djzc444_pd:stratagem/entries/mech_emancipator/deploy_mech
 execute if score @s djzc444_pd.fuse matches 55 if entity @s[tag=pd_pelican_bastion] positioned ~ ~-2.5 ~ run function djzc444_pd:stratagem/entries/tank_bastion/deploy_bastion
+execute if score @s djzc444_pd.fuse matches 55 if entity @s[tag=pd_pelican_frv] positioned ~ ~-3.5 ~ run function djzc444_pd:stratagem/entries/frv_m102/deploy_frv
 
 # Phase 3: 原地垂直拉升撤离
 execute if score @s djzc444_pd.fuse matches 1..46 run tp @s ~ ~0.65 ~ 0 0
