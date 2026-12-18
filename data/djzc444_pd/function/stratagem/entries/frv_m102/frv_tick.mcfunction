@@ -5,11 +5,11 @@ scoreboard players remove @s[scores={djzc444_pd.m_cdl=1..}] djzc444_pd.m_cdl 1
 scoreboard players remove @s[scores={djzc444_pd.m_cdr=1..}] djzc444_pd.m_cdr 1
 scoreboard players remove @s[scores={djzc444_pd.m_stomp=1..}] djzc444_pd.m_stomp 1
 
-# 一次性热更新旧车属性（避免每 tick 刷 attribute 导致客户端抖动）
-execute if entity @s[tag=!pd_frv_cfg2] run attribute @s minecraft:scale base set 0.82
-execute if entity @s[tag=!pd_frv_cfg2] run attribute @s minecraft:step_height base set 3.1
-execute if entity @s[tag=!pd_frv_cfg2] run attribute @s minecraft:movement_speed base set 0.475
-tag @s add pd_frv_cfg2
+# 一次性热更新旧车属性（无人时 scale 1.45 方便主驾登车，仅在上下车瞬间切 0.82，避免每 tick 刷 attribute）
+execute if entity @s[tag=!pd_frv_cfg3] run attribute @s minecraft:scale base set 1.45
+execute if entity @s[tag=!pd_frv_cfg3] run attribute @s minecraft:step_height base set 3.1
+execute if entity @s[tag=!pd_frv_cfg3] run attribute @s minecraft:movement_speed base set 0.475
+tag @s add pd_frv_cfg3
 
 # 兜底永久隐身 + 马鞍不可取下
 effect give @s minecraft:invisibility 5 0 true
@@ -63,13 +63,15 @@ execute positioned ~ ~6.0 ~ as @e[type=interaction,tag=pd_frv_gctrl] if score @s
 # 3) 转发前/后中继受击箱伤害至 320 HP 主血池
 execute as @e[type=villager,tag=pd_frv_hb] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run function djzc444_pd:stratagem/entries/frv_m102/relay_hb
 
-# 4) 状态切换式修改 NoAI / Invulnerable（绝不在驾驶中每 tick 执行 data modify，彻底消除车身抽搐！）
+# 4) 状态切换式修改 NoAI / Invulnerable / scale（仅在上下车瞬间改一次，驾驶中 0 次 data modify 与 attribute，彻底消除抽搐且主驾秒上车！）
 execute if entity @s[tag=!pd_frv_dropping,tag=pd_has_driver,tag=!pd_frv_driven] run data modify entity @s NoAI set value 0b
 execute if entity @s[tag=!pd_frv_dropping,tag=pd_has_driver,tag=!pd_frv_driven] run data modify entity @s Invulnerable set value 1b
+execute if entity @s[tag=!pd_frv_dropping,tag=pd_has_driver,tag=!pd_frv_driven] run attribute @s minecraft:scale base set 0.82
 execute if entity @s[tag=!pd_frv_dropping,tag=pd_has_driver,tag=!pd_frv_driven] run tag @s add pd_frv_driven
 
 execute if entity @s[tag=!pd_frv_dropping,tag=!pd_has_driver,tag=pd_frv_driven] run data modify entity @s NoAI set value 1b
 execute if entity @s[tag=!pd_frv_dropping,tag=!pd_has_driver,tag=pd_frv_driven] run data modify entity @s Invulnerable set value 0b
+execute if entity @s[tag=!pd_frv_dropping,tag=!pd_has_driver,tag=pd_frv_driven] run attribute @s minecraft:scale base set 1.45
 execute if entity @s[tag=!pd_frv_dropping,tag=!pd_has_driver,tag=pd_frv_driven] run attribute @s minecraft:movement_speed base set 0.475
 execute if entity @s[tag=!pd_frv_dropping,tag=!pd_has_driver,tag=pd_frv_driven] run tag @s remove pd_frv_rev
 execute if entity @s[tag=!pd_frv_dropping,tag=!pd_has_driver,tag=pd_frv_driven] run tag @s remove pd_frv_driven
