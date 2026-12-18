@@ -58,9 +58,13 @@ scoreboard players operation #mz djzc444_pd.calc = #dz djzc444_pd.calc
 scoreboard players operation #mz djzc444_pd.calc *= #2400 djzc444_pd.const
 scoreboard players operation #mz djzc444_pd.calc /= #mag djzc444_pd.calc
 
-# 从车顶炮口直接发射无重力高速箭矢（damage:16.0d，75 tick 自动清理）
+# 从车顶炮口前方 1.8 格直接发射无重力高速箭矢（damage:16.0d，绑定所有者 Owner 防自伤/防误伤队友，75 tick 自动清理）
 kill @e[tag=pd_frv_arrow_new]
-execute rotated ~ 0 positioned ^ ^3.82 ^-1.10 facing entity @e[tag=pd_frv_target,limit=1] eyes positioned ^ ^ ^1.1 run summon minecraft:arrow ~ ~ ~ {Tags:["pd_sentry_arrow","pd_frv_arrow_new"],NoGravity:1b,damage:16.0d,pickup:0b,crit:1b,Motion:[0.0d,0.0d,0.0d]}
+execute rotated ~ 0 positioned ^ ^3.82 ^-1.10 facing entity @e[tag=pd_frv_target,limit=1] eyes positioned ^ ^ ^1.8 run summon minecraft:arrow ~ ~ ~ {Tags:["pd_sentry_arrow","pd_frv_arrow_new"],NoGravity:1b,damage:16.0d,pickup:0b,crit:1b,Motion:[0.0d,0.0d,0.0d]}
+data modify entity @e[type=minecraft:arrow,tag=pd_frv_arrow_new,limit=1] Owner set from entity @s UUID
+data modify storage djzc444_pd:stratagem combat set value {owner:0}
+execute store result storage djzc444_pd:stratagem combat.owner int 1 run scoreboard players get @s djzc444_pd.owner
+function djzc444_pd:stratagem/entries/frv_m102/set_arrow_owner with storage djzc444_pd:stratagem combat
 scoreboard players set @e[tag=pd_frv_arrow_new,limit=1] djzc444_pd.life 75
 execute store result entity @e[tag=pd_frv_arrow_new,limit=1] Motion[0] double 0.001 run scoreboard players get #mx djzc444_pd.calc
 execute store result entity @e[tag=pd_frv_arrow_new,limit=1] Motion[1] double 0.001 run scoreboard players get #my djzc444_pd.calc
