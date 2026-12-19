@@ -1,16 +1,16 @@
 # 鹈鹕-1 机鼻自动机炮（发射与 AC-8 穿甲高爆模式完全相同的 pd_ac_proj 弹体）
-# 备弹 75 发（Debug 无限）；索敌半径 70m（就近）；射速：1.5s 内打 3 发（间隔 10 tick），停 1.2s（24 tick），循环。
+# 备弹 75 发（Debug 无限）；索敌半径 35m（就近）；射速：1.5s 内打 3 发（间隔 10 tick），停 1.2s（24 tick），循环。
 execute if score @s djzc444_pd.m_cdr matches 1.. run return 0
 execute if score @s djzc444_pd.m_ar matches ..0 run return 0
 
 tag @e[tag=pd_pel_cand] remove pd_pel_cand
 tag @e[tag=pd_pel_target] remove pd_pel_target
-execute if score @s djzc444_pd.team matches 1 at @s run tag @e[type=player,team=T,gamemode=!spectator,distance=..70] add pd_pel_cand
-execute if score @s djzc444_pd.team matches 2 at @s run tag @e[type=player,team=CT,gamemode=!spectator,distance=..70] add pd_pel_cand
-execute if score @s djzc444_pd.team matches 1 at @s run tag @e[type=#djzc444_pd:sentry_hostile,distance=..70,team=!CT] add pd_pel_cand
-execute if score @s djzc444_pd.team matches 2 at @s run tag @e[type=#djzc444_pd:sentry_hostile,distance=..70,team=!T] add pd_pel_cand
-execute unless score @s djzc444_pd.team matches 1..2 at @s run tag @e[type=#djzc444_pd:sentry_hostile,distance=..70] add pd_pel_cand
-execute at @s run tag @e[tag=pd_pel_cand,distance=..70,sort=nearest,limit=1] add pd_pel_target
+execute if score @s djzc444_pd.team matches 1 at @s run tag @e[type=player,team=T,gamemode=!spectator,distance=..35] add pd_pel_cand
+execute if score @s djzc444_pd.team matches 2 at @s run tag @e[type=player,team=CT,gamemode=!spectator,distance=..35] add pd_pel_cand
+execute if score @s djzc444_pd.team matches 1 at @s run tag @e[type=#djzc444_pd:sentry_hostile,distance=..35,team=!CT] add pd_pel_cand
+execute if score @s djzc444_pd.team matches 2 at @s run tag @e[type=#djzc444_pd:sentry_hostile,distance=..35,team=!T] add pd_pel_cand
+execute unless score @s djzc444_pd.team matches 1..2 at @s run tag @e[type=#djzc444_pd:sentry_hostile,distance=..35] add pd_pel_cand
+execute at @s run tag @e[tag=pd_pel_cand,distance=..35,sort=nearest,limit=1] add pd_pel_target
 tag @e[tag=pd_pel_cand] remove pd_pel_cand
 execute unless entity @e[tag=pd_pel_target] run return 0
 
