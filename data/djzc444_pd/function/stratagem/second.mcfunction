@@ -16,6 +16,7 @@ scoreboard players remove @a[scores={djzc444_pd.cd_10=1..}] djzc444_pd.cd_10 1
 scoreboard players remove @a[scores={djzc444_pd.cd_11=1..}] djzc444_pd.cd_11 1
 scoreboard players remove @a[scores={djzc444_pd.cd_12=1..}] djzc444_pd.cd_12 1
 scoreboard players remove @a[scores={djzc444_pd.cd_13=1..}] djzc444_pd.cd_13 1
+scoreboard players remove @a[scores={djzc444_pd.cd_14=1..}] djzc444_pd.cd_14 1
 
 # --- HUD ---
 function djzc444_pd:stratagem/hud/refresh_all

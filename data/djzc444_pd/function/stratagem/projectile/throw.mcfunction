@@ -26,4 +26,7 @@ function djzc444_pd:stratagem/projectile/throw_bastion
 execute if entity @s[tag=pd_threw_ok] run return 0
 
 function djzc444_pd:stratagem/projectile/throw_frv
+execute if entity @s[tag=pd_threw_ok] run return 0
+
+function djzc444_pd:stratagem/projectile/throw_pelican
 tag @s remove pd_threw_ok

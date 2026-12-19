@@ -29,6 +29,13 @@ kill @e[tag=pd_frv_sub]
 kill @e[type=block_display,tag=pd_frv_part]
 kill @e[type=block_display,tag=pd_frv_turret]
 kill @e[type=interaction,tag=pd_frv_gctrl]
+kill @e[type=horse,tag=pd_pelican_fly]
+kill @e[type=villager,tag=pd_pelican_hb]
+kill @e[tag=pd_pelican_sub]
+kill @e[type=block_display,tag=pd_pelican_fly_part]
+kill @e[type=block_display,tag=pd_pelican_turret]
+kill @e[type=armor_stand,tag=pd_pelican_lock]
+kill @e[type=interaction,tag=pd_pelican_gctrl]
 kill @e[type=marker,tag=pd_b_shell]
 kill @e[type=armor_stand,tag=pd_mech_lock]
 kill @e[type=interaction,tag=pd_mech_ctrl]
@@ -85,6 +92,7 @@ scoreboard players reset * djzc444_pd.cd_10
 scoreboard players reset * djzc444_pd.cd_11
 scoreboard players reset * djzc444_pd.cd_12
 scoreboard players reset * djzc444_pd.cd_13
+scoreboard players reset * djzc444_pd.cd_14
 scoreboard players reset * djzc444_pd.u_1
 scoreboard players reset * djzc444_pd.u_2
 scoreboard players reset * djzc444_pd.u_8

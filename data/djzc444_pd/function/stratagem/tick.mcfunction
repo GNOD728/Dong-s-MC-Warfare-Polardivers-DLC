@@ -24,15 +24,21 @@ execute as @e[type=marker,tag=pd_napalm_pool] at @s run function djzc444_pd:stra
 # --- 解放者外骨骼 & 堡垒坦克歼击车：鹈鹕号空投 + 重型载具驱动 + 下车清除舱内无敌 ---
 tag @a[tag=pd_in_mech] add pd_was_in_mech
 tag @a remove pd_in_mech
+tag @a[tag=pd_in_pelican] add pd_was_in_pelican
+tag @a remove pd_in_pelican
 execute as @e[type=marker,tag=pd_pelican] at @s run function djzc444_pd:stratagem/entries/mech_emancipator/pelican_tick
 execute as @e[type=horse,tag=pd_mech] at @s run function djzc444_pd:stratagem/entries/mech_emancipator/mech_tick
 execute as @e[type=horse,tag=pd_bastion] at @s run function djzc444_pd:stratagem/entries/tank_bastion/bastion_tick
 execute as @e[type=horse,tag=pd_frv] at @s run function djzc444_pd:stratagem/entries/frv_m102/frv_tick
+execute as @e[type=horse,tag=pd_pelican_fly] at @s run function djzc444_pd:stratagem/entries/pelican_transport/pelican_tick
 execute as @a[tag=pd_was_in_mech,tag=!pd_in_mech] run effect clear @s minecraft:resistance
+execute as @a[tag=pd_was_in_pelican,tag=!pd_in_pelican] at @s if block ~ ~-2.0 ~ #minecraft:replaceable run effect give @s minecraft:slow_falling 20 0 true
 tag @a remove pd_was_in_mech
+tag @a remove pd_was_in_pelican
 execute as @e[type=interaction,tag=pd_mech_ctrl] at @s run function djzc444_pd:stratagem/entries/mech_emancipator/ctrl_orphan_check
 execute as @e[type=interaction,tag=pd_bastion_ctrl] at @s run function djzc444_pd:stratagem/entries/tank_bastion/cleanup_orphans
 execute as @e[type=interaction,tag=pd_frv_gctrl] at @s run function djzc444_pd:stratagem/entries/frv_m102/cleanup_orphans
+execute as @e[type=interaction,tag=pd_pelican_gctrl] at @s run function djzc444_pd:stratagem/entries/pelican_transport/cleanup_orphans
 execute as @e[type=marker,tag=pd_mech_ac] at @s run function djzc444_pd:stratagem/entries/mech_emancipator/ac_tick
 execute as @e[type=marker,tag=pd_b_shell] at @s run function djzc444_pd:stratagem/entries/tank_bastion/shell_tick
 execute as @e[type=marker,tag=pd_ac_proj] at @s run function djzc444_pd:stratagem/entries/ac8_autocannon/proj_tick

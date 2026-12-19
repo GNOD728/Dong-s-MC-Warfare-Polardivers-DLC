@@ -44,6 +44,7 @@ scoreboard players add @s djzc444_pd.cd_10 0
 scoreboard players add @s djzc444_pd.cd_11 0
 scoreboard players add @s djzc444_pd.cd_12 0
 scoreboard players add @s djzc444_pd.cd_13 0
+scoreboard players add @s djzc444_pd.cd_14 0
 execute unless score @s djzc444_pd.u_1 matches 0.. run scoreboard players set @s djzc444_pd.u_1 2
 execute unless score @s djzc444_pd.u_2 matches 0.. run scoreboard players set @s djzc444_pd.u_2 3
 execute unless score @s djzc444_pd.u_8 matches 0.. run scoreboard players set @s djzc444_pd.u_8 3

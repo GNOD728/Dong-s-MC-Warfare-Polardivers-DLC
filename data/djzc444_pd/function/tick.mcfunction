@@ -18,10 +18,10 @@ execute as @a[scores={djzc444_pd.dlc=16}] run function djzc444_pd:admin/clear_se
 execute as @a[scores={djzc444_pd.dlc=17}] run function djzc444_pd:admin/clear_all_deployables
 execute as @a[scores={djzc444_pd.dlc=18}] run function djzc444_pd:admin/op_panel
 execute as @a[scores={djzc444_pd.dlc=20}] run function djzc444_pd:admin/debug_gear
-execute as @a[scores={djzc444_pd.dlc=21..34}] run function djzc444_pd:admin/give_debug_gear
+execute as @a[scores={djzc444_pd.dlc=21..35}] run function djzc444_pd:admin/give_debug_gear
 scoreboard players reset @a[scores={djzc444_pd.dlc=..-1}] djzc444_pd.dlc
 scoreboard players reset @a[scores={djzc444_pd.dlc=19}] djzc444_pd.dlc
-scoreboard players reset @a[scores={djzc444_pd.dlc=35..}] djzc444_pd.dlc
+scoreboard players reset @a[scores={djzc444_pd.dlc=36..}] djzc444_pd.dlc
 scoreboard players enable @a djzc444_pd.dlc
 execute as @e[type=husk,tag=pd_dummy_init] at @s run function djzc444_pd:dummy/init_spawned
 execute as @e[type=husk,tag=pd_dummy,tag=!pd_dummy_init] at @s run function djzc444_pd:dummy/tick
@@ -76,6 +76,7 @@ execute if score debug djzc.option matches 1 run scoreboard players set @a[tag=p
 execute if score debug djzc.option matches 1 run scoreboard players set @a[tag=pd_diver] djzc444_pd.cd_11 0
 execute if score debug djzc.option matches 1 run scoreboard players set @a[tag=pd_diver] djzc444_pd.cd_12 0
 execute if score debug djzc.option matches 1 run scoreboard players set @a[tag=pd_diver] djzc444_pd.cd_13 0
+execute if score debug djzc.option matches 1 run scoreboard players set @a[tag=pd_diver] djzc444_pd.cd_14 0
 execute if score debug djzc.option matches 1 run scoreboard players set @a[tag=pd_diver] djzc444_pd.u_1 2
 execute if score debug djzc.option matches 1 run scoreboard players set @a[tag=pd_diver] djzc444_pd.u_2 3
 execute if score debug djzc.option matches 1 run scoreboard players set @a[tag=pd_diver] djzc444_pd.u_8 3

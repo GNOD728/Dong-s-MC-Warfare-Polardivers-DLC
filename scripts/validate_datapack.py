@@ -132,10 +132,10 @@ for r, _, files in os.walk(DATA_DIR):
                 if m not in tags:
                     errors.append(f"MISSING_TAG: {rel}:{i}: {m}")
 
-# 5. Verify 13 unique stratagem codes in registry
+# 5. Verify 14 unique stratagem codes in registry
 reg_path = os.path.join(PD_DIR, "function", "stratagem", "registry", "load.mcfunction")
 codes = re.findall(r"code:(\d+)", open(reg_path, encoding="utf-8").read())
-if len(codes) != 13 or len(set(codes)) != 13:
+if len(codes) != 14 or len(set(codes)) != 14:
     errors.append(f"STRATAGEM_CODES_ERROR: {codes}")
 
 # 6. Verify key host-compatibility entrypoints exist

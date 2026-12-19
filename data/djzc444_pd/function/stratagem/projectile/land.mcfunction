@@ -14,3 +14,4 @@ execute if score @s djzc444_pd.kind matches 7 run function djzc444_pd:stratagem/
 execute if score @s djzc444_pd.kind matches 8 run function djzc444_pd:stratagem/entries/gas_mines/land
 execute if score @s djzc444_pd.kind matches 9 run function djzc444_pd:stratagem/entries/tank_bastion/land
 execute if score @s djzc444_pd.kind matches 10 run function djzc444_pd:stratagem/entries/frv_m102/land
+execute if score @s djzc444_pd.kind matches 11 run function djzc444_pd:stratagem/entries/pelican_transport/land

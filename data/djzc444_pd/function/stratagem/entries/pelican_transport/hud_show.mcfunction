@@ -1,0 +1,1 @@
+$title @s actionbar [{text:"[鹈鹕-1] ",color:"aqua",bold:true},{text:"机体 $(hp)/400",color:"$(hc)"},{text:"  |  ",color:"dark_gray"},{text:"乘员 $(crew)/5",color:"white"},{text:"  |  ",color:"dark_gray"},{text:"机炮 $(ammo)/75",color:"gold"},{text:"  |  ",color:"dark_gray"},{text:"干扰弹(空格) $(flares)/3 ($(fcd)s)",color:"yellow"}]

@@ -43,6 +43,7 @@ scoreboard objectives add djzc444_pd.cd_10 dummy
 scoreboard objectives add djzc444_pd.cd_11 dummy
 scoreboard objectives add djzc444_pd.cd_12 dummy
 scoreboard objectives add djzc444_pd.cd_13 dummy
+scoreboard objectives add djzc444_pd.cd_14 dummy
 scoreboard objectives add djzc444_pd.u_1 dummy
 scoreboard objectives add djzc444_pd.u_2 dummy
 scoreboard objectives add djzc444_pd.u_8 dummy
@@ -69,6 +70,7 @@ scoreboard objectives add djzc444_pd.m_legs dummy
 # --- 常量（伪玩家）---
 scoreboard players set #7 djzc444_pd.const 7
 scoreboard players set #10 djzc444_pd.const 10
+scoreboard players set #20 djzc444_pd.const 20
 scoreboard players set #32 djzc444_pd.const 32
 scoreboard players set #42 djzc444_pd.const 42
 scoreboard players set #45 djzc444_pd.const 45

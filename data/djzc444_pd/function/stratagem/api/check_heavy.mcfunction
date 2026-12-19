@@ -12,3 +12,5 @@ execute if entity @s[tag=pd_bastion] run tag @s add pd_is_heavy
 execute if entity @s[tag=pd_bastion_hb] run tag @s add pd_is_heavy
 execute if entity @s[tag=pd_sentry] run tag @s add pd_is_heavy
 execute if entity @s[tag=pd_rocket_sentry] run tag @s add pd_is_heavy
+execute if entity @s[tag=pd_pelican_fly] run tag @s add pd_is_heavy
+execute if entity @s[tag=pd_pelican_hb] run tag @s add pd_is_heavy
