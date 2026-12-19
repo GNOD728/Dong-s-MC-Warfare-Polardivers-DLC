@@ -65,15 +65,10 @@ kill @e[type=arrow,tag=pd_sentry_arrow,scores={djzc444_pd.life=0}]
 execute if score #clock djzc444_pd.tick20 matches 0 as @e[type=villager,tag=pd_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_mg43/fire
 execute if score #clock djzc444_pd.tick20 matches 10 as @e[type=villager,tag=pd_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_mg43/fire
 execute if score #clock djzc444_pd.tick20 matches 0 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
-execute if score #clock djzc444_pd.tick20 matches 2 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
 execute if score #clock djzc444_pd.tick20 matches 4 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
-execute if score #clock djzc444_pd.tick20 matches 6 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
 execute if score #clock djzc444_pd.tick20 matches 8 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
-execute if score #clock djzc444_pd.tick20 matches 10 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
 execute if score #clock djzc444_pd.tick20 matches 12 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
-execute if score #clock djzc444_pd.tick20 matches 14 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
 execute if score #clock djzc444_pd.tick20 matches 16 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
-execute if score #clock djzc444_pd.tick20 matches 18 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
 execute as @e[type=interaction,tag=pd_fs_ctrl] at @s run function djzc444_pd:stratagem/entries/sentry_flame/ctrl_tick
 
 # --- 哨戒机枪与火箭哨戒炮视觉部件（block_display + Marker 盔甲架）：对应本体已死则立刻移除 ---

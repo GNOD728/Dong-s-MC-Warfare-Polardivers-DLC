@@ -24,8 +24,8 @@ $dialog show @s {\
  {label:{text:"堡垒坦克歼击车",color:"aqua"},tooltip:{text:"←↓→↓←↓↑↓↑ · 3人重型坦克歼击车(800HP甲18韧9) · 左键120mm主炮/右键箭矢机枪/空格原版防空导弹(6发) · 双副驾空格探头作战 · 240sCD/限2次",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 22"}},\
  {label:{text:"M-102快速侦察载具",color:"aqua"},tooltip:{text:"←↓→↓→↓↑ · 4人高速突击侦察车(320HP甲12韧4 · 1主驾+3车厢乘员40%减伤空格探头 · 车顶自动箭矢炮台300发/3发秒/16伤+重甲4伤/25格) · 150sCD/无限次数",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 23"}},\
  {label:{text:"鹈鹕二号空中运输机",color:"aqua"},tooltip:{text:"←↑→↓←↑ · 运输直升机(400HP甲10韧3 · 1机长+4后舱乘员100%减伤 · 空格起飞+俯仰WS飞行10m/s·升3m/s · 自动干扰弹30s/1发 · 机鼻自动机炮50发/35m/3连发 · 空中下机缓降I · 380sCD/无限)",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 24"}},\
- {label:{text:"轨道激光",color:"red"},tooltip:{text:"→↓↑→↓ · 1.5s后降下15s自动索敌激光柱 (20直接伤/重甲+10/点燃6伤秒 · 180sCD/无限次数)",color:"red"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 25"}},\
+ {label:{text:"轨道激光",color:"red"},tooltip:{text:"→↓↑→↓ · 1.5s后降下15s自动索敌激光柱 (60伤/s · 重甲+20/s · 点燃6伤秒 · 180sCD/无限次数)",color:"red"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 25"}},\
  {label:{text:"飞鹰扫射",color:"red"},tooltip:{text:"↑→→ · 0.8s超短前摇直线扫射26格 (25伤/重甲+10 · 5发充能/30sCD)",color:"red"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 26"}},\
- {label:{text:"火焰哨戒炮",color:"green"},tooltip:{text:"↓↑→↓ · 200HP · 18m近距火柱喷射(50DPS+点燃) · 被摧毁爆炸45伤 · 100sCD",color:"green"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 27"}},\
+ {label:{text:"火焰哨戒炮",color:"green"},tooltip:{text:"↓↑→↓ · 200HP · 18m近距火柱喷射(35DPS+点燃) · 被摧毁爆炸45伤 · 100sCD",color:"green"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 27"}},\
  {label:{text:"一键清空所有战备",color:"gray"},tooltip:{text:"一次性清空全部 3 个战备槽位",color:"gray"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 10"}},\
  {label:{text:"确认部署",color:"gold",bold:true},action:{type:"run_command",command:"trigger djzc444_pd.ui set 99"}}]}

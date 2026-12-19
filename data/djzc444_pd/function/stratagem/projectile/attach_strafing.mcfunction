@@ -4,7 +4,7 @@ scoreboard players add #next_pid djzc444_pd.pid 1
 scoreboard players operation @e[tag=pd_proj_new,limit=1] djzc444_pd.pid = #next_pid djzc444_pd.pid
 kill @e[tag=pd_proj_marker_new]
 execute at @e[tag=pd_proj_new,limit=1] run summon minecraft:marker ~ ~ ~ {Tags:["pd_proj","pd_proj_marker_new"]}
-execute at @e[tag=pd_proj_new,limit=1] run tp @e[type=marker,tag=pd_proj_marker_new,limit=1] ~ ~ ~ ~ 0
+execute at @e[tag=pd_proj_new,limit=1] rotated as @s run tp @e[type=marker,tag=pd_proj_marker_new,limit=1] ~ ~ ~ ~ 0
 scoreboard players operation @e[tag=pd_proj_marker_new,limit=1] djzc444_pd.pid = #next_pid djzc444_pd.pid
 scoreboard players set @e[tag=pd_proj_marker_new,limit=1] djzc444_pd.kind 13
 scoreboard players set @e[tag=pd_proj_marker_new,limit=1] djzc444_pd.landed 0
