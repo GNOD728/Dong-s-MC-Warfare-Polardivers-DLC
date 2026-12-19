@@ -4,5 +4,5 @@ execute if score #hb_hp djzc444_pd.calc matches 4000.. run return 0
 
 scoreboard players set #hb_dmg djzc444_pd.calc 4000
 scoreboard players operation #hb_dmg djzc444_pd.calc -= #hb_hp djzc444_pd.calc
-execute as @e[type=horse,tag=pd_pelican_cur,limit=1] at @s run function djzc444_pd:stratagem/entries/pelican_transport/relay_apply
+execute as @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] at @s run function djzc444_pd:stratagem/entries/pelican_transport/relay_apply
 data modify entity @s Health set value 400.0f

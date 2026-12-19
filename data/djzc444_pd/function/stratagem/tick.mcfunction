@@ -30,7 +30,7 @@ execute as @e[type=marker,tag=pd_pelican] at @s run function djzc444_pd:stratage
 execute as @e[type=horse,tag=pd_mech] at @s run function djzc444_pd:stratagem/entries/mech_emancipator/mech_tick
 execute as @e[type=horse,tag=pd_bastion] at @s run function djzc444_pd:stratagem/entries/tank_bastion/bastion_tick
 execute as @e[type=horse,tag=pd_frv] at @s run function djzc444_pd:stratagem/entries/frv_m102/frv_tick
-execute as @e[type=horse,tag=pd_pelican_fly] at @s run function djzc444_pd:stratagem/entries/pelican_transport/pelican_tick
+execute as @e[type=minecraft:happy_ghast,tag=pd_pelican_fly] at @s run function djzc444_pd:stratagem/entries/pelican_transport/pelican_tick
 execute as @a[tag=pd_was_in_mech,tag=!pd_in_mech] run effect clear @s minecraft:resistance
 execute as @a[tag=pd_was_in_pelican,tag=!pd_in_pelican] at @s if block ~ ~-2.0 ~ #minecraft:replaceable run effect give @s minecraft:slow_falling 20 0 true
 tag @a remove pd_was_in_mech
