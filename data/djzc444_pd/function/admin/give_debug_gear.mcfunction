@@ -59,7 +59,7 @@ execute if score @s djzc444_pd.dlc matches 33 run give @s minecraft:snowball[min
 execute if score @s djzc444_pd.dlc matches 34 run give @s minecraft:snowball[minecraft:item_model="minecraft:lapis_lazuli",minecraft:custom_name={text:"M-102快速侦察载具",color:"aqua",italic:false},minecraft:lore=[{text:"右键远投 · 4人高速突击侦察车 (320HP甲12韧4 · 车顶自动箭矢炮台300发)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_frv"]}] 1
 
 # 35: 鹈鹕-1 空中运输机
-execute if score @s djzc444_pd.dlc matches 35 run give @s minecraft:snowball[minecraft:item_model="minecraft:phantom_membrane",minecraft:custom_name={text:"鹈鹕-1空中运输机",color:"aqua",italic:false},minecraft:lore=[{text:"右键远投 · 可驾驶鹈鹕-1 (400HP甲10韧3 · 1+4乘员 · 机鼻自动机炮75发 · 干扰弹)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_pelican"]}] 1
+execute if score @s djzc444_pd.dlc matches 35 run give @s minecraft:snowball[minecraft:item_model="minecraft:lapis_lazuli",minecraft:custom_name={text:"鹈鹕-1空中运输机",color:"aqua",italic:false},minecraft:lore=[{text:"右键远投 · 可驾驶鹈鹕-1 (400HP甲10韧3 · 1+4乘员 · 机鼻自动机炮75发 · 干扰弹)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_pelican"]}] 1
 
 playsound minecraft:entity.item.pickup player @s ~ ~ ~ 0.8 1.2
 scoreboard players reset @s djzc444_pd.dlc
