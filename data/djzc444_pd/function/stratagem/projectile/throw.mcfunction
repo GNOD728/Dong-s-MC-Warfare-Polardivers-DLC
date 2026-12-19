@@ -29,4 +29,13 @@ function djzc444_pd:stratagem/projectile/throw_frv
 execute if entity @s[tag=pd_threw_ok] run return 0
 
 function djzc444_pd:stratagem/projectile/throw_pelican
+execute if entity @s[tag=pd_threw_ok] run return 0
+
+function djzc444_pd:stratagem/projectile/throw_laser
+execute if entity @s[tag=pd_threw_ok] run return 0
+
+function djzc444_pd:stratagem/projectile/throw_strafing
+execute if entity @s[tag=pd_threw_ok] run return 0
+
+function djzc444_pd:stratagem/projectile/throw_flame_sentry
 tag @s remove pd_threw_ok

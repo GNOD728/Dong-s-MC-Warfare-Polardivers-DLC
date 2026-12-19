@@ -59,7 +59,16 @@ execute if score @s djzc444_pd.dlc matches 33 run give @s minecraft:snowball[min
 execute if score @s djzc444_pd.dlc matches 34 run give @s minecraft:snowball[minecraft:item_model="minecraft:lapis_lazuli",minecraft:custom_name={text:"M-102快速侦察载具",color:"aqua",italic:false},minecraft:lore=[{text:"右键远投 · 4人高速突击侦察车 (320HP甲12韧4 · 车顶自动箭矢炮台300发)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_frv"]}] 1
 
 # 35: 鹈鹕二号空中运输机
-execute if score @s djzc444_pd.dlc matches 35 run give @s minecraft:snowball[minecraft:item_model="minecraft:lapis_lazuli",minecraft:custom_name={text:"鹈鹕二号空中运输机",color:"aqua",italic:false},minecraft:lore=[{text:"右键远投 · 可驾驶鹈鹕二号 (400HP甲10韧3 · 1+4乘员 · 机鼻自动机炮75发 · 干扰弹)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_pelican"]}] 1
+execute if score @s djzc444_pd.dlc matches 35 run give @s minecraft:snowball[minecraft:item_model="minecraft:lapis_lazuli",minecraft:custom_name={text:"鹈鹕二号空中运输机",color:"aqua",italic:false},minecraft:lore=[{text:"右键远投 · 可驾驶鹈鹕二号 (400HP甲10韧3 · 1+4乘员 · 机鼻自动机炮50发 · 干扰弹)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_pelican"]}] 1
+
+# 36: 轨道激光
+execute if score @s djzc444_pd.dlc matches 36 run give @s minecraft:snowball[minecraft:item_model="minecraft:redstone",minecraft:custom_name={text:"轨道激光",color:"red",italic:false},minecraft:lore=[{text:"右键远投 · 15s自动索敌激光柱 (20伤/重甲+10/点燃6伤秒)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_laser"]}] 1
+
+# 37: 飞鹰扫射
+execute if score @s djzc444_pd.dlc matches 37 run give @s minecraft:snowball[minecraft:item_model="minecraft:redstone",minecraft:custom_name={text:"飞鹰扫射",color:"red",italic:false},minecraft:lore=[{text:"右键远投 · 0.8s直线扫射26格 (25伤/重甲+10)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_strafing"]}] 1
+
+# 38: 火焰哨戒炮
+execute if score @s djzc444_pd.dlc matches 38 run give @s minecraft:snowball[minecraft:item_model="minecraft:emerald",minecraft:custom_name={text:"火焰哨戒炮",color:"green",italic:false},minecraft:lore=[{text:"右键远投 · 200HP 火焰哨戒炮 (18m火柱 · 摧毁45伤爆炸)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_flame_sentry"]}] 1
 
 playsound minecraft:entity.item.pickup player @s ~ ~ ~ 0.8 1.2
 scoreboard players reset @s djzc444_pd.dlc

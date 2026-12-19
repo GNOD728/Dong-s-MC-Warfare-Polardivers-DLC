@@ -31,6 +31,9 @@ execute if score @s djzc444_pd.ui matches 21 run scoreboard players set #add djz
 execute if score @s djzc444_pd.ui matches 22 run scoreboard players set #add djzc444_pd.calc 12
 execute if score @s djzc444_pd.ui matches 23 run scoreboard players set #add djzc444_pd.calc 13
 execute if score @s djzc444_pd.ui matches 24 run scoreboard players set #add djzc444_pd.calc 14
-execute if score #add djzc444_pd.calc matches 1..14 run function djzc444_pd:class/pick_slot
+execute if score @s djzc444_pd.ui matches 25 run scoreboard players set #add djzc444_pd.calc 15
+execute if score @s djzc444_pd.ui matches 26 run scoreboard players set #add djzc444_pd.calc 16
+execute if score @s djzc444_pd.ui matches 27 run scoreboard players set #add djzc444_pd.calc 17
+execute if score #add djzc444_pd.calc matches 1..17 run function djzc444_pd:class/pick_slot
 
 function djzc444_pd:dialog/loadout_menu

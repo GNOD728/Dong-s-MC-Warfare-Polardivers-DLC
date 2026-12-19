@@ -1,4 +1,4 @@
-data modify storage djzc444_pd:stratagem p_hud set value {hp:400,crew:0,ammo:75,flares:2,fcd:0,hc:"green"}
+data modify storage djzc444_pd:stratagem p_hud set value {hp:400,crew:0,ammo:50,flares:1,fcd:0,hc:"green"}
 execute store result storage djzc444_pd:stratagem p_hud.hp int 1 run data get entity @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] Health 1
 execute store result storage djzc444_pd:stratagem p_hud.crew int 1 run scoreboard players get #p_crew djzc444_pd.calc
 execute store result storage djzc444_pd:stratagem p_hud.ammo int 1 run scoreboard players get @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] djzc444_pd.m_ar

@@ -4,8 +4,8 @@ scoreboard players operation #cur_mid djzc444_pd.mech_id = @s djzc444_pd.mech_id
 scoreboard players remove @s[scores={djzc444_pd.m_cdl=1..}] djzc444_pd.m_cdl 1
 scoreboard players remove @s[scores={djzc444_pd.m_cdr=1..}] djzc444_pd.m_cdr 1
 scoreboard players remove @s[scores={djzc444_pd.m_stomp=1..}] djzc444_pd.m_stomp 1
-execute if score @s djzc444_pd.m_cdl matches 0 if score @s djzc444_pd.m_flags matches ..1 run scoreboard players set @s djzc444_pd.m_flags 2
-execute if score debug djzc.option matches 1 run scoreboard players set @s djzc444_pd.m_flags 2
+execute if score @s djzc444_pd.m_cdl matches 0 if score @s djzc444_pd.m_flags matches ..0 run scoreboard players set @s djzc444_pd.m_flags 1
+execute if score debug djzc.option matches 1 run scoreboard players set @s djzc444_pd.m_flags 1
 
 # 兜底永久隐身 + 挽具/马鞍不可取下
 effect give @s minecraft:invisibility 5 0 true

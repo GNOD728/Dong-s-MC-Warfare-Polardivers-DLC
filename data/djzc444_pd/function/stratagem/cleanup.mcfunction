@@ -51,6 +51,10 @@ kill @e[type=marker,tag=pd_gas_mine]
 kill @e[type=block_display,tag=pd_gm_vis]
 kill @e[type=slime,tag=pd_gm_hb]
 kill @e[type=marker,tag=pd_gas_cloud]
+kill @e[type=marker,tag=pd_olaser]
+kill @e[type=marker,tag=pd_strafing_wave]
+kill @e[type=villager,tag=pd_flame_sentry]
+kill @e[type=interaction,tag=pd_fs_ctrl]
 kill @e[type=marker,tag=pd_spear_proj]
 kill @e[type=arrow,tag=pd_spear_tracked]
 kill @e[type=marker,tag=pd_rs_proj]
@@ -95,6 +99,10 @@ scoreboard players reset * djzc444_pd.cd_11
 scoreboard players reset * djzc444_pd.cd_12
 scoreboard players reset * djzc444_pd.cd_13
 scoreboard players reset * djzc444_pd.cd_14
+scoreboard players reset * djzc444_pd.cd_15
+scoreboard players reset * djzc444_pd.cd_16
+scoreboard players reset * djzc444_pd.cd_17
+scoreboard players reset * djzc444_pd.u_16
 scoreboard players reset * djzc444_pd.u_1
 scoreboard players reset * djzc444_pd.u_2
 scoreboard players reset * djzc444_pd.u_8

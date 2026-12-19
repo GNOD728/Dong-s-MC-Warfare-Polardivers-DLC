@@ -20,6 +20,8 @@ execute as @e[type=marker,tag=pd_airstrike_wave] at @s run function djzc444_pd:s
 execute as @e[type=marker,tag=pd_napalm_barrage] at @s run function djzc444_pd:stratagem/entries/orbital_napalm/barrage_tick
 execute as @e[type=marker,tag=pd_napalm_shell] at @s run function djzc444_pd:stratagem/entries/orbital_napalm/shell_tick
 execute as @e[type=marker,tag=pd_napalm_pool] at @s run function djzc444_pd:stratagem/entries/orbital_napalm/pool_tick
+execute as @e[type=marker,tag=pd_olaser] at @s run function djzc444_pd:stratagem/entries/orbital_laser/laser_tick
+execute as @e[type=marker,tag=pd_strafing_wave] at @s run function djzc444_pd:stratagem/entries/eagle_strafing/wave_tick
 
 # --- 解放者外骨骼 & 堡垒坦克歼击车：鹈鹕号空投 + 重型载具驱动 + 下车清除舱内无敌 ---
 tag @a[tag=pd_in_mech] add pd_was_in_mech
@@ -62,6 +64,17 @@ kill @e[type=arrow,tag=pd_sentry_arrow,scores={djzc444_pd.life=0}]
 # --- A/MG-43 哨戒机枪：每 10 tick（0.5 秒）开火一次（120 RPM）---
 execute if score #clock djzc444_pd.tick20 matches 0 as @e[type=villager,tag=pd_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_mg43/fire
 execute if score #clock djzc444_pd.tick20 matches 10 as @e[type=villager,tag=pd_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_mg43/fire
+execute if score #clock djzc444_pd.tick20 matches 0 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
+execute if score #clock djzc444_pd.tick20 matches 2 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
+execute if score #clock djzc444_pd.tick20 matches 4 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
+execute if score #clock djzc444_pd.tick20 matches 6 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
+execute if score #clock djzc444_pd.tick20 matches 8 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
+execute if score #clock djzc444_pd.tick20 matches 10 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
+execute if score #clock djzc444_pd.tick20 matches 12 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
+execute if score #clock djzc444_pd.tick20 matches 14 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
+execute if score #clock djzc444_pd.tick20 matches 16 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
+execute if score #clock djzc444_pd.tick20 matches 18 as @e[type=villager,tag=pd_flame_sentry] at @s run function djzc444_pd:stratagem/entries/sentry_flame/fire
+execute as @e[type=interaction,tag=pd_fs_ctrl] at @s run function djzc444_pd:stratagem/entries/sentry_flame/ctrl_tick
 
 # --- 哨戒机枪与火箭哨戒炮视觉部件（block_display + Marker 盔甲架）：对应本体已死则立刻移除 ---
 execute as @e[tag=pd_sentry_part] at @s run function djzc444_pd:stratagem/entries/sentry_mg43/part_tick

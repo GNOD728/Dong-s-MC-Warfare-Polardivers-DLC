@@ -10,10 +10,10 @@ scoreboard players operation @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_ne
 scoreboard players operation @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.owner = @s djzc444_pd.owner
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.team 0
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.fuse 44
-scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_ar 75
+scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_ar 50
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_al 0
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_cdr 0
-scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_flags 2
+scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_flags 1
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_cdl 0
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_stomp 0
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.orient 0
