@@ -27,7 +27,6 @@ execute if entity @s[tag=pd_has_pilot] run scoreboard players add #p_crew djzc44
 execute as @e[type=mule,tag=pd_pelican_sub] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] run scoreboard players add #p_crew djzc444_pd.calc 1
 
 # 1.5) 无人驾驶时：机头全向交互体响应右键直接上驾驶位（从机头前后左右右键皆可）
-execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot] rotated ~ 0 positioned ^ ^ ^0.8 as @e[type=interaction,tag=pd_pelican_board] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot] as @e[type=interaction,tag=pd_pelican_board] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction on target run ride @s mount @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1]
 execute as @e[type=interaction,tag=pd_pelican_board] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction run data remove entity @s interaction
 execute if entity @s[tag=pd_has_pilot] positioned ~ ~8.0 ~ as @e[type=interaction,tag=pd_pelican_board] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
@@ -41,33 +40,38 @@ execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot,tag=pd_pelic
 execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot,tag=pd_pelican_driven] run effect clear @s minecraft:levitation
 execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot,tag=pd_pelican_driven] run tag @s remove pd_pelican_driven
 
-# 3) 驱动机长位与 4 名后舱乘员
+# 3) 堡垒同款慢速水平转向阻尼（0.1° 精度，上限 2.5°/tick = 50°/秒）
+scoreboard players add @s djzc444_pd.orient 0
+execute if entity @s[tag=pd_has_pilot,tag=!pd_pelican_fly_dropping] store result score #tgt_yaw djzc444_pd.calc run data get entity @s Rotation[0] 10
+execute if entity @s[tag=pd_has_pilot,tag=!pd_pelican_fly_dropping] run scoreboard players operation #dyaw djzc444_pd.calc = #tgt_yaw djzc444_pd.calc
+execute if entity @s[tag=pd_has_pilot,tag=!pd_pelican_fly_dropping] run scoreboard players operation #dyaw djzc444_pd.calc -= @s djzc444_pd.orient
+execute if entity @s[tag=pd_has_pilot,tag=!pd_pelican_fly_dropping] if score #dyaw djzc444_pd.calc matches 1801.. run scoreboard players remove #dyaw djzc444_pd.calc 3600
+execute if entity @s[tag=pd_has_pilot,tag=!pd_pelican_fly_dropping] if score #dyaw djzc444_pd.calc matches ..-1801 run scoreboard players add #dyaw djzc444_pd.calc 3600
+execute if entity @s[tag=pd_has_pilot,tag=!pd_pelican_fly_dropping] if score #dyaw djzc444_pd.calc matches 1801.. run scoreboard players remove #dyaw djzc444_pd.calc 3600
+execute if entity @s[tag=pd_has_pilot,tag=!pd_pelican_fly_dropping] if score #dyaw djzc444_pd.calc matches ..-1801 run scoreboard players add #dyaw djzc444_pd.calc 3600
+execute if entity @s[tag=pd_has_pilot,tag=!pd_pelican_fly_dropping] if score #dyaw djzc444_pd.calc matches 26.. run scoreboard players set #dyaw djzc444_pd.calc 25
+execute if entity @s[tag=pd_has_pilot,tag=!pd_pelican_fly_dropping] if score #dyaw djzc444_pd.calc matches ..-26 run scoreboard players set #dyaw djzc444_pd.calc -25
+execute if entity @s[tag=pd_has_pilot,tag=!pd_pelican_fly_dropping] run scoreboard players operation @s djzc444_pd.orient += #dyaw djzc444_pd.calc
+execute if score @s djzc444_pd.orient matches 1801.. run scoreboard players remove @s djzc444_pd.orient 3600
+execute if score @s djzc444_pd.orient matches ..-1801 run scoreboard players add @s djzc444_pd.orient 3600
+
+# 4) 驱动机长位与 4 名后舱乘员
 execute if entity @s[tag=!pd_pelican_fly_dropping] on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/pelican_transport/pilot_tick
 execute as @e[type=mule,tag=pd_pelican_sub] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/pelican_transport/pass_tick
 
-# 4) 同步 3D 模型、机鼻炮塔、4 个后舱座椅、2 个中继受击箱、防空锁定信标与清理锚点
-execute rotated ~ 0 as @e[type=block_display,tag=pd_pelican_fly_part] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
-execute rotated ~ 0 positioned ^ ^0.15 ^1.85 as @e[type=block_display,tag=pd_pelican_turret] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
-execute rotated ~ 0 positioned ^1.25 ^0.35 ^-4.3 as @e[type=mule,tag=pd_pelican_p1] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
-execute rotated ~ 0 positioned ^-1.25 ^0.35 ^-4.3 as @e[type=mule,tag=pd_pelican_p2] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
-execute rotated ~ 0 positioned ^1.25 ^0.35 ^-6.3 as @e[type=mule,tag=pd_pelican_p3] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
-execute rotated ~ 0 positioned ^-1.25 ^0.35 ^-6.3 as @e[type=mule,tag=pd_pelican_p4] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
-execute rotated ~ 0 positioned ^ ^0.8 ^-0.8 as @e[type=villager,tag=pd_pelican_hb_f] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
-execute rotated ~ 0 positioned ^ ^0.9 ^-4.8 as @e[type=villager,tag=pd_pelican_hb_r] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
-execute rotated ~ 0 positioned ^ ^1.8 ^-2.4 as @e[type=armor_stand,tag=pd_pelican_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
-execute as @e[type=armor_stand,tag=pd_pelican_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run data modify entity @s OnGround set value 0b
-execute positioned ~ ~8.0 ~ as @e[type=interaction,tag=pd_pelican_gctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
+# 5) 按阻尼后朝向同步 3D 模型、机鼻炮塔、4 个后舱座椅、2 个中继受击箱、防空锁定信标与尾焰
+data modify storage djzc444_pd:stratagem p_rot set value {yaw:0.0f}
+execute store result storage djzc444_pd:stratagem p_rot.yaw float 0.1 run scoreboard players get @s djzc444_pd.orient
+function djzc444_pd:stratagem/entries/pelican_transport/sync_hull with storage djzc444_pd:stratagem p_rot
 
-# 5) 转发中继受击箱伤害至 400 HP 主血池
+# 6) 转发中继受击箱伤害至 400 HP 主血池
 execute as @e[type=villager,tag=pd_pelican_hb] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run function djzc444_pd:stratagem/entries/pelican_transport/relay_hb
 
-# 6) 机鼻自动机炮 + 自动干扰弹拦截检测（落地后激活）
+# 7) 机鼻自动机炮 + 自动干扰弹拦截检测（落地后激活）
 execute if entity @s[tag=!pd_pelican_fly_dropping] at @s run function djzc444_pd:stratagem/entries/pelican_transport/auto_cannon
 execute if entity @s[tag=!pd_pelican_fly_dropping] at @s run function djzc444_pd:stratagem/entries/pelican_transport/fire_flares
 
-# 7) 推进器火焰粒子（仅保留主翼双大引擎）
-execute if score #clock djzc444_pd.tick20 matches 0 rotated ~ 0 run particle minecraft:soul_fire_flame ^4.55 ^-0.45 ^-2.8 0.3 0.15 0.45 0.03 5 force
-execute if score #clock djzc444_pd.tick20 matches 0 rotated ~ 0 run particle minecraft:soul_fire_flame ^-4.55 ^-0.45 ^-2.8 0.3 0.15 0.45 0.03 5 force
+# 低血量（<130 HP）冒黑烟火星
 execute store result score #php djzc444_pd.calc run data get entity @s Health 1
 execute if score #php djzc444_pd.calc matches ..130 if score #clock djzc444_pd.tick20 matches 0 rotated ~ 0 run particle minecraft:campfire_cosy_smoke ^ ^2.2 ^-3.2 1.2 0.3 1.5 0.03 6 force
 execute if score #php djzc444_pd.calc matches ..130 if score #clock djzc444_pd.tick20 matches 10 rotated ~ 0 run particle minecraft:lava ^ ^1.8 ^-2.6 0.8 0.2 1.0 0.02 4 force

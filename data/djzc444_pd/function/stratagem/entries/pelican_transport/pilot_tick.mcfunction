@@ -1,5 +1,5 @@
 # 鹈鹕二号机长位每 tick 驱动（@s = 机长玩家）：
-# 快乐恶魂原生 3D 飞行（WASD + 视角俯仰，自动悬停）+ 按住空格额外垂直拉升 (+6 m/s) + 舱内 100% 减伤 + 实时仪表盘 HUD
+# 快乐恶魂原生 3D 飞行（WASD + 视角俯仰，水平 10m/s）+ 空格原生漂浮 III 平滑抬升 (~3m/s) + 舱内 100% 减伤 + 实时仪表盘 HUD
 tag @s add pd_in_mech
 tag @s add pd_in_pelican
 effect give @s minecraft:resistance 2 4 true
@@ -12,8 +12,9 @@ execute if entity @s[team=CT] as @e[type=armor_stand,tag=pd_pelican_lock] if sco
 execute if entity @s[team=T] as @e[type=armor_stand,tag=pd_pelican_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join T @s
 
 # 空格：通过原生漂浮 III 平滑垂直抬升（~3 m/s，零 tp 抽搐，上限 Y=125；松开空格立刻清除）
-execute if predicate djzc444_pd:input_jump as @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] at @s if entity @s[y=..125] run effect give @s minecraft:levitation 1 2 true
-execute if predicate djzc444_pd:input_jump as @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] at @s unless entity @s[y=..125] run effect clear @s minecraft:levitation
+execute store result score #py djzc444_pd.calc run data get entity @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] Pos[1] 1
+execute if predicate djzc444_pd:input_jump if score #py djzc444_pd.calc matches ..125 as @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] run effect give @s minecraft:levitation 1 2 true
+execute if predicate djzc444_pd:input_jump if score #py djzc444_pd.calc matches 126.. as @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] run effect clear @s minecraft:levitation
 execute unless predicate djzc444_pd:input_jump as @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] run effect clear @s minecraft:levitation
 
 # 每 5 tick 刷新机长仪表盘 HUD

@@ -16,6 +16,7 @@ scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limi
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_flags 2
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_cdl 0
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_stomp 0
+scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.orient 0
 
 # 前/后中继受击箱（400 HP · 甲10 · 韧3，对齐驾驶舱在 z=0 的坐标系）
 kill @e[tag=pd_pelican_hb_new]
