@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:redstone"
+    },
+    "title": {
+      "text": "绝对民主"
+    },
+    "description": {
+      "text": "单局装备 3 项红战备并确认部署",
+      "italic": true
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "basic": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "basic"
+    ]
+  ],
+  "parent": "djzc444_pd:polardivers/cat_match"
+}

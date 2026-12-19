@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:dispenser"
+    },
+    "title": {
+      "text": "自动化防线"
+    },
+    "description": {
+      "text": "部署哨戒机枪或火箭哨戒炮并完成 1 次击杀",
+      "italic": true
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "basic": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "basic"
+    ]
+  ],
+  "parent": "djzc444_pd:polardivers/cat_special"
+}

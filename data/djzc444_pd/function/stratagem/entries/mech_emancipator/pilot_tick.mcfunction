@@ -3,6 +3,7 @@ tag @s add pd_pilot_cur
 tag @s add pd_in_mech
 # 机甲舱内完全无敌（抗性提升 V = 100% 全伤害免疫；下机瞬间立刻清除）
 effect give @s minecraft:resistance 1 4 true
+advancement grant @s only djzc444_pd:polardivers/mech_pilot
 
 # 更新机甲归属与导弹锁定信标阵营（机甲本体保持 pd_mech_nocol 以保留友军火力摧毁，信标同步驾驶员阵营供敌方冬战导弹锁定）
 scoreboard players operation @e[type=horse,tag=pd_mech_cur,limit=1] djzc444_pd.owner = @s djzc444_pd.uid

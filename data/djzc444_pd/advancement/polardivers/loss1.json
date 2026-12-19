@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:gray_banner"
+    },
+    "title": {
+      "text": "PolarDivers Never Dies!"
+    },
+    "description": {
+      "text": "使用潜兵累计战败 1 场",
+      "italic": true
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "basic": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "basic"
+    ]
+  ],
+  "parent": "djzc444_pd:polardivers/cat_cumulative"
+}

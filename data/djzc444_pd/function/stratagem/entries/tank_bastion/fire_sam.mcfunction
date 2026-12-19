@@ -19,3 +19,4 @@ execute at @e[type=horse,tag=pd_bastion_cur,limit=1] run particle minecraft:camp
 execute at @e[type=horse,tag=pd_bastion_cur,limit=1] run playsound minecraft:entity.firework_rocket.launch master @a[distance=..80] ~ ~4.8 ~ 1.4 0.75
 execute at @e[type=horse,tag=pd_bastion_cur,limit=1] run playsound minecraft:block.anvil.land master @s ~ ~ ~ 0.6 1.4
 title @s actionbar {text:"[堡垒] ▲ 已发射原版地对空导弹！",color:"aqua",bold:true}
+advancement grant @s only djzc444_pd:polardivers/bastion_gunner

@@ -29,6 +29,10 @@ tag @s remove pd_pick_light
 tag @s remove pd_pick_medium
 tag @s remove pd_pick_heavy
 
+function djzc444_pd:advancement/sync_prev
+execute if score @s djzc444_pd.slot_r matches 1..2 if score @s djzc444_pd.slot_g matches 1..2 if score @s djzc444_pd.slot_b matches 1..2 run advancement grant @s only djzc444_pd:polardivers/all_red
+execute if score @s djzc444_pd.slot_r matches 7 if score @s djzc444_pd.slot_g matches 7 if score @s djzc444_pd.slot_b matches 7 run advancement grant @s only djzc444_pd:polardivers/all_red
+execute if score @s djzc444_pd.slot_r matches 1..7 unless score @s djzc444_pd.slot_r matches 3..6 if score @s djzc444_pd.slot_g matches 1..7 unless score @s djzc444_pd.slot_g matches 3..6 if score @s djzc444_pd.slot_b matches 1..7 unless score @s djzc444_pd.slot_b matches 3..6 run advancement grant @s only djzc444_pd:polardivers/all_red
 # 首次初始化 6 件战备的独立冷却与充能次数（后续死亡/重选兵种继承冷却）
 scoreboard players add @s djzc444_pd.cd_1 0
 scoreboard players add @s djzc444_pd.cd_2 0

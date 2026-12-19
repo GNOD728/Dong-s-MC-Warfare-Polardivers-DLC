@@ -34,4 +34,5 @@ scoreboard players add #clock djzc444_pd.tick20 0
 tellraw @a [{text:"▌ 极地潜兵  ",color:"gold"},{text:"1.0.7.1-1219-Alpha1.9 已加载 · 已接入冬季战场官方 API（扩展模式下生效）",color:"yellow"}]
 execute as @a[tag=!pd_no_prompt] run function djzc444_pd:dlc/menu
 function djzc444_pd:stratagem/load
+function djzc444_pd:advancement/init
 function djzc444_pd:api/register

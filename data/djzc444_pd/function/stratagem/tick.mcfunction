@@ -33,6 +33,7 @@ execute as @e[type=horse,tag=pd_frv] at @s run function djzc444_pd:stratagem/ent
 execute as @e[type=minecraft:happy_ghast,tag=pd_pelican_fly] at @s run function djzc444_pd:stratagem/entries/pelican_transport/pelican_tick
 execute as @a[tag=pd_was_in_mech,tag=!pd_in_mech] run effect clear @s minecraft:resistance
 execute as @a[tag=pd_was_in_pelican,tag=!pd_in_pelican] at @s if block ~ ~-2.0 ~ #minecraft:replaceable run effect give @s minecraft:slow_falling 20 0 true
+execute as @a[tag=pd_was_in_pelican,tag=!pd_in_pelican] at @s if block ~ ~-2.0 ~ #minecraft:replaceable run tag @s add pd_pelican_bailout
 tag @a remove pd_was_in_mech
 tag @a remove pd_was_in_pelican
 execute as @e[type=interaction,tag=pd_mech_ctrl] at @s run function djzc444_pd:stratagem/entries/mech_emancipator/ctrl_orphan_check

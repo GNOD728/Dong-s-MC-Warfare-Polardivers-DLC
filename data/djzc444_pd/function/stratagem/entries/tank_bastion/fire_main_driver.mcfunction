@@ -9,3 +9,4 @@ data modify storage djzc444_pd:stratagem b_aim set value {yaw:0.0f,pitch:0.0f}
 execute store result storage djzc444_pd:stratagem b_aim.yaw float 0.1 run scoreboard players get @e[type=horse,tag=pd_bastion_cur,limit=1] djzc444_pd.orient
 data modify storage djzc444_pd:stratagem b_aim.pitch set from entity @s Rotation[1]
 function djzc444_pd:stratagem/entries/tank_bastion/fire_main_launch with storage djzc444_pd:stratagem b_aim
+advancement grant @s only djzc444_pd:polardivers/bastion_gunner

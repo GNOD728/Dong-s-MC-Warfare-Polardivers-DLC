@@ -32,3 +32,4 @@ particle minecraft:firework ~ ~0.8 ~ 2.4 0.8 2.4 0.12 36 force
 particle minecraft:end_rod ~ ~0.8 ~ 2.0 0.6 2.0 0.08 18 force
 playsound minecraft:entity.firework_rocket.blast master @a[distance=..96] ~ ~ ~ 1.3 1.4
 title @a[distance=..10] actionbar {text:"✦ 自动干扰弹已释放！来袭导弹已诱偏",color:"yellow",bold:true}
+execute on passengers if entity @s[type=player] run advancement grant @s only djzc444_pd:polardivers/pelican_flare

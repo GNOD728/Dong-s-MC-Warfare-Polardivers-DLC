@@ -9,6 +9,7 @@ tag @s remove pd_gm_hb_ok
 execute as @e[type=slime,tag=pd_gm_hb] if score @s djzc444_pd.pid = #cur_pid djzc444_pd.pid run effect give @s minecraft:invisibility 5 0 true
 execute as @e[type=slime,tag=pd_gm_hb] if score @s djzc444_pd.pid = #cur_pid djzc444_pd.pid run tag @e[type=marker,tag=pd_gm_cur,limit=1] add pd_gm_hb_ok
 tag @s remove pd_gm_cur
+execute if entity @s[tag=!pd_gm_hb_ok] run advancement grant @p[distance=..48,gamemode=!spectator] only djzc444_pd:polardivers/who_stepped_mine
 execute if entity @s[tag=!pd_gm_hb_ok] run return run function djzc444_pd:stratagem/entries/gas_mines/detonate_mine
 tag @s remove pd_gm_hb_ok
 

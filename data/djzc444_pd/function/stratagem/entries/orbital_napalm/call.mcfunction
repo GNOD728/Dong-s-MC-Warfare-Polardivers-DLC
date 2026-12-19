@@ -8,5 +8,6 @@ give @s minecraft:snowball[minecraft:item_model="minecraft:redstone",minecraft:c
 scoreboard players set @s djzc444_pd.cd_7 165
 
 title @s actionbar {text:"✔ 已呼叫 轨道凝固汽油弹",color:"red"}
+advancement grant @s only djzc444_pd:polardivers/orbital_napalm_first
 playsound minecraft:block.beacon.activate master @s ~ ~ ~ 0.7 1.25
 function djzc444_pd:stratagem/hud/refresh

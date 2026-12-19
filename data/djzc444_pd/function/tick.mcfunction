@@ -94,5 +94,8 @@ execute as @a[tag=!pd_dropping,scores={djzc444_pd.drop_invul=1}] run attribute @
 scoreboard players remove @a[scores={djzc444_pd.drop_invul=1..}] djzc444_pd.drop_invul 1
 execute as @a[tag=pd_dropping] at @s run function djzc444_pd:drop/tick
 function djzc444_pd:stratagem/tick
+function djzc444_pd:advancement/tick
+execute as @a[tag=pd_pelican_bailout] if predicate djzc444_pd:on_ground run advancement grant @s only djzc444_pd:polardivers/pelican_bailout
+execute as @a[tag=pd_pelican_bailout] if predicate djzc444_pd:on_ground run tag @s remove pd_pelican_bailout
 scoreboard players add #clock djzc444_pd.tick20 1
 execute if score #clock djzc444_pd.tick20 matches 20.. run scoreboard players set #clock djzc444_pd.tick20 0

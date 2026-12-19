@@ -3,6 +3,8 @@
 tag @s add pd_in_mech
 tag @s add pd_in_pelican
 effect give @s minecraft:resistance 2 4 true
+advancement grant @s only djzc444_pd:polardivers/pelican_takeoff
+execute if score #p_crew djzc444_pd.calc matches 5.. run advancement grant @s only djzc444_pd:polardivers/pelican_full
 
 # 同步归属与防空锁定信标阵营（CT/T）
 scoreboard players operation @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] djzc444_pd.owner = @s djzc444_pd.uid
