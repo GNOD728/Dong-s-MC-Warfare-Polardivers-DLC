@@ -11,8 +11,10 @@ execute if entity @s[team=T] run scoreboard players set @e[type=minecraft:happy_
 execute if entity @s[team=CT] as @e[type=armor_stand,tag=pd_pelican_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join CT @s
 execute if entity @s[team=T] as @e[type=armor_stand,tag=pd_pelican_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join T @s
 
-# 空格：垂直起飞 / 爬升辅助（+0.30 格/tick = +6 m/s，上限 Y=125）
-execute if predicate djzc444_pd:input_jump as @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] at @s if entity @s[y=..125] run tp @s ~ ~0.3 ~
+# 空格：通过原生漂浮 III 平滑垂直抬升（~3 m/s，零 tp 抽搐，上限 Y=125；松开空格立刻清除）
+execute if predicate djzc444_pd:input_jump as @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] at @s if entity @s[y=..125] run effect give @s minecraft:levitation 1 2 true
+execute if predicate djzc444_pd:input_jump as @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] at @s unless entity @s[y=..125] run effect clear @s minecraft:levitation
+execute unless predicate djzc444_pd:input_jump as @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] run effect clear @s minecraft:levitation
 
 # 每 5 tick 刷新机长仪表盘 HUD
 execute if score #clock djzc444_pd.tick20 matches 0 run function djzc444_pd:stratagem/entries/pelican_transport/hud_prep

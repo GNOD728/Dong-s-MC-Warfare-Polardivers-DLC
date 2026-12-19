@@ -4,7 +4,7 @@ scoreboard players add #next_mid djzc444_pd.mech_id 1
 
 kill @e[tag=pd_pelican_fly_new]
 summon minecraft:happy_ghast ~ ~ ~ {Tags:["pd_pelican_fly","pd_pelican_fly_new","pd_pelican_fly_dropping"],NoAI:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",active_effects:[{id:"minecraft:invisibility",duration:-1,amplifier:0b,show_particles:0b,show_icon:0b}],equipment:{body:{id:"minecraft:black_harness",count:1,components:{"minecraft:enchantments":{"minecraft:binding_curse":1},"minecraft:custom_data":{tags:["pd_pelican_harness"]}}}},attributes:[{id:"minecraft:max_health",base:400.0d},{id:"minecraft:scale",base:0.32d},{id:"minecraft:knockback_resistance",base:1.0d},{id:"minecraft:armor",base:10.0d},{id:"minecraft:armor_toughness",base:3.0d}],Health:400.0f}
-attribute @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] minecraft:flying_speed base set 0.15
+attribute @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] minecraft:flying_speed base set 0.125
 
 scoreboard players operation @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.mech_id = #next_mid djzc444_pd.mech_id
 scoreboard players operation @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.owner = @s djzc444_pd.owner

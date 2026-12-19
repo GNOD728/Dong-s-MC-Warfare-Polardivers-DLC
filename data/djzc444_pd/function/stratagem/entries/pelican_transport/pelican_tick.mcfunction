@@ -38,6 +38,7 @@ execute if entity @s[tag=!pd_pelican_fly_dropping,tag=pd_has_pilot,tag=!pd_pelic
 execute if entity @s[tag=!pd_pelican_fly_dropping,tag=pd_has_pilot,tag=!pd_pelican_driven] run tag @s add pd_pelican_driven
 execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot,tag=pd_pelican_driven] run data modify entity @s NoAI set value 1b
 execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot,tag=pd_pelican_driven] run data modify entity @s Invulnerable set value 0b
+execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot,tag=pd_pelican_driven] run effect clear @s minecraft:levitation
 execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot,tag=pd_pelican_driven] run tag @s remove pd_pelican_driven
 
 # 3) 驱动机长位与 4 名后舱乘员
@@ -64,11 +65,9 @@ execute as @e[type=villager,tag=pd_pelican_hb] if score @s djzc444_pd.mech_id = 
 execute if entity @s[tag=!pd_pelican_fly_dropping] at @s run function djzc444_pd:stratagem/entries/pelican_transport/auto_cannon
 execute if entity @s[tag=!pd_pelican_fly_dropping] at @s run function djzc444_pd:stratagem/entries/pelican_transport/fire_flares
 
-# 7) 推进器火焰粒子
+# 7) 推进器火焰粒子（仅保留主翼双大引擎）
 execute if score #clock djzc444_pd.tick20 matches 0 rotated ~ 0 run particle minecraft:soul_fire_flame ^4.55 ^-0.45 ^-2.8 0.3 0.15 0.45 0.03 5 force
 execute if score #clock djzc444_pd.tick20 matches 0 rotated ~ 0 run particle minecraft:soul_fire_flame ^-4.55 ^-0.45 ^-2.8 0.3 0.15 0.45 0.03 5 force
-execute if score #clock djzc444_pd.tick20 matches 10 rotated ~ 0 run particle minecraft:soul_fire_flame ^3.9 ^0.0 ^-5.85 0.25 0.15 0.3 0.03 4 force
-execute if score #clock djzc444_pd.tick20 matches 10 rotated ~ 0 run particle minecraft:soul_fire_flame ^-3.9 ^0.0 ^-5.85 0.25 0.15 0.3 0.03 4 force
 execute store result score #php djzc444_pd.calc run data get entity @s Health 1
 execute if score #php djzc444_pd.calc matches ..130 if score #clock djzc444_pd.tick20 matches 0 rotated ~ 0 run particle minecraft:campfire_cosy_smoke ^ ^2.2 ^-3.2 1.2 0.3 1.5 0.03 6 force
 execute if score #php djzc444_pd.calc matches ..130 if score #clock djzc444_pd.tick20 matches 10 rotated ~ 0 run particle minecraft:lava ^ ^1.8 ^-2.6 0.8 0.2 1.0 0.02 4 force
