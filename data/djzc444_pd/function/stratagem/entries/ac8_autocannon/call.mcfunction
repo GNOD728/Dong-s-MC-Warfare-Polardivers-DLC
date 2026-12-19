@@ -6,7 +6,7 @@ execute unless score @s djzc444_pd.slot_r matches 9 unless score @s djzc444_pd.s
 execute if score @s djzc444_pd.cd_9 matches 1.. run return run function djzc444_pd:stratagem/api/reject_cd
 
 clear @s minecraft:warped_fungus_on_a_stick[minecraft:custom_data={tags:["pd_autocannon"]}]
-give @s minecraft:warped_fungus_on_a_stick[minecraft:item_model="minecraft:crossbow",minecraft:custom_name=[{text:"AC-8 ",color:"aqua",italic:false},{text:"机炮",color:"white",italic:false}],minecraft:lore=[{text:"右键开火 (2.5发/s) · 左键切换 穿甲高爆/高射空爆",color:"gray",italic:false},{text:"按住 Shift 蹲下定身装填桥夹 (+5发/2.5s · 10+60发)",color:"yellow",italic:false}],minecraft:custom_data={tags:["pd_autocannon"]},minecraft:unbreakable={}] 1
+give @s minecraft:warped_fungus_on_a_stick[minecraft:item_model="minecraft:crossbow",minecraft:custom_name=[{text:"AC-8 ",color:"aqua",italic:false},{text:"机炮",color:"white",italic:false}],minecraft:lore=[{text:"右键开火 (2.5发/s · 后坐力) · 左键切换 穿甲高爆/高射空爆",color:"gray",italic:false},{text:"按住 Shift 蹲下定身装填桥夹 (+5发/1.2s · 10+60发)",color:"yellow",italic:false}],minecraft:enchantments={"djzc444:recoil":1},minecraft:custom_data={tags:["pd_autocannon"]},minecraft:unbreakable={}] 1
 
 scoreboard players set @s djzc444_pd.ac_mag 10
 scoreboard players set @s djzc444_pd.ac_res 60

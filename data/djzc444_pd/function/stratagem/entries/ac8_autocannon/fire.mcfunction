@@ -4,7 +4,7 @@ execute if score @s djzc444_pd.ac_cd matches 1.. run return 0
 
 # 空弹夹提示：必须按住 Shift 蹲下换弹
 execute if score @s djzc444_pd.ac_mag matches ..0 if score @s djzc444_pd.ac_res matches 1.. run playsound minecraft:block.dispenser.fail player @s ~ ~ ~ 0.9 0.8
-execute if score @s djzc444_pd.ac_mag matches ..0 if score @s djzc444_pd.ac_res matches 1.. run title @s actionbar {text:"✖ 机炮弹夹已空！请按住 Shift 蹲下装填桥夹 (+5发/2.5s)",color:"red"}
+execute if score @s djzc444_pd.ac_mag matches ..0 if score @s djzc444_pd.ac_res matches 1.. run title @s actionbar {text:"✖ 机炮弹夹已空！请按住 Shift 蹲下装填桥夹 (+5发/1.2s)",color:"red"}
 execute if score @s djzc444_pd.ac_mag matches ..0 if score @s djzc444_pd.ac_res matches ..0 run playsound minecraft:block.dispenser.fail player @s ~ ~ ~ 0.9 0.6
 execute if score @s djzc444_pd.ac_mag matches ..0 if score @s djzc444_pd.ac_res matches ..0 run title @s actionbar {text:"✖ AC-8 机炮 弹药已耗尽 (0/0)",color:"red"}
 execute if score @s djzc444_pd.ac_mag matches ..0 run return 0
@@ -19,6 +19,9 @@ scoreboard players operation @e[type=marker,tag=pd_ac_proj_new,limit=1] djzc444_
 scoreboard players operation @e[type=marker,tag=pd_ac_proj_new,limit=1] djzc444_pd.ac_mode = @s djzc444_pd.ac_mode
 scoreboard players set @e[type=marker,tag=pd_ac_proj_new,limit=1] djzc444_pd.life 30
 tag @e[type=marker,tag=pd_ac_proj_new] remove pd_ac_proj_new
+
+# 触发冬战原版后坐力魔咒（djzc444:recoil 施加水平向后冲量并自动清除标记）
+tag @s add djzc.recoil_fire
 
 execute anchored eyes run particle minecraft:flame ^ ^-0.1 ^1.5 0.12 0.12 0.12 0.05 10 force
 execute anchored eyes run particle minecraft:smoke ^ ^-0.1 ^1.5 0.15 0.15 0.15 0.03 8 force

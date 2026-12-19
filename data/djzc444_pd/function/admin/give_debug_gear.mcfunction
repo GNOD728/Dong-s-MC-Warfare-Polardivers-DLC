@@ -35,7 +35,7 @@ execute if score @s djzc444_pd.dlc matches 28 run scoreboard players set @s djzc
 execute if score @s djzc444_pd.dlc matches 29 run give @s minecraft:snowball[minecraft:item_model="minecraft:lapis_lazuli",minecraft:custom_name={text:"解放者外骨骼",color:"aqua",italic:false},minecraft:lore=[{text:"右键远投 · 鹈鹕号空投双机炮外骨骼 (左右键开火 · Shift下机)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_mech"]}] 1
 
 # 30: 机炮
-execute if score @s djzc444_pd.dlc matches 30 run give @s minecraft:warped_fungus_on_a_stick[minecraft:item_model="minecraft:crossbow",minecraft:custom_name=[{text:"AC-8 ",color:"aqua",italic:false},{text:"机炮",color:"white",italic:false}],minecraft:lore=[{text:"右键开火 (2.5发/s) · 左键切换 穿甲高爆/高射空爆",color:"gray",italic:false},{text:"按住 Shift 蹲下定身装填桥夹 (+5发/2.5s · 10+60发)",color:"yellow",italic:false}],minecraft:custom_data={tags:["pd_autocannon"]},minecraft:unbreakable={}] 1
+execute if score @s djzc444_pd.dlc matches 30 run give @s minecraft:warped_fungus_on_a_stick[minecraft:item_model="minecraft:crossbow",minecraft:custom_name=[{text:"AC-8 ",color:"aqua",italic:false},{text:"机炮",color:"white",italic:false}],minecraft:lore=[{text:"右键开火 (2.5发/s · 后坐力) · 左键切换 穿甲高爆/高射空爆",color:"gray",italic:false},{text:"按住 Shift 蹲下定身装填桥夹 (+5发/1.2s · 10+60发)",color:"yellow",italic:false}],minecraft:enchantments={"djzc444:recoil":1},minecraft:custom_data={tags:["pd_autocannon"]},minecraft:unbreakable={}] 1
 execute if score @s djzc444_pd.dlc matches 30 run scoreboard players set @s djzc444_pd.ac_mag 10
 execute if score @s djzc444_pd.dlc matches 30 run scoreboard players set @s djzc444_pd.ac_res 60
 execute if score @s djzc444_pd.dlc matches 30 run scoreboard players set @s djzc444_pd.ac_cd 0
