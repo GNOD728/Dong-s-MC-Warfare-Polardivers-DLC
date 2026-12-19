@@ -16,7 +16,7 @@ execute if entity @s[tag=pd_mech_dropping] run function djzc444_pd:stratagem/ent
 
 # 1) 同步 4×3×3 3D block_display 模型部件与冬战导弹锁定信标到机甲坐标
 execute rotated ~ 0 as @e[type=block_display,tag=pd_mech_part] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ ~ 0
-execute positioned ~ ~1.6 ~ as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
+execute positioned ~ ~0.2 ~ as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run data modify entity @s OnGround set value 1b
 
 # 2) 同步 4 个独立受击部位（左臂/右臂/左腿/右腿）到大型机甲对应局部坐标
@@ -56,6 +56,8 @@ execute if entity @s[tag=!pd_mech_dropping,tag=pd_has_pilot] run data modify ent
 execute if entity @s[tag=!pd_mech_dropping,tag=!pd_has_pilot] run data modify entity @s NoAI set value 1b
 execute if entity @s[tag=pd_has_pilot] run data modify entity @s Invulnerable set value 1b
 execute if entity @s[tag=!pd_has_pilot] run data modify entity @s Invulnerable set value 0b
+execute if entity @s[tag=!pd_has_pilot] run scoreboard players set @s djzc444_pd.team 0
+execute if entity @s[tag=!pd_has_pilot] as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team leave @s
 execute if entity @s[tag=pd_has_pilot] positioned ~ ~0.4 ~ as @e[type=villager,tag=pd_mech_hb_body] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute if entity @s[tag=pd_has_pilot] as @e[type=villager,tag=pd_mech_hb_body] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run attribute @s minecraft:scale base set 1.9
 execute if entity @s[tag=!pd_has_pilot] positioned ~ ~0.2 ~ as @e[type=villager,tag=pd_mech_hb_body] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~

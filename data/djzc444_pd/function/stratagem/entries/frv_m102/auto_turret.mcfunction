@@ -1,5 +1,7 @@
 # M-102 车顶自动箭矢炮台（原 MG-206 重机枪位改造为无人自动索敌炮台）：
 # 数值：300 发备弹（Debug 无限）、3 发/秒（7 tick 间隔）、16 伤无重力高速直射箭矢、半径 25 格自动索敌。
+# 无人驾驶时为中立单位，不主动开火
+execute unless entity @s[tag=pd_has_driver] run return 0
 execute if score @s djzc444_pd.m_cdr matches 1.. run return 0
 execute if score @s djzc444_pd.m_ar matches ..0 run return 0
 

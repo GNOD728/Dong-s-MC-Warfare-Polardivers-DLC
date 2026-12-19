@@ -8,7 +8,7 @@ attribute @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] minecraf
 
 scoreboard players operation @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.mech_id = #next_mid djzc444_pd.mech_id
 scoreboard players operation @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.owner = @s djzc444_pd.owner
-scoreboard players operation @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.team = @s djzc444_pd.team
+scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.team 0
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.fuse 44
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_ar 75
 scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_fly_new,limit=1] djzc444_pd.m_al 0
@@ -46,12 +46,10 @@ scoreboard players operation @e[type=block_display,tag=pd_pelican_turret_new] dj
 tag @e[type=block_display,tag=pd_pelican_fly_part_new] remove pd_pelican_fly_part_new
 tag @e[type=block_display,tag=pd_pelican_turret_new] remove pd_pelican_turret_new
 
-# 生成原版冬战防空导弹锁定信标（Tag: AF + OnGround:0b，兼容 Tag/Predicate 两种模式的 SAM/AA 锁定）
+# 生成原版冬战防空导弹锁定信标（Small:1b 藏于后舱地板内绝不挡视野；初始中立，有人驾驶才加入对应阵营）
 kill @e[tag=pd_pelican_lock_new]
-summon minecraft:armor_stand ~ ~1.8 ~-2.4 {Tags:["pd_pelican_lock","pd_pelican_lock_new","AF"],Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b,OnGround:0b}
+summon minecraft:armor_stand ~ ~0.3 ~-3.5 {Tags:["pd_pelican_lock","pd_pelican_lock_new","AF"],Small:1b,Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b,OnGround:0b}
 scoreboard players operation @e[type=armor_stand,tag=pd_pelican_lock_new,limit=1] djzc444_pd.mech_id = #next_mid djzc444_pd.mech_id
-execute if score @s djzc444_pd.team matches 1 run team join CT @e[type=armor_stand,tag=pd_pelican_lock_new,limit=1]
-execute if score @s djzc444_pd.team matches 2 run team join T @e[type=armor_stand,tag=pd_pelican_lock_new,limit=1]
 tag @e[type=armor_stand,tag=pd_pelican_lock_new] remove pd_pelican_lock_new
 
 # 机头全向登机交互体 + 孤儿清理锚点

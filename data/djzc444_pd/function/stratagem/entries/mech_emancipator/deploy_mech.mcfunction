@@ -36,10 +36,8 @@ tag @e[type=block_display,tag=pd_mech_part_new] remove pd_mech_part_new
 
 # 生成原版冬战导弹锁定信标（Marker 盔甲架，带 GF 标签 + OnGround:1b + 继承呼叫者阵营 CT/T，兼容 Tag 与 Predicate 双制导模式）
 kill @e[tag=pd_mech_lock_new]
-summon minecraft:armor_stand ~ ~1.6 ~ {Tags:["pd_mech_lock","pd_mech_lock_new","GF"],Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b,OnGround:1b}
+summon minecraft:armor_stand ~ ~0.2 ~ {Tags:["pd_mech_lock","pd_mech_lock_new","GF"],Small:1b,Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b,OnGround:1b}
 scoreboard players operation @e[type=armor_stand,tag=pd_mech_lock_new,limit=1] djzc444_pd.mech_id = #next_mid djzc444_pd.mech_id
-execute if score @s djzc444_pd.team matches 1 run team join CT @e[type=armor_stand,tag=pd_mech_lock_new,limit=1]
-execute if score @s djzc444_pd.team matches 2 run team join T @e[type=armor_stand,tag=pd_mech_lock_new,limit=1]
 tag @e[type=armor_stand,tag=pd_mech_lock_new] remove pd_mech_lock_new
 
 # 生成左右键开火捕获体（平时停在机甲上方 6.0 格避免挡住右键登机）

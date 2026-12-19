@@ -4,8 +4,12 @@ tag @s add pd_frv_crew_cur
 effect give @s minecraft:resistance 1 1 true
 
 scoreboard players operation @e[type=horse,tag=pd_frv_cur,limit=1] djzc444_pd.owner = @s djzc444_pd.uid
+execute if entity @s[team=CT] run scoreboard players set @e[type=horse,tag=pd_frv_cur,limit=1] djzc444_pd.team 1
+execute if entity @s[team=T] run scoreboard players set @e[type=horse,tag=pd_frv_cur,limit=1] djzc444_pd.team 2
+execute if entity @s[team=] run scoreboard players set @e[type=horse,tag=pd_frv_cur,limit=1] djzc444_pd.team 0
 execute if entity @s[team=CT] as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join CT @s
 execute if entity @s[team=T] as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join T @s
+execute if entity @s[team=] as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team leave @s
 
 # 仅在按下/松开 S 键切换挡位瞬间改一次 movement_speed（20 m/s 前进 / ~15 m/s 倒车）
 execute if predicate djzc444_pd:input_backward as @e[type=horse,tag=pd_frv_cur,tag=!pd_frv_rev,limit=1] run attribute @s minecraft:movement_speed base set 1.425

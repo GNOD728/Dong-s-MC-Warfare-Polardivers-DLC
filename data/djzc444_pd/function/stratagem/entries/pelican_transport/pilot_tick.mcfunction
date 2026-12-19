@@ -8,8 +8,10 @@ effect give @s minecraft:resistance 2 4 true
 scoreboard players operation @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] djzc444_pd.owner = @s djzc444_pd.uid
 execute if entity @s[team=CT] run scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] djzc444_pd.team 1
 execute if entity @s[team=T] run scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] djzc444_pd.team 2
+execute if entity @s[team=] run scoreboard players set @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] djzc444_pd.team 0
 execute if entity @s[team=CT] as @e[type=armor_stand,tag=pd_pelican_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join CT @s
 execute if entity @s[team=T] as @e[type=armor_stand,tag=pd_pelican_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join T @s
+execute if entity @s[team=] as @e[type=armor_stand,tag=pd_pelican_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team leave @s
 
 # 空格：通过原生漂浮 III 平滑垂直抬升（~3 m/s，零 tp 抽搐，上限 Y=125；松开空格立刻清除）
 execute store result score #py djzc444_pd.calc run data get entity @e[type=minecraft:happy_ghast,tag=pd_pelican_cur,limit=1] Pos[1] 1

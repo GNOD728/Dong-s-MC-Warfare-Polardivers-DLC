@@ -10,5 +10,5 @@ $execute if entity @s[tag=!pd_has_driver] rotated $(yaw) 0 positioned ^ ^0.4 ^3.
 $execute rotated $(yaw) 0 positioned ^ ^0.4 ^-3.4 as @e[type=villager,tag=pd_bastion_hb_r] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute if entity @s[tag=pd_has_driver] as @e[type=villager,tag=pd_bastion_hb_c] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run attribute @s minecraft:scale base set 2.2
 execute if entity @s[tag=!pd_has_driver] as @e[type=villager,tag=pd_bastion_hb_c] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run attribute @s minecraft:scale base set 0.06
-execute positioned ~ ~2.2 ~ as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
+execute positioned ~ ~0.3 ~ as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run data modify entity @s OnGround set value 1b

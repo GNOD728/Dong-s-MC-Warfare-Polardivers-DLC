@@ -50,7 +50,7 @@ execute if entity @s[tag=pd_p3_peek] rotated ~ 0 positioned ^-1.75 ^0.55 ^-0.95 
 
 execute rotated ~ 0 positioned ^ ^0.4 ^1.8 as @e[type=villager,tag=pd_frv_hb_f] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute rotated ~ 0 positioned ^ ^0.4 ^-1.4 as @e[type=villager,tag=pd_frv_hb_r] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
-execute positioned ~ ~1.8 ~ as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
+execute positioned ~ ~0.3 ~ as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 execute as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run data modify entity @s OnGround set value 1b
 execute positioned ~ ~6.0 ~ as @e[type=interaction,tag=pd_frv_gctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 
@@ -69,6 +69,9 @@ execute if entity @s[tag=!pd_frv_dropping,tag=!pd_has_driver,tag=pd_frv_driven] 
 execute if entity @s[tag=!pd_frv_dropping,tag=!pd_has_driver,tag=pd_frv_driven] run attribute @s minecraft:movement_speed base set 0.475
 execute if entity @s[tag=!pd_frv_dropping,tag=!pd_has_driver,tag=pd_frv_driven] run tag @s remove pd_frv_rev
 execute if entity @s[tag=!pd_frv_dropping,tag=!pd_has_driver,tag=pd_frv_driven] run tag @s remove pd_frv_driven
+# 无人驾驶时保持中立（team=0 且锁定信标退队）
+execute if entity @s[tag=!pd_has_driver] run scoreboard players set @s djzc444_pd.team 0
+execute if entity @s[tag=!pd_has_driver] as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team leave @s
 
 # 驱动主驾驶位 + 车顶无人自动箭矢炮台（仅落地后启用）
 execute on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/frv_m102/driver_tick

@@ -5,6 +5,9 @@ particle minecraft:campfire_cosy_smoke ~ ~1.6 ~ 2.4 1.4 2.4 0.08 45 force
 playsound minecraft:entity.generic.explode master @a[distance=..96] ~ ~ ~ 2.0 0.55
 title @a[distance=..40] actionbar {text:"✖ 鹈鹕二号已被击毁殉爆！",color:"red",bold:true}
 
+execute as @e[type=player,distance=..8,gamemode=!spectator] run tag @s remove pd_was_in_pelican
+execute as @e[type=player,distance=..8,gamemode=!spectator] run tag @s remove pd_in_pelican
+execute as @e[type=player,distance=..8,gamemode=!spectator] run effect clear @s minecraft:slow_falling
 execute as @e[type=player,distance=..7,gamemode=!spectator] run effect clear @s minecraft:resistance
 execute as @e[type=player,distance=..7,gamemode=!spectator] run damage @s 50 minecraft:explosion
 

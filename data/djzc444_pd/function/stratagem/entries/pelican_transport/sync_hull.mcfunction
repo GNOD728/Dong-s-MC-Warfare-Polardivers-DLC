@@ -7,7 +7,7 @@ $execute rotated $(yaw) 0 positioned ^1.25 ^0.35 ^-6.3 as @e[type=mule,tag=pd_pe
 $execute rotated $(yaw) 0 positioned ^-1.25 ^0.35 ^-6.3 as @e[type=mule,tag=pd_pelican_p4] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~ $(yaw) 0
 $execute rotated $(yaw) 0 positioned ^ ^0.8 ^-0.8 as @e[type=villager,tag=pd_pelican_hb_f] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 $execute rotated $(yaw) 0 positioned ^ ^0.9 ^-4.8 as @e[type=villager,tag=pd_pelican_hb_r] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
-$execute rotated $(yaw) 0 positioned ^ ^1.8 ^-2.4 as @e[type=armor_stand,tag=pd_pelican_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
+$execute rotated $(yaw) 0 positioned ^ ^0.3 ^-3.5 as @e[type=armor_stand,tag=pd_pelican_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 $execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot] rotated $(yaw) 0 positioned ^ ^ ^0.8 as @e[type=interaction,tag=pd_pelican_board] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 $execute if score #clock djzc444_pd.tick20 matches 0 rotated $(yaw) 0 run particle minecraft:soul_fire_flame ^4.55 ^-0.45 ^-2.8 0.3 0.15 0.45 0.03 5 force
 $execute if score #clock djzc444_pd.tick20 matches 0 rotated $(yaw) 0 run particle minecraft:soul_fire_flame ^-4.55 ^-0.45 ^-2.8 0.3 0.15 0.45 0.03 5 force

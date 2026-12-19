@@ -39,6 +39,9 @@ execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot,tag=pd_pelic
 execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot,tag=pd_pelican_driven] run data modify entity @s Invulnerable set value 0b
 execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot,tag=pd_pelican_driven] run effect clear @s minecraft:levitation
 execute if entity @s[tag=!pd_pelican_fly_dropping,tag=!pd_has_pilot,tag=pd_pelican_driven] run tag @s remove pd_pelican_driven
+# 无人驾驶时保持中立（team=0 且锁定信标退队）；只有机长驾驶时才归属对应阵营
+execute if entity @s[tag=!pd_has_pilot] run scoreboard players set @s djzc444_pd.team 0
+execute if entity @s[tag=!pd_has_pilot] as @e[type=armor_stand,tag=pd_pelican_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team leave @s
 
 # 3) 堡垒同款慢速水平转向阻尼（0.1° 精度，上限 2.5°/tick = 50°/秒）
 scoreboard players add @s djzc444_pd.orient 0

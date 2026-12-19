@@ -63,6 +63,8 @@ execute if entity @s[tag=!pd_bastion_dropping,tag=pd_has_driver] run data modify
 execute if entity @s[tag=!pd_bastion_dropping,tag=!pd_has_driver] run data modify entity @s NoAI set value 1b
 execute if entity @s[tag=pd_has_driver] run data modify entity @s Invulnerable set value 1b
 execute if entity @s[tag=!pd_has_driver] run data modify entity @s Invulnerable set value 0b
+execute if entity @s[tag=!pd_has_driver] run scoreboard players set @s djzc444_pd.team 0
+execute if entity @s[tag=!pd_has_driver] as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team leave @s
 execute if entity @s[tag=!pd_has_driver] run attribute @s minecraft:movement_speed base set 0.088
 
 # 驱动主驾驶位

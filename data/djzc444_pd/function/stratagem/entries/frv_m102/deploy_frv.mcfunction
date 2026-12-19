@@ -6,7 +6,7 @@ summon minecraft:horse ~ ~ ~ {Tags:["pd_frv","pd_frv_new","pd_frv_dropping"],Tam
 
 scoreboard players operation @e[type=horse,tag=pd_frv_new,limit=1] djzc444_pd.mech_id = #next_mid djzc444_pd.mech_id
 scoreboard players operation @e[type=horse,tag=pd_frv_new,limit=1] djzc444_pd.owner = @s djzc444_pd.owner
-scoreboard players operation @e[type=horse,tag=pd_frv_new,limit=1] djzc444_pd.team = @s djzc444_pd.team
+scoreboard players set @e[type=horse,tag=pd_frv_new,limit=1] djzc444_pd.team 0
 scoreboard players set @e[type=horse,tag=pd_frv_new,limit=1] djzc444_pd.fuse 10
 scoreboard players set @e[type=horse,tag=pd_frv_new,limit=1] djzc444_pd.m_ar 300
 scoreboard players set @e[type=horse,tag=pd_frv_new,limit=1] djzc444_pd.m_cdl 0
@@ -37,12 +37,10 @@ function djzc444_pd:stratagem/entries/frv_m102/model_spawn
 scoreboard players operation @e[type=block_display,tag=pd_frv_part_new] djzc444_pd.mech_id = #next_mid djzc444_pd.mech_id
 tag @e[type=block_display,tag=pd_frv_part_new] remove pd_frv_part_new
 
-# 生成原版冬战导弹锁定信标
+# 生成原版冬战导弹锁定信标（Small:1b 藏于底盘内绝不挡视野；初始中立，有人驾驶才归属对应阵营）
 kill @e[tag=pd_mech_lock_new]
-summon minecraft:armor_stand ~ ~1.8 ~ {Tags:["pd_mech_lock","pd_mech_lock_new","GF"],Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b,OnGround:1b}
+summon minecraft:armor_stand ~ ~0.3 ~ {Tags:["pd_mech_lock","pd_mech_lock_new","GF"],Small:1b,Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b,OnGround:1b}
 scoreboard players operation @e[type=armor_stand,tag=pd_mech_lock_new,limit=1] djzc444_pd.mech_id = #next_mid djzc444_pd.mech_id
-execute if score @s djzc444_pd.team matches 1 run team join CT @e[type=armor_stand,tag=pd_mech_lock_new,limit=1]
-execute if score @s djzc444_pd.team matches 2 run team join T @e[type=armor_stand,tag=pd_mech_lock_new,limit=1]
 tag @e[type=armor_stand,tag=pd_mech_lock_new] remove pd_mech_lock_new
 
 # 孤儿清理锚点（停在车顶上方 6 格，不挡登车）

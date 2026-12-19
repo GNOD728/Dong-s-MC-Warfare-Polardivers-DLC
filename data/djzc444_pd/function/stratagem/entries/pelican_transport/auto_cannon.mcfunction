@@ -1,5 +1,7 @@
 # 鹈鹕-1 机鼻自动机炮（发射与 AC-8 穿甲高爆模式完全相同的 pd_ac_proj 弹体）
 # 备弹 75 发（Debug 无限）；索敌半径 35m（就近）；射速：1.5s 内打 3 发（间隔 10 tick），停 1.2s（24 tick），循环。
+# 无人驾驶时为中立单位，不主动开火
+execute unless entity @s[tag=pd_has_pilot] run return 0
 execute if score @s djzc444_pd.m_cdr matches 1.. run return 0
 execute if score @s djzc444_pd.m_ar matches ..0 run return 0
 
@@ -29,7 +31,7 @@ kill @e[tag=pd_ac_proj_new]
 execute rotated ~ 0 positioned ^ ^0.15 ^1.85 facing entity @e[tag=pd_pel_target,limit=1] eyes positioned ^ ^ ^3.0 run summon minecraft:marker ~ ~ ~ {Tags:["pd_ac_proj","pd_ac_proj_new"]}
 execute rotated ~ 0 positioned ^ ^0.15 ^1.85 facing entity @e[tag=pd_pel_target,limit=1] eyes positioned ^ ^ ^3.0 run tp @e[type=marker,tag=pd_ac_proj_new,limit=1] ~ ~ ~ ~ ~
 scoreboard players operation @e[type=marker,tag=pd_ac_proj_new,limit=1] djzc444_pd.owner = @s djzc444_pd.owner
-scoreboard players set @e[type=marker,tag=pd_ac_proj_new,limit=1] djzc444_pd.ac_mode 0
+scoreboard players set @e[type=marker,tag=pd_ac_proj_new,limit=1] djzc444_pd.ac_mode 2
 scoreboard players set @e[type=marker,tag=pd_ac_proj_new,limit=1] djzc444_pd.life 36
 tag @e[type=marker,tag=pd_ac_proj_new] remove pd_ac_proj_new
 
