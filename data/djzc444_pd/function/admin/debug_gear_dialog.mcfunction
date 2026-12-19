@@ -18,7 +18,7 @@ dialog show @s {\
   {label:{text:"矛枪 (快装III)",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 31"}},\
   {label:{text:"堡垒坦克歼击车",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 33"}},\
   {label:{text:"M-102快速侦察载具",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 34"}},\
-  {label:{text:"鹈鹕-1空中运输机",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 35"}},\
+  {label:{text:"鹈鹕二号空中运输机",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 35"}},\
   {label:{text:"潜兵标配全套",color:"gold",bold:true},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 32"}},\
   {label:{text:"返回潜兵管理专区",color:"gray"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 18"}}\
  ]}

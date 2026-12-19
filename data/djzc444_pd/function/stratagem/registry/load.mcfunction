@@ -17,4 +17,4 @@ data modify storage djzc444_pd:stratagem defs.s10 set value {id:"gas_mines",sid:
 data modify storage djzc444_pd:stratagem defs.s11 set value {id:"speargun",sid:11,code:242314,len:6,name:"矛枪",short:"矛枪",arrows:"↓→↓←↑→",color:"aqua",cd:90}
 data modify storage djzc444_pd:stratagem defs.s12 set value {id:"tank_bastion",sid:12,code:324232121,len:9,name:"堡垒坦克歼击车",short:"堡垒坦克歼击车",arrows:"←↓→↓←↓↑↓↑",color:"aqua",cd:240}
 data modify storage djzc444_pd:stratagem defs.s13 set value {id:"frv_m102",sid:13,code:3242421,len:7,name:"M-102快速侦察载具",short:"M-102侦察车",arrows:"←↓→↓→↓↑",color:"aqua",cd:150}
-data modify storage djzc444_pd:stratagem defs.s14 set value {id:"pelican_transport",sid:14,code:314231,len:6,name:"鹈鹕-1空中运输机",short:"鹈鹕-1运输机",arrows:"←↑→↓←↑",color:"aqua",cd:380}
+data modify storage djzc444_pd:stratagem defs.s14 set value {id:"pelican_transport",sid:14,code:314231,len:6,name:"鹈鹕二号空中运输机",short:"鹈鹕二号",arrows:"←↑→↓←↑",color:"aqua",cd:380}

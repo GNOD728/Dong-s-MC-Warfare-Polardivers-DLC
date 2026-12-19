@@ -62,7 +62,7 @@
 | `11` | 矛枪 | `aqua` | `↓→↓←↑→` | `242314` | 90s | `stratagem/entries/speargun` |
 | `12` | 堡垒坦克歼击车 | `aqua` | `←↓→↓←↓↑↓↑` | `324232121` | 240s / 限2次 | `stratagem/entries/tank_bastion` |
 | `13` | M-102快速侦察载具 | `aqua` | `←↓→↓→↓↑` | `3242421` | 150s / 无限次 | `stratagem/entries/frv_m102` |
-| `14` | 鹈鹕-1空中运输机 | `aqua` | `←↑→↓←↑` | `314231` | 380s / 无限次 | `stratagem/entries/pelican_transport` |
+| `14` | 鹈鹕二号空中运输机 | `aqua` | `←↑→↓←↑` | `314231` | 380s / 无限次 | `stratagem/entries/pelican_transport` |
 
 ---
 

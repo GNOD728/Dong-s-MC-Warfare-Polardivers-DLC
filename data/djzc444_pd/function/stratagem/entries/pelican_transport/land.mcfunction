@@ -9,4 +9,4 @@ tag @e[tag=pd_beam_new] remove pd_beam_new
 
 execute at @s run particle minecraft:dust{color:[0.15,0.75,1.0],scale:2.2} ~ ~1 ~ 0.4 1 0.4 0 32 force
 execute at @s run playsound minecraft:block.beacon.activate master @a[distance=..56] ~ ~ ~ 0.9 1.35
-execute at @s run title @a[distance=..32] actionbar {text:"✈ 鹈鹕-1 空中运输机已收到坐标 · 3 秒后垂直进场",color:"aqua",bold:true}
+execute at @s run title @a[distance=..32] actionbar {text:"✈ 鹈鹕二号空中运输机已收到坐标 · 3 秒后垂直进场",color:"aqua",bold:true}
