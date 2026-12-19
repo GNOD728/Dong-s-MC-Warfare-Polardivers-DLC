@@ -1,6 +1,4 @@
 scoreboard players reset @s djzc444_pd.ui
-execute if entity @s[tag=!pd_pick_light,tag=!pd_pick_medium,tag=!pd_pick_heavy] run tellraw @s {text:"请先选择护甲，战备槽可以留空。",color:"gold"}
-execute if entity @s[tag=!pd_pick_light,tag=!pd_pick_medium,tag=!pd_pick_heavy] run return run function djzc444_pd:dialog/loadout_menu
 tag @s remove pd_editing
 clear @s
 tag @s remove GF
@@ -15,6 +13,7 @@ tag @s remove scj
 tag @s remove yqb
 tag @s add GF
 tag @s add pd_diver
+execute if entity @s[tag=!pd_pick_light,tag=!pd_pick_medium,tag=!pd_pick_heavy] run scoreboard players set @s djzc444_pd.armor 2
 execute if entity @s[tag=pd_pick_light] run scoreboard players set @s djzc444_pd.armor 1
 execute if entity @s[tag=pd_pick_medium] run scoreboard players set @s djzc444_pd.armor 2
 execute if entity @s[tag=pd_pick_heavy] run scoreboard players set @s djzc444_pd.armor 3
