@@ -38,14 +38,21 @@
 ### 2.2 `djzc444_pd.ui`（潜兵整备界面）
 | 分值 | 对应功能 |
 | :--- | :--- |
-| `1` / `2` / `3` | 选择轻甲（+20%移速）/ 中甲（常速）/ 重甲（-15%移速） |
-| `10` | 一键清空全部 3 个战备槽 |
-| `11`–`24` | 顺次向空槽填入战备 ID `1..14`（支持任意跨色自由组合） |
+| `1` / `2` / `3` | 选择轻甲（+20%移速）/ 中甲（常速·默认）/ 重甲（-15%移速） |
+| `10` | 一键清空全部 4 个战备槽 |
+| `11`–`27` | 顺次向空槽填入战备 ID `1..17`（支持任意跨色自由组合） |
+| `30` / `31` | 一号位主武器选择（`30`=留空，`31`=AR-23 解放者） |
+| `40` / `50` | 二号位副武器 / 投掷物留空选择（待实装） |
 | `99` | 确认部署并进入传送选择 |
+| `100` | 返回主整备界面 |
+| `101`–`105` | 打开子页面（`101`=一号位、`102`=二号位、`103`=投掷物、`104`=护甲、`105`=战备） |
+| `201`–`203` | 点击预设槽 `1..3`（未锁定时保存当前整备；已锁定时读取该预设） |
+| `211`–`213` | 清空预设槽 `1..3` |
+| `220` | 切换预设锁定/解锁状态（`djzc444_pd.preset_lock`） |
 
 ---
 
-## 3. 注册战备表（ID `1..14`）
+## 3. 注册战备表（ID `1..17`）
 
 | ID | 名称 | 颜色 | 代码序列 | 编码 | 冷却 / 次数 | 函数目录 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -63,15 +70,19 @@
 | `12` | 堡垒坦克歼击车 | `aqua` | `←↓→↓←↓↑↓↑` | `324232121` | 240s / 限2次 | `stratagem/entries/tank_bastion` |
 | `13` | M-102快速侦察载具 | `aqua` | `←↓→↓→↓↑` | `3242421` | 150s / 无限次 | `stratagem/entries/frv_m102` |
 | `14` | 鹈鹕二号空中运输机 | `aqua` | `←↑→↓←↑` | `314231` | 380s / 无限次 | `stratagem/entries/pelican_transport` |
+| `15` | 轨道激光 | `red` | `→↓↑→↓` | `42142` | 180s / 无限次 | `stratagem/entries/orbital_laser` |
+| `16` | 飞鹰扫射 | `red` | `↑→→` | `144` | 30s / 5发 | `stratagem/entries/eagle_strafing` |
+| `17` | 火焰哨戒炮 | `green` | `↓↑→↓` | `2142` | 100s | `stratagem/entries/sentry_flame` |
 
 ---
 
 ## 4. 核心计分板与 Storage 键
-- **玩家状态计分板**：`djzc444_pd.uid`、`armor`、`slot_r/g/b`、`pick_r/g/b`、`cd_1..13`、`u_1/2/8/12`、`seq_len`、`seq_code`、`drop_invul`、`dive_cd`、`lib_ammo/cd/burst`、`amr_ammo/cd`、`ac_mag/res/cd/mode/rld`。
+- **玩家状态计分板**：`djzc444_pd.uid`、`armor`、`slot_r/g/b/4`、`pick_r/g/b/4`、`primary`、`pick_primary`、`secondary`、`pick_secondary`、`grenade`、`pick_grenade`、`preset_lock`、`cd_1..17`、`u_1/2/8/12/16`、`seq_len`、`seq_code`、`drop_invul`、`dive_cd`、`lib_ammo/cd/burst`、`amr_ammo/cd`、`ac_mag/res/cd/mode/rld`。
 - **实体与载具计分板**：`djzc444_pd.pid`、`sentry_id`、`mech_id`（外骨骼与堡垒共享单调递增 ID）、`m_al/m_ar`、`m_cdl/m_cdr`、`m_flags`（堡垒防空导弹备弹）、`m_legs`（机甲完好腿数 / 堡垒防空导弹 CD）、`m_stomp`、`orient`（堡垒 0.1° 精度阻尼朝向）。
 - **Storage 命名空间**：
-  - `djzc444_pd:stratagem`：`defs.s1..s12`、`hud`、`match`、`combat`、`mech_hud`、`b_hud`、`b_rot`、`b_aim`、`bastion`
-  - `djzc444_pd:ui`：`menu`
+  - `djzc444_pd:stratagem`：`defs.s1..s17`、`hud`、`match`、`combat`、`mech_hud`、`b_hud`、`b_rot`、`b_aim`、`bastion`
+  - `djzc444_pd:ui`：`menu`、`preset_ctx`、`loaded_preset`
+  - `djzc444_pd:presets`：`u_<uid>.s1..s3`（每名玩家 3 个持久化整备预设槽）
   - `djzc444_pd:drop`：`xmin/xmax/zmin/zmax/x/z`
 
 ---

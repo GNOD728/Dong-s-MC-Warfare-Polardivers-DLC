@@ -20,6 +20,8 @@ execute if score #slot_cd djzc444_pd.hud_calc matches 0 if score #slot_id djzc44
 execute if score #slot_cd djzc444_pd.hud_calc matches 0 if score #slot_id djzc444_pd.hud_calc matches 12 if score @s djzc444_pd.u_12 matches 1.. run function djzc444_pd:stratagem/hud/charges with storage djzc444_pd:stratagem hud
 $execute if score #slot_id djzc444_pd.hud_calc matches 12 if score @s djzc444_pd.u_12 matches 0 run data modify storage djzc444_pd:stratagem hud.$(p)_state set value "已耗尽"
 $execute if score #slot_id djzc444_pd.hud_calc matches 12 if score @s djzc444_pd.u_12 matches 0 run data modify storage djzc444_pd:stratagem hud.$(p)_sc set value "dark_gray"
+execute if score #slot_cd djzc444_pd.hud_calc matches 0 if score #slot_id djzc444_pd.hud_calc matches 16 store result storage djzc444_pd:stratagem hud.n int 1 run scoreboard players get @s djzc444_pd.u_16
+execute if score #slot_cd djzc444_pd.hud_calc matches 0 if score #slot_id djzc444_pd.hud_calc matches 16 run function djzc444_pd:stratagem/hud/charges with storage djzc444_pd:stratagem hud
 
 # 若在冷却中：显示剩余秒数、保持 BossBar 可见，并更新进度条最大占比与颜色
 execute if score #slot_cd djzc444_pd.hud_calc matches 1.. store result storage djzc444_pd:stratagem hud.cd int 1 run scoreboard players get #slot_cd djzc444_pd.hud_calc
@@ -41,11 +43,18 @@ execute if score #slot_id djzc444_pd.hud_calc matches 9 run scoreboard players o
 execute if score #slot_id djzc444_pd.hud_calc matches 10 run scoreboard players operation #hud_t djzc444_pd.hud_calc /= #32 djzc444_pd.const
 execute if score #slot_id djzc444_pd.hud_calc matches 11 run scoreboard players operation #hud_t djzc444_pd.hud_calc /= #90 djzc444_pd.const
 execute if score #slot_id djzc444_pd.hud_calc matches 12 run scoreboard players operation #hud_t djzc444_pd.hud_calc /= #240 djzc444_pd.const
+execute if score #slot_id djzc444_pd.hud_calc matches 13 run scoreboard players operation #hud_t djzc444_pd.hud_calc /= #180 djzc444_pd.const
+execute if score #slot_id djzc444_pd.hud_calc matches 14 run scoreboard players operation #hud_t djzc444_pd.hud_calc /= #380 djzc444_pd.const
+execute if score #slot_id djzc444_pd.hud_calc matches 15 run scoreboard players operation #hud_t djzc444_pd.hud_calc /= #180 djzc444_pd.const
+execute if score #slot_id djzc444_pd.hud_calc matches 16 run scoreboard players operation #hud_t djzc444_pd.hud_calc /= #30 djzc444_pd.const
+execute if score #slot_id djzc444_pd.hud_calc matches 17 run scoreboard players operation #hud_t djzc444_pd.hud_calc /= #100 djzc444_pd.const
 execute if score #hud_t djzc444_pd.hud_calc > #hud_max djzc444_pd.hud_calc run scoreboard players operation #hud_max djzc444_pd.hud_calc = #hud_t djzc444_pd.hud_calc
 execute if score #slot_cd djzc444_pd.hud_calc matches 1.. if score #slot_id djzc444_pd.hud_calc matches 1..2 run data modify storage djzc444_pd:stratagem hud.bar_color set value "red"
 execute if score #slot_cd djzc444_pd.hud_calc matches 1.. if score #slot_id djzc444_pd.hud_calc matches 7 run data modify storage djzc444_pd:stratagem hud.bar_color set value "red"
+execute if score #slot_cd djzc444_pd.hud_calc matches 1.. if score #slot_id djzc444_pd.hud_calc matches 15..16 run data modify storage djzc444_pd:stratagem hud.bar_color set value "red"
 execute if score #slot_cd djzc444_pd.hud_calc matches 1.. if score #slot_id djzc444_pd.hud_calc matches 3..4 run data modify storage djzc444_pd:stratagem hud.bar_color set value "green"
 execute if score #slot_cd djzc444_pd.hud_calc matches 1.. if score #slot_id djzc444_pd.hud_calc matches 10 run data modify storage djzc444_pd:stratagem hud.bar_color set value "green"
+execute if score #slot_cd djzc444_pd.hud_calc matches 1.. if score #slot_id djzc444_pd.hud_calc matches 17 run data modify storage djzc444_pd:stratagem hud.bar_color set value "green"
 execute if score #slot_cd djzc444_pd.hud_calc matches 1.. if score #slot_id djzc444_pd.hud_calc matches 5..6 run data modify storage djzc444_pd:stratagem hud.bar_color set value "blue"
 execute if score #slot_cd djzc444_pd.hud_calc matches 1.. if score #slot_id djzc444_pd.hud_calc matches 8..9 run data modify storage djzc444_pd:stratagem hud.bar_color set value "blue"
-execute if score #slot_cd djzc444_pd.hud_calc matches 1.. if score #slot_id djzc444_pd.hud_calc matches 11..12 run data modify storage djzc444_pd:stratagem hud.bar_color set value "blue"
+execute if score #slot_cd djzc444_pd.hud_calc matches 1.. if score #slot_id djzc444_pd.hud_calc matches 11..14 run data modify storage djzc444_pd:stratagem hud.bar_color set value "blue"

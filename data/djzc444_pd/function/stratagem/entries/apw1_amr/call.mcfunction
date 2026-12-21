@@ -1,7 +1,7 @@
 # 支援型 · APW-1 反器材步枪（战备 ID = 6，序列 ↓ ← → ↑ ↓）
 function djzc444_pd:stratagem/input/reset
 
-execute unless score @s djzc444_pd.slot_r matches 6 unless score @s djzc444_pd.slot_g matches 6 unless score @s djzc444_pd.slot_b matches 6 run return run function djzc444_pd:stratagem/api/reject_equip
+execute unless score @s djzc444_pd.slot_r matches 6 unless score @s djzc444_pd.slot_g matches 6 unless score @s djzc444_pd.slot_b matches 6 unless score @s djzc444_pd.slot_4 matches 6 run return run function djzc444_pd:stratagem/api/reject_equip
 execute if score @s djzc444_pd.cd_6 matches 1.. run return run function djzc444_pd:stratagem/api/reject_cd
 
 clear @s *[minecraft:custom_data~{tags:["pd_wea_amr"]}]

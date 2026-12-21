@@ -2,7 +2,7 @@
 # 冷却 180 秒，单局限制 3 次；Debug 模式下无限呼叫与无冷却。
 function djzc444_pd:stratagem/input/reset
 
-execute unless score @s djzc444_pd.slot_r matches 8 unless score @s djzc444_pd.slot_g matches 8 unless score @s djzc444_pd.slot_b matches 8 run return run function djzc444_pd:stratagem/api/reject_equip
+execute unless score @s djzc444_pd.slot_r matches 8 unless score @s djzc444_pd.slot_g matches 8 unless score @s djzc444_pd.slot_b matches 8 unless score @s djzc444_pd.slot_4 matches 8 run return run function djzc444_pd:stratagem/api/reject_equip
 execute unless score @s djzc444_pd.u_8 matches 0.. run scoreboard players set @s djzc444_pd.u_8 3
 execute unless score debug djzc.option matches 1 if score @s djzc444_pd.u_8 matches 0 run title @s actionbar {text:"✖ 解放者外骨骼本局次数已耗尽 (0/3)",color:"red"}
 execute unless score debug djzc.option matches 1 if score @s djzc444_pd.u_8 matches 0 run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 0.6 0.6

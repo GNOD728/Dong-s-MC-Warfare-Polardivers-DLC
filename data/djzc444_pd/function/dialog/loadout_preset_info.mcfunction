@@ -1,0 +1,6 @@
+data modify storage djzc444_pd:ui menu.p1 set value "空"
+data modify storage djzc444_pd:ui menu.p2 set value "空"
+data modify storage djzc444_pd:ui menu.p3 set value "空"
+$execute if data storage djzc444_pd:presets u_$(uid).s1 run data modify storage djzc444_pd:ui menu.p1 set value "已保存"
+$execute if data storage djzc444_pd:presets u_$(uid).s2 run data modify storage djzc444_pd:ui menu.p2 set value "已保存"
+$execute if data storage djzc444_pd:presets u_$(uid).s3 run data modify storage djzc444_pd:ui menu.p3 set value "已保存"

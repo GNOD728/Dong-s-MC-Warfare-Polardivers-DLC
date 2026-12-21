@@ -1,7 +1,7 @@
 # 支援型 · R-36 爆裂铳（战备 ID = 5，序列 ↓ ← ↓ ↑ → ↓）
 function djzc444_pd:stratagem/input/reset
 
-execute unless score @s djzc444_pd.slot_r matches 5 unless score @s djzc444_pd.slot_g matches 5 unless score @s djzc444_pd.slot_b matches 5 run return run function djzc444_pd:stratagem/api/reject_equip
+execute unless score @s djzc444_pd.slot_r matches 5 unless score @s djzc444_pd.slot_g matches 5 unless score @s djzc444_pd.slot_b matches 5 unless score @s djzc444_pd.slot_4 matches 5 run return run function djzc444_pd:stratagem/api/reject_equip
 execute if score @s djzc444_pd.cd_5 matches 1.. run return run function djzc444_pd:stratagem/api/reject_cd
 
 clear @s *[minecraft:custom_data~{tags:["pd_wea_eruptor"]}]

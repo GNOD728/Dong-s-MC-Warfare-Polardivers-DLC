@@ -2,7 +2,7 @@
 # 快速装填 III 弩 + 12 发专属毒矛箭矢；箭矢落点（命中实体或插地）爆发 6 秒半径 4.5 格高浓毒雾气。
 function djzc444_pd:stratagem/input/reset
 
-execute unless score @s djzc444_pd.slot_r matches 11 unless score @s djzc444_pd.slot_g matches 11 unless score @s djzc444_pd.slot_b matches 11 run return run function djzc444_pd:stratagem/api/reject_equip
+execute unless score @s djzc444_pd.slot_r matches 11 unless score @s djzc444_pd.slot_g matches 11 unless score @s djzc444_pd.slot_b matches 11 unless score @s djzc444_pd.slot_4 matches 11 run return run function djzc444_pd:stratagem/api/reject_equip
 execute if score @s djzc444_pd.cd_11 matches 1.. run return run function djzc444_pd:stratagem/api/reject_cd
 
 clear @s *[minecraft:custom_data~{tags:["pd_wea_speargun"]}]

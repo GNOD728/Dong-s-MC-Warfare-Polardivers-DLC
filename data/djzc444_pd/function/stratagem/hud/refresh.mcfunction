@@ -25,7 +25,7 @@ execute unless score @s djzc444_pd.u_8 matches 0.. run scoreboard players set @s
 execute unless score @s djzc444_pd.u_12 matches 0.. run scoreboard players set @s djzc444_pd.u_12 2
 execute unless score @s djzc444_pd.u_16 matches 0.. run scoreboard players set @s djzc444_pd.u_16 5
 
-data modify storage djzc444_pd:stratagem hud set value {uid:0,id:0,p:"",n:0,cd:0,code:"",r_name:"①空",r_color:"dark_gray",r_code:"",r_state:"未装备",r_sc:"dark_gray",g_name:"②空",g_color:"dark_gray",g_code:"",g_state:"未装备",g_sc:"dark_gray",b_name:"③空",b_color:"dark_gray",b_code:"",b_state:"未装备",b_sc:"dark_gray",hint:"",vis:"false",value:100,bar_color:"yellow"}
+data modify storage djzc444_pd:stratagem hud set value {uid:0,id:0,p:"",n:0,cd:0,code:"",r_name:"①空",r_color:"dark_gray",r_code:"",r_state:"未装备",r_sc:"dark_gray",g_name:"②空",g_color:"dark_gray",g_code:"",g_state:"未装备",g_sc:"dark_gray",b_name:"③空",b_color:"dark_gray",b_code:"",b_state:"未装备",b_sc:"dark_gray",f_name:"④空",f_color:"dark_gray",f_code:"",f_state:"未装备",f_sc:"dark_gray",hint:"",vis:"false",value:100,bar_color:"yellow"}
 execute store result storage djzc444_pd:stratagem hud.uid int 1 run scoreboard players get @s djzc444_pd.uid
 scoreboard players set #hud_max djzc444_pd.hud_calc 0
 
@@ -45,6 +45,12 @@ execute if score #slot_id djzc444_pd.hud_calc matches 1..17 run function djzc444
 scoreboard players operation #slot_id djzc444_pd.hud_calc = @s djzc444_pd.slot_b
 execute store result storage djzc444_pd:stratagem hud.id int 1 run scoreboard players get #slot_id djzc444_pd.hud_calc
 data modify storage djzc444_pd:stratagem hud.p set value "b"
+execute if score #slot_id djzc444_pd.hud_calc matches 1..17 run function djzc444_pd:stratagem/hud/eval_slot with storage djzc444_pd:stratagem hud
+
+# --- 4 号槽 (slot_4) ---
+scoreboard players operation #slot_id djzc444_pd.hud_calc = @s djzc444_pd.slot_4
+execute store result storage djzc444_pd:stratagem hud.id int 1 run scoreboard players get #slot_id djzc444_pd.hud_calc
+data modify storage djzc444_pd:stratagem hud.p set value "f"
 execute if score #slot_id djzc444_pd.hud_calc matches 1..17 run function djzc444_pd:stratagem/hud/eval_slot with storage djzc444_pd:stratagem hud
 
 # --- 实时输入提示 ---

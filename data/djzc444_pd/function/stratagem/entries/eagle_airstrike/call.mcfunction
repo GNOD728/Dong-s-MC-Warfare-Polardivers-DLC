@@ -1,7 +1,7 @@
 # 进攻型 · 飞鹰空袭（战备 ID = 2，序列 ↑ → ↓ →）
 function djzc444_pd:stratagem/input/reset
 
-execute unless score @s djzc444_pd.slot_r matches 2 unless score @s djzc444_pd.slot_g matches 2 unless score @s djzc444_pd.slot_b matches 2 run return run function djzc444_pd:stratagem/api/reject_equip
+execute unless score @s djzc444_pd.slot_r matches 2 unless score @s djzc444_pd.slot_g matches 2 unless score @s djzc444_pd.slot_b matches 2 unless score @s djzc444_pd.slot_4 matches 2 run return run function djzc444_pd:stratagem/api/reject_equip
 execute unless score @s djzc444_pd.u_2 matches 0.. run scoreboard players set @s djzc444_pd.u_2 3
 execute if score @s djzc444_pd.cd_2 matches 1.. run return run function djzc444_pd:stratagem/api/reject_cd
 execute if score @s djzc444_pd.u_2 matches 0 run return run function djzc444_pd:stratagem/api/reject_cd

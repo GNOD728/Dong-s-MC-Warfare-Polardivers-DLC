@@ -2,7 +2,7 @@
 # 冷却 380 秒，单局无限呼叫次数；Debug 模式下无冷却与无限机炮/干扰弹。
 function djzc444_pd:stratagem/input/reset
 
-execute unless score @s djzc444_pd.slot_r matches 14 unless score @s djzc444_pd.slot_g matches 14 unless score @s djzc444_pd.slot_b matches 14 run return run function djzc444_pd:stratagem/api/reject_equip
+execute unless score @s djzc444_pd.slot_r matches 14 unless score @s djzc444_pd.slot_g matches 14 unless score @s djzc444_pd.slot_b matches 14 unless score @s djzc444_pd.slot_4 matches 14 run return run function djzc444_pd:stratagem/api/reject_equip
 execute if score @s djzc444_pd.cd_14 matches 1.. run return run function djzc444_pd:stratagem/api/reject_cd
 
 give @s minecraft:snowball[minecraft:item_model="minecraft:lapis_lazuli",minecraft:custom_name={text:"鹈鹕二号空中运输机",color:"aqua",italic:false},minecraft:lore=[{text:"右键远投 · 空投可驾驶鹈鹕二号 (400HP甲10韧3 · 1+4乘员 · 机鼻自动机炮75发 · 干扰弹)",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ball_pelican"]}] 1

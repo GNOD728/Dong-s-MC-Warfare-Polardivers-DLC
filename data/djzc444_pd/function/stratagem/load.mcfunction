@@ -76,6 +76,7 @@ scoreboard objectives add djzc444_pd.m_legs dummy
 scoreboard players set #7 djzc444_pd.const 7
 scoreboard players set #10 djzc444_pd.const 10
 scoreboard players set #20 djzc444_pd.const 20
+scoreboard players set #30 djzc444_pd.const 30
 scoreboard players set #32 djzc444_pd.const 32
 scoreboard players set #42 djzc444_pd.const 42
 scoreboard players set #45 djzc444_pd.const 45
@@ -87,6 +88,7 @@ scoreboard players set #120 djzc444_pd.const 120
 scoreboard players set #165 djzc444_pd.const 165
 scoreboard players set #180 djzc444_pd.const 180
 scoreboard players set #240 djzc444_pd.const 240
+scoreboard players set #380 djzc444_pd.const 380
 scoreboard players set #1000 djzc444_pd.const 1000
 scoreboard players set #2000 djzc444_pd.const 2000
 scoreboard players set #2400 djzc444_pd.const 2400

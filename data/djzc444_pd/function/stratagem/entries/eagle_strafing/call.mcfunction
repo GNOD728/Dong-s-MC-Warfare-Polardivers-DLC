@@ -2,7 +2,7 @@
 # 5 发充能，全部用尽后进入 30 秒飞鹰整备冷却；0.8s 超短前摇直线扫射（25伤 / 重甲+10）。
 function djzc444_pd:stratagem/input/reset
 
-execute unless score @s djzc444_pd.slot_r matches 16 unless score @s djzc444_pd.slot_g matches 16 unless score @s djzc444_pd.slot_b matches 16 run return run function djzc444_pd:stratagem/api/reject_equip
+execute unless score @s djzc444_pd.slot_r matches 16 unless score @s djzc444_pd.slot_g matches 16 unless score @s djzc444_pd.slot_b matches 16 unless score @s djzc444_pd.slot_4 matches 16 run return run function djzc444_pd:stratagem/api/reject_equip
 execute if score @s djzc444_pd.cd_16 matches 1.. run return run function djzc444_pd:stratagem/api/reject_cd
 execute unless score @s djzc444_pd.u_16 matches 1.. run return run function djzc444_pd:stratagem/api/reject_cd
 

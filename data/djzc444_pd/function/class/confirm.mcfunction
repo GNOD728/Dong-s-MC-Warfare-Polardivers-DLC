@@ -20,19 +20,39 @@ execute if entity @s[tag=pd_pick_heavy] run scoreboard players set @s djzc444_pd
 function djzc444_pd:class/armor
 function djzc444:game/lib_armor_sync
 
-# 写入 3 个自由战备槽（slot_r=槽1, slot_g=槽2, slot_b=槽3，值 0..6）
+# 写入 4 个自由战备槽与武器槽
 scoreboard players operation @s djzc444_pd.slot_r = @s djzc444_pd.pick_r
 scoreboard players operation @s djzc444_pd.slot_g = @s djzc444_pd.pick_g
 scoreboard players operation @s djzc444_pd.slot_b = @s djzc444_pd.pick_b
+scoreboard players operation @s djzc444_pd.slot_4 = @s djzc444_pd.pick_4
+scoreboard players operation @s djzc444_pd.primary = @s djzc444_pd.pick_primary
+scoreboard players operation @s djzc444_pd.secondary = @s djzc444_pd.pick_secondary
+scoreboard players operation @s djzc444_pd.grenade = @s djzc444_pd.pick_grenade
 
 tag @s remove pd_pick_light
 tag @s remove pd_pick_medium
 tag @s remove pd_pick_heavy
 
 function djzc444_pd:advancement/sync_prev
-execute if score @s djzc444_pd.slot_r matches 1..2 if score @s djzc444_pd.slot_g matches 1..2 if score @s djzc444_pd.slot_b matches 1..2 run advancement grant @s only djzc444_pd:polardivers/all_red
-execute if score @s djzc444_pd.slot_r matches 7 if score @s djzc444_pd.slot_g matches 7 if score @s djzc444_pd.slot_b matches 7 run advancement grant @s only djzc444_pd:polardivers/all_red
-execute if score @s djzc444_pd.slot_r matches 1..7 unless score @s djzc444_pd.slot_r matches 3..6 if score @s djzc444_pd.slot_g matches 1..7 unless score @s djzc444_pd.slot_g matches 3..6 if score @s djzc444_pd.slot_b matches 1..7 unless score @s djzc444_pd.slot_b matches 3..6 run advancement grant @s only djzc444_pd:polardivers/all_red
+tag @s add pd_tmp_allred
+execute if score @s djzc444_pd.slot_r matches 0 run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_r matches 3..6 run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_r matches 8..14 run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_r matches 17.. run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_g matches 0 run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_g matches 3..6 run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_g matches 8..14 run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_g matches 17.. run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_b matches 0 run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_b matches 3..6 run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_b matches 8..14 run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_b matches 17.. run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_4 matches 0 run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_4 matches 3..6 run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_4 matches 8..14 run tag @s remove pd_tmp_allred
+execute if score @s djzc444_pd.slot_4 matches 17.. run tag @s remove pd_tmp_allred
+execute if entity @s[tag=pd_tmp_allred] run advancement grant @s only djzc444_pd:polardivers/all_red
+tag @s remove pd_tmp_allred
 # 首次初始化 6 件战备的独立冷却与充能次数（后续死亡/重选兵种继承冷却）
 scoreboard players add @s djzc444_pd.cd_1 0
 scoreboard players add @s djzc444_pd.cd_2 0
@@ -74,7 +94,7 @@ scoreboard players set @s djzc444_pd.drop_invul 0
 attribute @s minecraft:fall_damage_multiplier base set 1.0
 tag @s remove pd_dropping
 tag @s remove pd_amr_scope
-function djzc444_pd:weapon/give_liberator
+execute if score @s djzc444_pd.primary matches 1 run function djzc444_pd:weapon/give_liberator
 function djzc444_pd:weapon/give_stim
 give @s minecraft:golden_carrot 32
 function djzc444_pd:weapon/give_caller

@@ -2,7 +2,7 @@
 # 弹药 10+60 发，左键切换 穿甲高爆/高射空爆，右键开火，按住 Shift 蹲下定身换弹（半仓 2.5s / 空仓 5.0s）。
 function djzc444_pd:stratagem/input/reset
 
-execute unless score @s djzc444_pd.slot_r matches 9 unless score @s djzc444_pd.slot_g matches 9 unless score @s djzc444_pd.slot_b matches 9 run return run function djzc444_pd:stratagem/api/reject_equip
+execute unless score @s djzc444_pd.slot_r matches 9 unless score @s djzc444_pd.slot_g matches 9 unless score @s djzc444_pd.slot_b matches 9 unless score @s djzc444_pd.slot_4 matches 9 run return run function djzc444_pd:stratagem/api/reject_equip
 execute if score @s djzc444_pd.cd_9 matches 1.. run return run function djzc444_pd:stratagem/api/reject_cd
 
 clear @s minecraft:warped_fungus_on_a_stick[minecraft:custom_data={tags:["pd_autocannon"]}]
