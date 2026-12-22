@@ -7,8 +7,9 @@ execute if score @s djzc444_pd.parity matches 1 run scoreboard players set #rc_p
 execute if score #rc_par djzc444_pd.calc matches 0 run scoreboard players set @s djzc444_pd.parity 1
 execute if score #rc_par djzc444_pd.calc matches 1 run scoreboard players set @s djzc444_pd.parity 0
 
-# 触发冬战原生水平反向冲量（需武器携带 djzc444:recoil:1）
+# 触发冬战原生水平反向冲量（需武器携带 djzc444:recoil:1），并挂 6 tick 防误触飞扑保护窗口
 tag @s add djzc.recoil_fire
+scoreboard players set @s djzc444_pd.recoil_guard 6
 
 # 柔和防眩晕视角微抬 + 极轻微左右交替散布（开镜 pd_amr_scope 自动减半）
 execute if score #rc_lvl djzc444_pd.calc matches 1 if score #rc_par djzc444_pd.calc matches 0 run rotate @s ~-0.09 ~-0.32
