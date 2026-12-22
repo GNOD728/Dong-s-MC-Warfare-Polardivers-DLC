@@ -20,8 +20,10 @@ scoreboard players operation @e[type=marker,tag=pd_ac_proj_new,limit=1] djzc444_
 scoreboard players set @e[type=marker,tag=pd_ac_proj_new,limit=1] djzc444_pd.life 30
 tag @e[type=marker,tag=pd_ac_proj_new] remove pd_ac_proj_new
 
-# 触发冬战原版后坐力魔咒（djzc444:recoil 施加水平向后冲量并自动清除标记）
+# 触发冬战原版后坐力魔咒（djzc444:recoil 施加水平向后冲量并自动清除标记）+ Alpha 2.1 视角上抬后坐力
 tag @s add djzc.recoil_fire
+scoreboard players set #rc_lvl djzc444_pd.calc 4
+function djzc444_pd:weapon/recoil_apply
 
 execute anchored eyes run particle minecraft:flame ^ ^-0.1 ^1.5 0.12 0.12 0.12 0.05 10 force
 execute anchored eyes run particle minecraft:smoke ^ ^-0.1 ^1.5 0.15 0.15 0.15 0.03 8 force

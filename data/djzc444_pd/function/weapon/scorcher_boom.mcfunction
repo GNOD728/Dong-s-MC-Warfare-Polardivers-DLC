@@ -7,7 +7,11 @@ scoreboard players set #sc_dir djzc444_pd.calc 75
 scoreboard players operation #sc_dir djzc444_pd.calc -= #sc_dist djzc444_pd.calc
 execute if score #sc_dir djzc444_pd.calc matches ..0 run scoreboard players set #sc_dir djzc444_pd.calc 0
 execute store result storage djzc444_pd:ui dmg_ctx.val float 0.1 run scoreboard players get #sc_dir djzc444_pd.calc
+execute if score #sc_hit djzc444_pd.calc matches 2 if score #sc_dir djzc444_pd.calc matches 1.. run tag @s add pd_fb_shooter
+execute if score #sc_hit djzc444_pd.calc matches 2 if score #sc_dir djzc444_pd.calc matches 1.. as @e[tag=pd_scorch_hit,distance=..4,sort=nearest,limit=1] at @s run function djzc444_pd:weapon/hit_feedback_pre
 execute if score #sc_hit djzc444_pd.calc matches 2 if score #sc_dir djzc444_pd.calc matches 1.. as @e[tag=pd_scorch_hit,distance=..4,sort=nearest,limit=1] run function djzc444_pd:weapon/scorcher_dmg_macro with storage djzc444_pd:ui dmg_ctx
+execute if score #sc_hit djzc444_pd.calc matches 2 if score #sc_dir djzc444_pd.calc matches 1.. as @e[tag=pd_scorch_hit,distance=..4,sort=nearest,limit=1] at @s run function djzc444_pd:weapon/hit_feedback_post
+tag @s remove pd_fb_shooter
 tag @e[tag=pd_scorch_hit,distance=..4] remove pd_scorch_hit
 
 # 20 点爆炸伤害（不随距离衰减，范围 2.5m）

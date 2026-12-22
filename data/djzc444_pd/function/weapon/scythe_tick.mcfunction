@@ -39,6 +39,8 @@ execute anchored eyes positioned ^ ^ ^1 run function djzc444_pd:weapon/laser_ray
 tag @s remove pd_las_shooter
 
 execute if score @s djzc444_pd.scythe_tick matches 0 run playsound minecraft:block.beacon.power_select player @a[distance=..24] ~ ~ ~ 0.5 2.0
+execute if score @s djzc444_pd.scythe_tick matches 0 run scoreboard players set #rc_lvl djzc444_pd.calc 5
+execute if score @s djzc444_pd.scythe_tick matches 0 run function djzc444_pd:weapon/recoil_apply
 execute if score @s djzc444_pd.scythe_tick matches 0 run scoreboard players add @s djzc444_pd.scythe_heat 25
 
 # 达到 100°C 自动换散热器（仅当仍有备用散热器时更换）

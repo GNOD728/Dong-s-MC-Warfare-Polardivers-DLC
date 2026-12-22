@@ -48,6 +48,9 @@ scoreboard objectives add djzc444_pd.proj_vx dummy
 scoreboard objectives add djzc444_pd.proj_vy dummy
 scoreboard objectives add djzc444_pd.proj_vz dummy
 scoreboard objectives add djzc444_pd.proj_age dummy
+scoreboard objectives add djzc444_pd.parity dummy
+scoreboard objectives add djzc444_pd.hp_pre_hit dummy
+scoreboard objectives add djzc444_pd.hp_post_hit dummy
 scoreboard objectives add djzc444_pd.cd_r dummy
 scoreboard objectives add djzc444_pd.cd_g dummy
 scoreboard objectives add djzc444_pd.cd_b dummy
@@ -70,7 +73,7 @@ scoreboard objectives add djzc444_pd.hp_max dummy
 scoreboard players add #enabled djzc444_pd.dlc 0
 scoreboard players add #next_uid djzc444_pd.uid 0
 scoreboard players add #clock djzc444_pd.tick20 0
-tellraw @a [{text:"▌ 极地潜兵  ",color:"gold"},{text:"1.0.7.2-1222-Alpha2.0 已加载 · 已适配冬季战场 v1.0.7.2-1222 官方 API（扩展模式下生效）",color:"yellow"}]
+tellraw @a [{text:"▌ 极地潜兵  ",color:"gold"},{text:"1.0.7.2-1222-Alpha2.1 已加载 · 已适配冬季战场 v1.0.7.2-1222 官方 API（扩展模式下生效）",color:"yellow"}]
 execute as @a[tag=!pd_no_prompt] run function djzc444_pd:dlc/menu
 function djzc444_pd:stratagem/load
 function djzc444_pd:advancement/init
