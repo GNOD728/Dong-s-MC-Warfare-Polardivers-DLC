@@ -33,6 +33,7 @@ scoreboard players set #las_hit djzc444_pd.calc 0
 scoreboard players set #las_dmg djzc444_pd.calc 2
 scoreboard players set #las_dmg_tick djzc444_pd.calc 0
 execute if score @s djzc444_pd.dag_tick matches 0 run scoreboard players set #las_dmg_tick djzc444_pd.calc 1
+execute if score @s djzc444_pd.dag_tick matches 2 run scoreboard players set #las_dmg_tick djzc444_pd.calc 2
 tag @s add pd_las_shooter
 execute anchored eyes positioned ^ ^ ^1 run function djzc444_pd:weapon/laser_ray
 tag @s remove pd_las_shooter
