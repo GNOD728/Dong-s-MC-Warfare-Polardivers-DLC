@@ -8,7 +8,7 @@ execute if score @s djzc444_pd.cd_11 matches 1.. run return run function djzc444
 clear @s *[minecraft:custom_data~{tags:["pd_wea_speargun"]}]
 clear @s *[minecraft:custom_data~{tags:["pd_ammo_spear"]}]
 
-give @s minecraft:crossbow[minecraft:custom_name={text:"矛枪",color:"aqua",italic:false},minecraft:lore=[{text:"快速装填 III · 直击35(重甲50)穿盾+1.5s缓慢IV · 落点爆发6s毒雾气",color:"gray",italic:false}],minecraft:enchantments={quick_charge:3},minecraft:unbreakable={},minecraft:custom_data={tags:["pd_wea_speargun"]},charged_projectiles=[{id:"minecraft:arrow",count:1,components:{"minecraft:custom_name":{text:"毒矛箭矢",color:"green",italic:false},"minecraft:custom_data":{tags:["pd_ammo_spear"]}}}]]
+give @s minecraft:crossbow[minecraft:custom_name={text:"矛枪",color:"aqua",italic:false},minecraft:lore=[{text:"快速装填 III · 直击35(重甲50)穿盾+1.5s缓慢IV · 落点爆发6s毒雾气",color:"gray",italic:false}],minecraft:enchantments={"minecraft:quick_charge":3,"djzc444:recoil":1},minecraft:unbreakable={},minecraft:custom_data={tags:["pd_wea_speargun"]},charged_projectiles=[{id:"minecraft:arrow",count:1,components:{"minecraft:custom_name":{text:"毒矛箭矢",color:"green",italic:false},"minecraft:custom_data":{tags:["pd_ammo_spear"]}}}]]
 give @s minecraft:arrow[minecraft:custom_name={text:"毒矛箭矢",color:"green",italic:false},minecraft:lore=[{text:"矛枪专用 · 落点爆发半径4.5格浓毒雾",color:"gray",italic:false}],minecraft:custom_data={tags:["pd_ammo_spear"]}] 11
 
 execute unless score debug djzc.option matches 1 run scoreboard players set @s djzc444_pd.cd_11 90
