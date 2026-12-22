@@ -4,7 +4,7 @@ execute unless items entity @s weapon.mainhand *[minecraft:custom_data~{tags:["p
 tag @e[tag=pd_spear_new] remove pd_spear_new
 tag @e[type=arrow,tag=!pd_spear_tracked,tag=!pd_r36_frag,tag=!pd_sentry_arrow,distance=..10,sort=nearest,limit=1] add pd_spear_new
 execute if entity @e[tag=pd_spear_new] run function djzc444_pd:stratagem/entries/speargun/attach
-scoreboard players set #rc_lvl djzc444_pd.calc 4
+scoreboard players set #rc_lvl djzc444_pd.calc 1
 function djzc444_pd:weapon/recoil_apply
 
 # Debug 模式下发射后自动补回 1 支毒矛箭矢

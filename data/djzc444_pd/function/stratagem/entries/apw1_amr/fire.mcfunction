@@ -4,7 +4,7 @@ execute unless score debug djzc.option matches 1 run scoreboard players remove @
 
 playsound minecraft:entity.firework_rocket.large_blast player @a[distance=..64] ~ ~ ~ 1.1 1.4
 playsound minecraft:block.anvil.land player @s ~ ~ ~ 0.25 1.8
-execute anchored eyes run particle minecraft:smoke ^ ^-0.08 ^0.9 0.03 0.03 0.03 0.02 4
+execute anchored eyes positioned ^-0.22 ^-0.13 ^1.18 run function djzc444_pd:weapon/muzzle_fx
 
 tag @s add pd_shooter
 scoreboard players set #steps djzc444_pd.amr_cd 400

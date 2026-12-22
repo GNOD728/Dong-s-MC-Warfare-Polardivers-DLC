@@ -25,8 +25,7 @@ tag @s add djzc.recoil_fire
 scoreboard players set #rc_lvl djzc444_pd.calc 4
 function djzc444_pd:weapon/recoil_apply
 
-execute anchored eyes run particle minecraft:flame ^ ^-0.1 ^1.5 0.12 0.12 0.12 0.05 10 force
-execute anchored eyes run particle minecraft:smoke ^ ^-0.1 ^1.5 0.15 0.15 0.15 0.03 8 force
+execute anchored eyes positioned ^-0.24 ^-0.14 ^1.45 run function djzc444_pd:weapon/muzzle_fx
 playsound minecraft:entity.firework_rocket.launch master @a[distance=..56] ~ ~ ~ 1.1 0.65
 playsound minecraft:entity.generic.explode master @a[distance=..40] ~ ~ ~ 0.45 1.35
 
