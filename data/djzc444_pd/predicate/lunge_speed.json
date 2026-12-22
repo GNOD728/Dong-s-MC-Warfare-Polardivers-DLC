@@ -4,7 +4,7 @@
   "predicate": {
     "movement": {
       "horizontal_speed": {
-        "min": 10.0
+        "min": 13.5
       }
     }
   }

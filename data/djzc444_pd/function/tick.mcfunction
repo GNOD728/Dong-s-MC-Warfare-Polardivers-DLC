@@ -55,11 +55,11 @@ scoreboard players remove @a[scores={djzc444_pd.scorch_cd=1..}] djzc444_pd.scorc
 scoreboard players remove @a[scores={djzc444_pd.ult_cd=1..}] djzc444_pd.ult_cd 1
 scoreboard players remove @a[scores={djzc444_pd.peace_cd=1..}] djzc444_pd.peace_cd 1
 scoreboard players remove @a[scores={djzc444_pd.peace_burst=1..}] djzc444_pd.peace_burst 1
-# 所有一号位主武器统一保留左键飞扑功能（解放者/爆裂铳/焦土/长柄镰；recoil_guard 防止后坐力冲量误触飞扑）
-execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0,djzc444_pd.recoil_guard=0},tag=!pd_dive_locked,predicate=djzc444_pd:holding_liberator_mainhand,predicate=djzc444_pd:lunge_speed] at @s run function djzc444_pd:weapon/liberator_dive
-execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0,djzc444_pd.recoil_guard=0},tag=!pd_dive_locked,predicate=djzc444_pd:holding_eruptor_mainhand,predicate=djzc444_pd:lunge_speed] at @s run function djzc444_pd:weapon/liberator_dive
-execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0,djzc444_pd.recoil_guard=0},tag=!pd_dive_locked,predicate=djzc444_pd:holding_scorcher_mainhand,predicate=djzc444_pd:lunge_speed] at @s run function djzc444_pd:weapon/liberator_dive
-execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0,djzc444_pd.recoil_guard=0},tag=!pd_dive_locked,predicate=djzc444_pd:holding_scythe_mainhand,predicate=djzc444_pd:lunge_speed] at @s run function djzc444_pd:weapon/liberator_dive
+# 所有一号位主武器统一保留左键飞扑功能（解放者/爆裂铳/焦土/长柄镰；recoil_guard 防止后坐力误触，unless input_jump 防止疾跑跳误刷飞扑）
+execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0,djzc444_pd.recoil_guard=0},tag=!pd_dive_locked,predicate=djzc444_pd:holding_liberator_mainhand,predicate=djzc444_pd:lunge_speed,predicate=!djzc444_pd:input_jump] at @s run function djzc444_pd:weapon/liberator_dive
+execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0,djzc444_pd.recoil_guard=0},tag=!pd_dive_locked,predicate=djzc444_pd:holding_eruptor_mainhand,predicate=djzc444_pd:lunge_speed,predicate=!djzc444_pd:input_jump] at @s run function djzc444_pd:weapon/liberator_dive
+execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0,djzc444_pd.recoil_guard=0},tag=!pd_dive_locked,predicate=djzc444_pd:holding_scorcher_mainhand,predicate=djzc444_pd:lunge_speed,predicate=!djzc444_pd:input_jump] at @s run function djzc444_pd:weapon/liberator_dive
+execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0,djzc444_pd.recoil_guard=0},tag=!pd_dive_locked,predicate=djzc444_pd:holding_scythe_mainhand,predicate=djzc444_pd:lunge_speed,predicate=!djzc444_pd:input_jump] at @s run function djzc444_pd:weapon/liberator_dive
 execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=pd_dive_locked,predicate=djzc444_pd:holding_liberator_mainhand] at @s run function djzc444_pd:weapon/liberator_dive_ready
 execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=pd_dive_locked,predicate=djzc444_pd:holding_eruptor_mainhand] at @s run function djzc444_pd:weapon/liberator_dive_ready
 execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=pd_dive_locked,predicate=djzc444_pd:holding_scorcher_mainhand] at @s run function djzc444_pd:weapon/liberator_dive_ready
