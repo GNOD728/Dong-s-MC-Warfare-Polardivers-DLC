@@ -1,5 +1,5 @@
-# 蹲下 Shift 手动换弹触发（或空仓自动换弹倒计时）
-execute if score @s djzc444_pd.scorch_rld matches 0 if predicate djzc444_pd:holding_scorcher_mainhand if predicate djzc444_pd:input_sneak if score @s djzc444_pd.scorch_mag matches ..19 if score @s djzc444_pd.scorch_res matches 1.. run scoreboard players set @s djzc444_pd.scorch_rld 50
+# 同时按下 A+D 手动换弹触发（或空仓自动换弹倒计时）
+execute if score @s djzc444_pd.scorch_rld matches 0 if predicate djzc444_pd:holding_scorcher_mainhand if predicate djzc444_pd:input_a if predicate djzc444_pd:input_d if score @s djzc444_pd.scorch_mag matches ..19 if score @s djzc444_pd.scorch_res matches 1.. run scoreboard players set @s djzc444_pd.scorch_rld 50
 execute unless score @s djzc444_pd.scorch_rld matches 1.. run return 0
 
 scoreboard players remove @s djzc444_pd.scorch_rld 1

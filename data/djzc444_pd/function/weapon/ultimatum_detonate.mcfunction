@@ -20,10 +20,10 @@ execute if score #uspd djzc444_pd.calc matches 400.. run scoreboard players set 
 execute store result storage djzc444_pd:ui dmg_ctx.val int 1 run scoreboard players get #uspd djzc444_pd.calc
 
 # 直击伤害
-execute if score #ult_hit djzc444_pd.calc matches 2 as @e[type=!minecraft:item,type=!minecraft:marker,type=!minecraft:armor_stand,type=!minecraft:block_display,type=!minecraft:item_display,type=!minecraft:text_display,type=!minecraft:experience_orb,type=!minecraft:area_effect_cloud,distance=..1.8,limit=1] run function djzc444_pd:weapon/ultimatum_dmg_macro with storage djzc444_pd:ui dmg_ctx
+execute if score #ult_hit djzc444_pd.calc matches 2 positioned ~-1.0 ~-1.0 ~-1.0 as @e[dx=2.0,dy=2.0,dz=2.0,tag=!pd_sentry_part,type=!#djzc444_pd:ray_ignore,sort=nearest,limit=1] unless entity @s[type=player,gamemode=spectator] run function djzc444_pd:weapon/ultimatum_dmg_macro with storage djzc444_pd:ui dmg_ctx
 
 # 500 点范围爆炸伤害
-execute as @e[type=!minecraft:item,type=!minecraft:marker,type=!minecraft:armor_stand,type=!minecraft:block_display,type=!minecraft:item_display,type=!minecraft:text_display,type=!minecraft:experience_orb,type=!minecraft:area_effect_cloud,distance=..5.0] run damage @s 500 minecraft:explosion
+execute as @e[tag=!pd_sentry_part,type=!#djzc444_pd:ray_ignore,distance=..5.0] unless entity @s[type=player,gamemode=spectator] run damage @s 500 minecraft:explosion
 
 # 对重甲单位（载具/机甲/炮台/下界合金甲）额外造成 500 点伤害
 execute as @e[tag=pd_mech_part,distance=..5.0] run damage @s 500 minecraft:explosion
@@ -33,4 +33,6 @@ execute as @e[tag=pd_pelican_part,distance=..5.0] run damage @s 500 minecraft:ex
 execute as @e[tag=pd_sentry,distance=..5.0] run damage @s 500 minecraft:explosion
 execute as @a[predicate=djzc444_pd:wearing_netherite,distance=..5.0] run damage @s 500 minecraft:explosion
 
+scoreboard players operation #cur_upid djzc444_pd.pid = @s djzc444_pd.pid
+execute as @e[type=minecraft:block_display,tag=pd_ult_vis] if score @s djzc444_pd.pid = #cur_upid djzc444_pd.pid run kill @s
 kill @s

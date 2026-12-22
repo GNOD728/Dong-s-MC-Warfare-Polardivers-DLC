@@ -74,6 +74,7 @@ scoreboard objectives add djzc444_pd.m_legs dummy
 
 # --- 常量（伪玩家）---
 scoreboard players set #2 djzc444_pd.const 2
+scoreboard players set #3 djzc444_pd.const 3
 scoreboard players set #4 djzc444_pd.const 4
 scoreboard players set #7 djzc444_pd.const 7
 scoreboard players set #10 djzc444_pd.const 10

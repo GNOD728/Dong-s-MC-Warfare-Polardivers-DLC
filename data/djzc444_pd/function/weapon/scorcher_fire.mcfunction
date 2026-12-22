@@ -1,7 +1,8 @@
 execute if score @s djzc444_pd.scorch_rld matches 1.. run return run playsound minecraft:block.dispenser.fail player @s ~ ~ ~ 0.8 1.2
 execute unless score @s djzc444_pd.scorch_mag matches 1.. run return run function djzc444_pd:weapon/scorcher_empty
 scoreboard players remove @s djzc444_pd.scorch_mag 1
-scoreboard players set @s djzc444_pd.scorch_cd 40
+# 连射：2发/s = 10 tick 间隔
+scoreboard players set @s djzc444_pd.scorch_cd 10
 execute if score debug djzc.option matches 1 run scoreboard players set @s djzc444_pd.scorch_mag 20
 execute if score debug djzc.option matches 1 run scoreboard players set @s djzc444_pd.scorch_res 100
 

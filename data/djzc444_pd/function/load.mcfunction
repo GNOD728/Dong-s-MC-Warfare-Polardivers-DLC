@@ -22,6 +22,7 @@ scoreboard objectives add djzc444_pd.scorch_mag dummy
 scoreboard objectives add djzc444_pd.scorch_res dummy
 scoreboard objectives add djzc444_pd.scorch_cd dummy
 scoreboard objectives add djzc444_pd.scorch_rld dummy
+scoreboard objectives add djzc444_pd.scorch_hold dummy
 scoreboard objectives add djzc444_pd.scythe_heat dummy
 scoreboard objectives add djzc444_pd.scythe_sinks dummy
 scoreboard objectives add djzc444_pd.scythe_warm dummy

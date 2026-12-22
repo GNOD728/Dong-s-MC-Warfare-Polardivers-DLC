@@ -1,4 +1,4 @@
-execute if score @s djzc444_pd.peace_rld matches 0 if predicate djzc444_pd:holding_peacemaker if predicate djzc444_pd:input_sneak if score @s djzc444_pd.peace_mag matches ..14 if score @s djzc444_pd.peace_res matches 1.. run scoreboard players set @s djzc444_pd.peace_rld 30
+execute if score @s djzc444_pd.peace_rld matches 0 if predicate djzc444_pd:holding_peacemaker if predicate djzc444_pd:input_a if predicate djzc444_pd:input_d if score @s djzc444_pd.peace_mag matches ..14 if score @s djzc444_pd.peace_res matches 1.. run scoreboard players set @s djzc444_pd.peace_rld 30
 execute unless score @s djzc444_pd.peace_rld matches 1.. run return 0
 scoreboard players remove @s djzc444_pd.peace_rld 1
 execute if score @s djzc444_pd.peace_rld matches 1.. run return run title @s actionbar {text:"[P-2 和平制造者] 换弹中 (1.5s)...",color:"yellow"}

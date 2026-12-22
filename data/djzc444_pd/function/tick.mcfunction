@@ -69,7 +69,7 @@ execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.amr_a
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.amr_ammo=0},predicate=djzc444_pd:holding_amr] at @s run title @s actionbar {text:"APW-1 反器材步枪 弹药耗尽 (0/25)",color:"red"}
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.amr_ammo=1..,djzc444_pd.amr_cd=0},predicate=djzc444_pd:holding_amr] at @s run function djzc444_pd:stratagem/entries/apw1_amr/fire
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..},predicate=djzc444_pd:holding_ac] at @s run function djzc444_pd:stratagem/entries/ac8_autocannon/fire
-execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.scorch_cd=0},predicate=djzc444_pd:holding_scorcher_mainhand] at @s run function djzc444_pd:weapon/scorcher_fire
+execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..},predicate=djzc444_pd:holding_scorcher_mainhand] run scoreboard players set @s djzc444_pd.scorch_hold 6
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..},predicate=djzc444_pd:holding_scythe_mainhand] run scoreboard players set @s djzc444_pd.scythe_hold 6
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.ult_cd=0},predicate=djzc444_pd:holding_ultimatum] at @s run function djzc444_pd:weapon/ultimatum_fire
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.peace_cd=0},predicate=djzc444_pd:holding_peacemaker] at @s run function djzc444_pd:weapon/peacemaker_trigger
@@ -78,6 +78,8 @@ scoreboard players reset @a[scores={djzc444_pd.rclick=1..}] djzc444_pd.rclick
 execute as @a[gamemode=!spectator,scores={djzc444_pd.peace_burst=0,djzc444_pd.peace_mag=1..},predicate=djzc444_pd:holding_peacemaker] at @s run function djzc444_pd:weapon/peacemaker_fire
 scoreboard players set @a[scores={djzc444_pd.peace_burst=0}] djzc444_pd.peace_burst -1
 execute as @a[gamemode=!spectator] at @s run function djzc444_pd:weapon/scorcher_reload_tick
+execute as @a[gamemode=!spectator,scores={djzc444_pd.scorch_hold=1..}] run scoreboard players remove @s djzc444_pd.scorch_hold 1
+execute as @a[gamemode=!spectator,scores={djzc444_pd.scorch_hold=1..,djzc444_pd.scorch_cd=0},predicate=djzc444_pd:holding_scorcher_mainhand] at @s run function djzc444_pd:weapon/scorcher_fire
 execute as @a[gamemode=!spectator] at @s run function djzc444_pd:weapon/peacemaker_reload_tick
 execute as @a[gamemode=!spectator] at @s run function djzc444_pd:weapon/scythe_tick
 execute as @a[gamemode=!spectator] at @s run function djzc444_pd:weapon/dagger_tick

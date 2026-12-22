@@ -5,7 +5,7 @@ $dialog show @s {\
  actions:[\
  {label:{text:"AR-23 解放者",color:"yellow"},tooltip:{text:"400发突击步枪 · 左键飞扑抗性II (2.5sCD)",color:"yellow"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 31"}},\
  {label:{text:"R-36 爆裂铳",color:"aqua"},tooltip:{text:"快速装填II · 64发烟花火箭 · 母弹60伤+12破片 · 左键飞扑",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 32"}},\
- {label:{text:"PLAS-1 焦土",color:"blue"},tooltip:{text:"2s/发 · 20爆炸+7.5直击(0~75格线性衰减) · 20+100发 · Shift蹲下换弹2.5s · 左键飞扑",color:"blue"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 33"}},\
+ {label:{text:"PLAS-1 焦土",color:"blue"},tooltip:{text:"连射 2发/s · 20爆炸+7.5直击(0~75格线性衰减) · 20+100发 · A+D换弹2.5s · 左键飞扑",color:"blue"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 33"}},\
  {label:{text:"LAS-5 长柄镰",color:"gold"},tooltip:{text:"200格黄色激光 · 15直击/s+5点燃/s · 预热0.2s · 1+4散热器 · 过热12.5°/s 散热8.5°/s · 左键飞扑",color:"gold"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 34"}},\
  {label:{text:"留空",color:"gray"},tooltip:{text:"不携带一号位主武器",color:"gray"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 30"}},\
  {label:{text:"返回主整备界面",color:"aqua",bold:true},action:{type:"run_command",command:"trigger djzc444_pd.ui set 100"}}]\
