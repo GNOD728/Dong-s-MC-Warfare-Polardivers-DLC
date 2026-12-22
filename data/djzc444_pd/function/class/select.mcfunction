@@ -26,14 +26,22 @@ execute if score @s djzc444_pd.ui matches 211..213 run return run function djzc4
 execute if score @s djzc444_pd.ui matches 220 run function djzc444_pd:class/preset_toggle_lock
 execute if score @s djzc444_pd.ui matches 220 run return run function djzc444_pd:dialog/loadout_menu
 
-# 一号位/二号位/投掷物选择（30=留空, 31=解放者, 40=二号位留空, 50=投掷物留空）
+# 一号位/二号位/投掷物选择（30..34 主武器, 40..43 副武器, 50..52 投掷物）
 execute if score @s djzc444_pd.ui matches 30 run scoreboard players set @s djzc444_pd.pick_primary 0
 execute if score @s djzc444_pd.ui matches 31 run scoreboard players set @s djzc444_pd.pick_primary 1
-execute if score @s djzc444_pd.ui matches 30..31 run return run function djzc444_pd:dialog/sub_primary_menu
+execute if score @s djzc444_pd.ui matches 32 run scoreboard players set @s djzc444_pd.pick_primary 2
+execute if score @s djzc444_pd.ui matches 33 run scoreboard players set @s djzc444_pd.pick_primary 3
+execute if score @s djzc444_pd.ui matches 34 run scoreboard players set @s djzc444_pd.pick_primary 4
+execute if score @s djzc444_pd.ui matches 30..34 run return run function djzc444_pd:dialog/sub_primary_menu
 execute if score @s djzc444_pd.ui matches 40 run scoreboard players set @s djzc444_pd.pick_secondary 0
-execute if score @s djzc444_pd.ui matches 40 run return run function djzc444_pd:dialog/sub_secondary_menu
+execute if score @s djzc444_pd.ui matches 41 run scoreboard players set @s djzc444_pd.pick_secondary 1
+execute if score @s djzc444_pd.ui matches 42 run scoreboard players set @s djzc444_pd.pick_secondary 2
+execute if score @s djzc444_pd.ui matches 43 run scoreboard players set @s djzc444_pd.pick_secondary 3
+execute if score @s djzc444_pd.ui matches 40..43 run return run function djzc444_pd:dialog/sub_secondary_menu
 execute if score @s djzc444_pd.ui matches 50 run scoreboard players set @s djzc444_pd.pick_grenade 0
-execute if score @s djzc444_pd.ui matches 50 run return run function djzc444_pd:dialog/sub_grenade_menu
+execute if score @s djzc444_pd.ui matches 51 run scoreboard players set @s djzc444_pd.pick_grenade 1
+execute if score @s djzc444_pd.ui matches 52 run scoreboard players set @s djzc444_pd.pick_grenade 2
+execute if score @s djzc444_pd.ui matches 50..52 run return run function djzc444_pd:dialog/sub_grenade_menu
 
 # 护甲选择（1=轻甲, 2=中甲, 3=重甲）
 execute if score @s djzc444_pd.ui matches 1..3 run tag @s remove pd_pick_light
@@ -57,7 +65,6 @@ execute if score @s djzc444_pd.ui matches 11 run scoreboard players set #add djz
 execute if score @s djzc444_pd.ui matches 12 run scoreboard players set #add djzc444_pd.calc 2
 execute if score @s djzc444_pd.ui matches 13 run scoreboard players set #add djzc444_pd.calc 3
 execute if score @s djzc444_pd.ui matches 14 run scoreboard players set #add djzc444_pd.calc 4
-execute if score @s djzc444_pd.ui matches 15 run scoreboard players set #add djzc444_pd.calc 5
 execute if score @s djzc444_pd.ui matches 16 run scoreboard players set #add djzc444_pd.calc 6
 execute if score @s djzc444_pd.ui matches 17 run scoreboard players set #add djzc444_pd.calc 7
 execute if score @s djzc444_pd.ui matches 18 run scoreboard players set #add djzc444_pd.calc 8

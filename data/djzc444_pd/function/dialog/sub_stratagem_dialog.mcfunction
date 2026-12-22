@@ -8,7 +8,6 @@ $dialog show @s {\
  actions:[\
  {label:{text:"飞鹰500kg",color:"red"},tooltip:{text:"↑→↓↓↓ · 10×10×4 范围 80 伤 · 2发/60s冷却",color:"red"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 11"}},\
  {label:{text:"哨戒机枪",color:"green"},tooltip:{text:"↓↑→→↑ · 120 RPM 直射 12 伤 · 60 HP / 90s冷却",color:"green"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 13"}},\
- {label:{text:"爆裂铳",color:"aqua"},tooltip:{text:"↓←↓↑→↓ · 12发母弹 60 伤 + 12破片 · 75s冷却",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 15"}},\
  {label:{text:"飞鹰空袭",color:"red"},tooltip:{text:"↑→↓→ · 20×12×6 横扫连爆 45 伤 · 3发/45s冷却",color:"red"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 12"}},\
  {label:{text:"火箭哨戒炮",color:"green"},tooltip:{text:"↓↑→→← · 60 RPM 烟花火箭 30 伤 · 90 HP / 120s冷却",color:"green"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 14"}},\
  {label:{text:"反器材步枪",color:"aqua"},tooltip:{text:"↓←→↑↓ · 25发 400格穿盾 20伤(重甲护甲≥17/机甲炮台45伤) 下蹲开镜 · 75s冷却",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 16"}},\

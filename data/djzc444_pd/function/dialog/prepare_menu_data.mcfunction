@@ -5,6 +5,14 @@ execute store result storage djzc444_pd:ui menu.minute int 1 run scoreboard play
 execute store result storage djzc444_pd:ui menu.second int 1 run scoreboard players get 秒 djzc.time
 execute store result storage djzc444_pd:ui menu.uid int 1 run scoreboard players get @s djzc444_pd.uid
 execute if score @s djzc444_pd.pick_primary matches 1 run data modify storage djzc444_pd:ui menu.primary set value "解放者"
+execute if score @s djzc444_pd.pick_primary matches 2 run data modify storage djzc444_pd:ui menu.primary set value "爆裂铳"
+execute if score @s djzc444_pd.pick_primary matches 3 run data modify storage djzc444_pd:ui menu.primary set value "PLAS-1 焦土"
+execute if score @s djzc444_pd.pick_primary matches 4 run data modify storage djzc444_pd:ui menu.primary set value "LAS-5 长柄镰"
+execute if score @s djzc444_pd.pick_secondary matches 1 run data modify storage djzc444_pd:ui menu.secondary set value "GP-20 最后通牒"
+execute if score @s djzc444_pd.pick_secondary matches 2 run data modify storage djzc444_pd:ui menu.secondary set value "P-2 和平制造者"
+execute if score @s djzc444_pd.pick_secondary matches 3 run data modify storage djzc444_pd:ui menu.secondary set value "LAS-7 匕首"
+execute if score @s djzc444_pd.pick_grenade matches 1 run data modify storage djzc444_pd:ui menu.grenade set value "G-12 高爆弹"
+execute if score @s djzc444_pd.pick_grenade matches 2 run data modify storage djzc444_pd:ui menu.grenade set value "G-4 毒气榴弹"
 execute if entity @s[tag=pd_pick_light] run data modify storage djzc444_pd:ui menu.armor set value "轻甲·+20%移速"
 execute if entity @s[tag=pd_pick_medium] run data modify storage djzc444_pd:ui menu.armor set value "中甲·常速"
 execute if entity @s[tag=pd_pick_heavy] run data modify storage djzc444_pd:ui menu.armor set value "重甲·-15%移速"

@@ -1,0 +1,6 @@
+clear @s *[minecraft:custom_data~{tags:["pd_wea_eruptor"]}]
+clear @s *[minecraft:custom_data~{tags:["pd_ammo_eruptor"]}]
+give @s minecraft:crossbow[minecraft:custom_name={text:"R-36 爆裂铳",color:"aqua",italic:false},minecraft:lore=[{text:"快速装填 II · 64发烟花火箭 · 母弹 60 伤 + 12 枚直射破片",color:"gray",italic:false},{text:"左键突进飞扑 (抗性提升 II · 2.5s冷却)",color:"yellow",italic:false}],minecraft:enchantments={"minecraft:quick_charge":2,"minecraft:lunge":2},minecraft:piercing_weapon={},minecraft:minimum_attack_charge=1.0f,minecraft:attribute_modifiers=[{type:"minecraft:attack_speed",id:"djzc444_pd:eruptor_lunge_cd",amount:-3.6d,operation:"add_value",slot:"mainhand"}],minecraft:unbreakable={},minecraft:custom_data={tags:["pd_wea_eruptor"]},charged_projectiles=[{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:1,explosions:[{shape:"small_ball",colors:[I;16755200,16776960]}]},"minecraft:custom_data":{tags:["pd_ammo_eruptor"]}}}]]
+give @s minecraft:firework_rocket[minecraft:custom_name={text:"R-36 母弹",color:"aqua",italic:false},minecraft:lore=[{text:"爆裂铳专用 · 飞行时间 1",color:"gray",italic:false}],minecraft:fireworks={flight_duration:1,explosions:[{shape:"small_ball",colors:[I;16755200,16776960]}]},minecraft:custom_data={tags:["pd_ammo_eruptor"]}] 63
+scoreboard players set @s djzc444_pd.dive_cd 0
+tag @s remove pd_dive_locked

@@ -47,8 +47,19 @@ scoreboard players add @a djzc444_pd.dive_cd 0
 scoreboard players remove @a[scores={djzc444_pd.dive_cd=1..}] djzc444_pd.dive_cd 1
 scoreboard players remove @a[scores={djzc444_pd.amr_cd=1..}] djzc444_pd.amr_cd 1
 scoreboard players remove @a[scores={djzc444_pd.ac_cd=1..}] djzc444_pd.ac_cd 1
+scoreboard players remove @a[scores={djzc444_pd.scorch_cd=1..}] djzc444_pd.scorch_cd 1
+scoreboard players remove @a[scores={djzc444_pd.ult_cd=1..}] djzc444_pd.ult_cd 1
+scoreboard players remove @a[scores={djzc444_pd.peace_cd=1..}] djzc444_pd.peace_cd 1
+scoreboard players remove @a[scores={djzc444_pd.peace_burst=1..}] djzc444_pd.peace_burst 1
+# 所有一号位主武器统一保留左键飞扑功能（解放者/爆裂铳/焦土/长柄镰）
 execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=!pd_dive_locked,predicate=djzc444_pd:holding_liberator_mainhand,predicate=djzc444_pd:lunge_speed] at @s run function djzc444_pd:weapon/liberator_dive
+execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=!pd_dive_locked,predicate=djzc444_pd:holding_eruptor_mainhand,predicate=djzc444_pd:lunge_speed] at @s run function djzc444_pd:weapon/liberator_dive
+execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=!pd_dive_locked,predicate=djzc444_pd:holding_scorcher_mainhand,predicate=djzc444_pd:lunge_speed] at @s run function djzc444_pd:weapon/liberator_dive
+execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=!pd_dive_locked,predicate=djzc444_pd:holding_scythe_mainhand,predicate=djzc444_pd:lunge_speed] at @s run function djzc444_pd:weapon/liberator_dive
 execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=pd_dive_locked,predicate=djzc444_pd:holding_liberator_mainhand] at @s run function djzc444_pd:weapon/liberator_dive_ready
+execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=pd_dive_locked,predicate=djzc444_pd:holding_eruptor_mainhand] at @s run function djzc444_pd:weapon/liberator_dive_ready
+execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=pd_dive_locked,predicate=djzc444_pd:holding_scorcher_mainhand] at @s run function djzc444_pd:weapon/liberator_dive_ready
+execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=pd_dive_locked,predicate=djzc444_pd:holding_scythe_mainhand] at @s run function djzc444_pd:weapon/liberator_dive_ready
 execute as @a[gamemode=!spectator,scores={djzc444_pd.lib_burst=0,djzc444_pd.lib_ammo=1..},predicate=djzc444_pd:holding_liberator] at @s run function djzc444_pd:weapon/liberator_fire
 scoreboard players set @a[scores={djzc444_pd.lib_burst=0}] djzc444_pd.lib_burst -1
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.lib_ammo=0},predicate=djzc444_pd:holding_liberator] at @s run playsound minecraft:block.dispenser.fail player @s ~ ~ ~ 1 1
@@ -58,7 +69,20 @@ execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.amr_a
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.amr_ammo=0},predicate=djzc444_pd:holding_amr] at @s run title @s actionbar {text:"APW-1 反器材步枪 弹药耗尽 (0/25)",color:"red"}
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.amr_ammo=1..,djzc444_pd.amr_cd=0},predicate=djzc444_pd:holding_amr] at @s run function djzc444_pd:stratagem/entries/apw1_amr/fire
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..},predicate=djzc444_pd:holding_ac] at @s run function djzc444_pd:stratagem/entries/ac8_autocannon/fire
+execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.scorch_cd=0},predicate=djzc444_pd:holding_scorcher_mainhand] at @s run function djzc444_pd:weapon/scorcher_fire
+execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..},predicate=djzc444_pd:holding_scythe_mainhand] run scoreboard players set @s djzc444_pd.scythe_hold 6
+execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.ult_cd=0},predicate=djzc444_pd:holding_ultimatum] at @s run function djzc444_pd:weapon/ultimatum_fire
+execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.peace_cd=0},predicate=djzc444_pd:holding_peacemaker] at @s run function djzc444_pd:weapon/peacemaker_trigger
+execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..},predicate=djzc444_pd:holding_dagger] run scoreboard players set @s djzc444_pd.dag_hold 6
 scoreboard players reset @a[scores={djzc444_pd.rclick=1..}] djzc444_pd.rclick
+execute as @a[gamemode=!spectator,scores={djzc444_pd.peace_burst=0,djzc444_pd.peace_mag=1..},predicate=djzc444_pd:holding_peacemaker] at @s run function djzc444_pd:weapon/peacemaker_fire
+scoreboard players set @a[scores={djzc444_pd.peace_burst=0}] djzc444_pd.peace_burst -1
+execute as @a[gamemode=!spectator] at @s run function djzc444_pd:weapon/scorcher_reload_tick
+execute as @a[gamemode=!spectator] at @s run function djzc444_pd:weapon/peacemaker_reload_tick
+execute as @a[gamemode=!spectator] at @s run function djzc444_pd:weapon/scythe_tick
+execute as @a[gamemode=!spectator] at @s run function djzc444_pd:weapon/dagger_tick
+execute as @e[type=minecraft:marker,tag=pd_ult_proj] at @s run function djzc444_pd:weapon/ultimatum_proj_tick
+function djzc444_pd:weapon/grenade_tick
 execute as @a[gamemode=!spectator] at @s run function djzc444_pd:stratagem/entries/ac8_autocannon/ctrl_tick
 execute as @a[gamemode=!spectator] at @s run function djzc444_pd:stratagem/entries/ac8_autocannon/reload_tick
 

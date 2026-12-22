@@ -95,6 +95,14 @@ attribute @s minecraft:fall_damage_multiplier base set 1.0
 tag @s remove pd_dropping
 tag @s remove pd_amr_scope
 execute if score @s djzc444_pd.primary matches 1 run function djzc444_pd:weapon/give_liberator
+execute if score @s djzc444_pd.primary matches 2 run function djzc444_pd:weapon/give_eruptor
+execute if score @s djzc444_pd.primary matches 3 run function djzc444_pd:weapon/give_scorcher
+execute if score @s djzc444_pd.primary matches 4 run function djzc444_pd:weapon/give_scythe
+execute if score @s djzc444_pd.secondary matches 1 run function djzc444_pd:weapon/give_ultimatum
+execute if score @s djzc444_pd.secondary matches 2 run function djzc444_pd:weapon/give_peacemaker
+execute if score @s djzc444_pd.secondary matches 3 run function djzc444_pd:weapon/give_dagger
+execute if score @s djzc444_pd.grenade matches 1 run function djzc444_pd:weapon/give_g12
+execute if score @s djzc444_pd.grenade matches 2 run function djzc444_pd:weapon/give_g4
 function djzc444_pd:weapon/give_stim
 give @s minecraft:golden_carrot 32
 function djzc444_pd:weapon/give_caller

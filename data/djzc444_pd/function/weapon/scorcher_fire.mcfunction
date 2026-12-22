@@ -1,0 +1,16 @@
+execute if score @s djzc444_pd.scorch_rld matches 1.. run return run playsound minecraft:block.dispenser.fail player @s ~ ~ ~ 0.8 1.2
+execute unless score @s djzc444_pd.scorch_mag matches 1.. run return run function djzc444_pd:weapon/scorcher_empty
+scoreboard players remove @s djzc444_pd.scorch_mag 1
+scoreboard players set @s djzc444_pd.scorch_cd 40
+execute if score debug djzc.option matches 1 run scoreboard players set @s djzc444_pd.scorch_mag 20
+execute if score debug djzc.option matches 1 run scoreboard players set @s djzc444_pd.scorch_res 100
+
+tag @s add pd_scorch_shooter
+scoreboard players set #sc_dist djzc444_pd.calc 0
+scoreboard players set #sc_hit djzc444_pd.calc 0
+execute anchored eyes positioned ^ ^ ^1 run function djzc444_pd:weapon/scorcher_ray
+tag @s remove pd_scorch_shooter
+
+playsound minecraft:entity.illusioner.cast_spell player @a[distance=..32] ~ ~ ~ 0.9 1.6
+playsound minecraft:entity.generic.explode player @a[distance=..24] ~ ~ ~ 0.35 1.9
+function djzc444_pd:weapon/scorcher_hud
