@@ -64,11 +64,9 @@ execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=pd_dive_lock
 execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=pd_dive_locked,predicate=djzc444_pd:holding_eruptor_mainhand] at @s run function djzc444_pd:weapon/liberator_dive_ready
 execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=pd_dive_locked,predicate=djzc444_pd:holding_scorcher_mainhand] at @s run function djzc444_pd:weapon/liberator_dive_ready
 execute as @a[gamemode=!spectator,scores={djzc444_pd.dive_cd=0},tag=pd_dive_locked,predicate=djzc444_pd:holding_scythe_mainhand] at @s run function djzc444_pd:weapon/liberator_dive_ready
-execute as @a[gamemode=!spectator,scores={djzc444_pd.lib_burst=0,djzc444_pd.lib_ammo=1..},predicate=djzc444_pd:holding_liberator] at @s run function djzc444_pd:weapon/liberator_fire
-scoreboard players set @a[scores={djzc444_pd.lib_burst=0}] djzc444_pd.lib_burst -1
-execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.lib_ammo=0},predicate=djzc444_pd:holding_liberator] at @s run playsound minecraft:block.dispenser.fail player @s ~ ~ ~ 1 1
-execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.lib_ammo=0},predicate=djzc444_pd:holding_liberator] at @s run title @s actionbar {text:"AR-23 解放者 弹药耗尽 (0/400)",color:"red"}
-execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.lib_ammo=1..,djzc444_pd.lib_cd=0},predicate=djzc444_pd:holding_liberator] at @s run function djzc444_pd:weapon/liberator_trigger
+execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..},predicate=djzc444_pd:holding_liberator] if score @s djzc444_pd.lib_hold matches 0 run scoreboard players set @s djzc444_pd.lib_rpm 500
+execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..},predicate=djzc444_pd:holding_liberator] run scoreboard players set @s djzc444_pd.lib_hold 6
+execute as @a[gamemode=!spectator] at @s run function djzc444_pd:weapon/liberator_tick
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.amr_ammo=0},predicate=djzc444_pd:holding_amr] at @s run playsound minecraft:block.dispenser.fail player @s ~ ~ ~ 1 0.8
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.amr_ammo=0},predicate=djzc444_pd:holding_amr] at @s run title @s actionbar {text:"APW-1 反器材步枪 弹药耗尽 (0/25)",color:"red"}
 execute as @a[gamemode=!spectator,scores={djzc444_pd.rclick=1..,djzc444_pd.amr_ammo=1..,djzc444_pd.amr_cd=0},predicate=djzc444_pd:holding_amr] at @s run function djzc444_pd:stratagem/entries/apw1_amr/fire
@@ -115,7 +113,8 @@ execute if score debug djzc.option matches 1 run scoreboard players set @a[tag=p
 execute if score debug djzc.option matches 1 run scoreboard players set @a[tag=pd_diver] djzc444_pd.u_2 3
 execute if score debug djzc.option matches 1 run scoreboard players set @a[tag=pd_diver] djzc444_pd.u_8 3
 execute if score debug djzc.option matches 1 run scoreboard players set @a[tag=pd_diver] djzc444_pd.u_12 2
-execute if score debug djzc.option matches 1 run scoreboard players set @a djzc444_pd.lib_ammo 400
+execute if score debug djzc.option matches 1 run scoreboard players set @a djzc444_pd.lib_ammo 45
+execute if score debug djzc.option matches 1 run scoreboard players set @a djzc444_pd.lib_mags 8
 execute if score debug djzc.option matches 1 run scoreboard players set @a djzc444_pd.amr_ammo 25
 execute if score debug djzc.option matches 1 run scoreboard players set @a djzc444_pd.ac_mag 10
 execute if score debug djzc.option matches 1 run scoreboard players set @a djzc444_pd.ac_res 60

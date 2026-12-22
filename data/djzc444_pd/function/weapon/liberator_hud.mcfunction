@@ -1,0 +1,3 @@
+# AR-23 解放者弹药与换弹 HUD
+execute unless score @s djzc444_pd.seq_len matches 1.. unless score debug djzc.option matches 1 run title @s actionbar [{text:"AR-23 解放者 ",color:"gold"},{text:"[",color:"yellow"},{score:{name:"@s",objective:"djzc444_pd.lib_ammo"},color:"yellow"},{text:"/45] ",color:"yellow"},{text:"| 弹匣 ",color:"gray"},{score:{name:"@s",objective:"djzc444_pd.lib_mags"},color:"aqua"},{text:"/8  ",color:"gray"},{text:"A+D换弹",color:"dark_gray"}]
+execute unless score @s djzc444_pd.seq_len matches 1.. if score debug djzc.option matches 1 run title @s actionbar [{text:"AR-23 解放者 ",color:"gold"},{text:"[DEBUG 630RPM 无限弹匣]",color:"green"}]

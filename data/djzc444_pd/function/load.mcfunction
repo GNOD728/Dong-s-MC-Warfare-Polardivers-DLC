@@ -50,6 +50,10 @@ scoreboard objectives add djzc444_pd.proj_vz dummy
 scoreboard objectives add djzc444_pd.proj_age dummy
 scoreboard objectives add djzc444_pd.parity dummy
 scoreboard objectives add djzc444_pd.recoil_guard dummy
+scoreboard objectives add djzc444_pd.lib_mags dummy
+scoreboard objectives add djzc444_pd.lib_rld dummy
+scoreboard objectives add djzc444_pd.lib_rpm dummy
+scoreboard objectives add djzc444_pd.lib_hold dummy
 scoreboard objectives add djzc444_pd.hp_pre_hit dummy
 scoreboard objectives add djzc444_pd.hp_post_hit dummy
 scoreboard objectives add djzc444_pd.cd_r dummy

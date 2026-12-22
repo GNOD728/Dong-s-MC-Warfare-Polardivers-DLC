@@ -1,5 +1,10 @@
 # 极地潜兵死亡后按当前整备补给（GP-20 最后通牒每次阵亡仅补给 1 发备弹）
-execute if score @s djzc444_pd.primary matches 1 run scoreboard players set @s djzc444_pd.lib_ammo 400
+execute if score @s djzc444_pd.primary matches 1 run scoreboard players set @s djzc444_pd.lib_ammo 45
+execute if score @s djzc444_pd.primary matches 1 run scoreboard players set @s djzc444_pd.lib_mags 8
+execute if score @s djzc444_pd.primary matches 1 run scoreboard players set @s djzc444_pd.lib_rld 0
+execute if score @s djzc444_pd.primary matches 1 run scoreboard players set @s djzc444_pd.lib_rpm 0
+execute if score @s djzc444_pd.primary matches 1 run scoreboard players set @s djzc444_pd.lib_hold 0
+execute if score @s djzc444_pd.primary matches 1 run tag @s remove pd_lib_reloading
 execute if score @s djzc444_pd.primary matches 1 run scoreboard players set @s djzc444_pd.lib_cd 0
 execute if score @s djzc444_pd.primary matches 1 run scoreboard players set @s djzc444_pd.lib_burst -1
 execute if score @s djzc444_pd.primary matches 1 unless items entity @s container.* *[minecraft:custom_data~{tags:["pd_liberator"]}] unless items entity @s weapon.offhand *[minecraft:custom_data~{tags:["pd_liberator"]}] run function djzc444_pd:weapon/give_liberator
