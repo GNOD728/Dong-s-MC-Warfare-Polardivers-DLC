@@ -28,6 +28,8 @@ execute as @e[type=husk,tag=pd_dummy,tag=!pd_dummy_init] at @s run function djzc
 execute unless score #enabled djzc444_pd.dlc matches 1 run return 0
 execute if score debug djzc.option matches 0 as @a[predicate=djzc444:height_under40,scores={djzc.type_choose=9}] at @s run function djzc444_pd:class/open_loadout
 execute if score debug djzc.option matches 1 as @a[scores={djzc.type_choose=9}] at @s run function djzc444_pd:class/open_loadout
+execute as @a[tag=pd_editing,scores={djzc.tp=1..}] run tag @s remove pd_editing
+execute as @a[tag=pd_editing,tag=pd_diver,predicate=djzc444_pd:holding_caller] run tag @s remove pd_editing
 execute if score debug djzc.option matches 0 as @a[tag=pd_diver,predicate=djzc444:height_under40,scores={djzc.tp=21}] at @s run function djzc444_pd:drop/random_drop
 execute if score debug djzc.option matches 1 as @a[tag=pd_diver,scores={djzc.tp=21}] at @s run function djzc444_pd:drop/random_drop
 execute as @a[tag=!pd_diver,scores={djzc.tp=21}] run tellraw @s [{text:"▌ 极地潜兵 ",color:"gold",bold:true},{text:"仅极地潜兵可使用轨道空降舱！",color:"red"}]
