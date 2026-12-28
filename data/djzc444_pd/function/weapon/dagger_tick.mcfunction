@@ -35,7 +35,7 @@ scoreboard players set #las_dmg_tick djzc444_pd.calc 0
 execute if score @s djzc444_pd.dag_tick matches 0 run scoreboard players set #las_dmg_tick djzc444_pd.calc 1
 execute if score @s djzc444_pd.dag_tick matches 2 run scoreboard players set #las_dmg_tick djzc444_pd.calc 2
 tag @s add pd_las_shooter
-execute anchored eyes positioned ^ ^ ^1 run function djzc444_pd:weapon/laser_ray
+execute anchored eyes positioned ^ ^ ^0.9 run function djzc444_pd:weapon/laser_ray
 tag @s remove pd_las_shooter
 
 execute if score @s djzc444_pd.dag_tick matches 0 run playsound minecraft:block.beacon.power_select player @a[distance=..24] ~ ~ ~ 0.45 2.0

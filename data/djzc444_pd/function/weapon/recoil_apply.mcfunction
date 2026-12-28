@@ -14,12 +14,16 @@ execute if score #rc_par djzc444_pd.calc matches 1 run scoreboard players set @s
 execute if score #rc_lvl djzc444_pd.calc matches 3..4 if predicate djzc444_pd:on_ground run tag @s add djzc.recoil_fire
 execute if score #rc_lvl djzc444_pd.calc matches 3..4 run scoreboard players set @s djzc444_pd.recoil_guard 6
 
-# 对齐 djzc191 v25 极低上跳直线后坐（防眩晕）
-execute if score #rc_lvl djzc444_pd.calc matches 1 if score #rc_par djzc444_pd.calc matches 0 run rotate @s ~-0.05 ~-0.14
-execute if score #rc_lvl djzc444_pd.calc matches 1 if score #rc_par djzc444_pd.calc matches 1 run rotate @s ~0.05 ~-0.14
+# 对齐冬战 1.0.7.2-191Simulation (89a1aa3) 极低上跳直线后坐（蹲下/瞄准进一步稳态减震，防眩晕）
+execute if score #rc_lvl djzc444_pd.calc matches 1 unless predicate djzc444_pd:input_sneak if score #rc_par djzc444_pd.calc matches 0 run rotate @s ~-0.05 ~-0.14
+execute if score #rc_lvl djzc444_pd.calc matches 1 unless predicate djzc444_pd:input_sneak if score #rc_par djzc444_pd.calc matches 1 run rotate @s ~0.05 ~-0.14
+execute if score #rc_lvl djzc444_pd.calc matches 1 if predicate djzc444_pd:input_sneak if score #rc_par djzc444_pd.calc matches 0 run rotate @s ~-0.03 ~-0.08
+execute if score #rc_lvl djzc444_pd.calc matches 1 if predicate djzc444_pd:input_sneak if score #rc_par djzc444_pd.calc matches 1 run rotate @s ~0.03 ~-0.08
 
-execute if score #rc_lvl djzc444_pd.calc matches 2 if score #rc_par djzc444_pd.calc matches 0 run rotate @s ~-0.05 ~-0.14
-execute if score #rc_lvl djzc444_pd.calc matches 2 if score #rc_par djzc444_pd.calc matches 1 run rotate @s ~0.05 ~-0.14
+execute if score #rc_lvl djzc444_pd.calc matches 2 unless predicate djzc444_pd:input_sneak if score #rc_par djzc444_pd.calc matches 0 run rotate @s ~-0.05 ~-0.14
+execute if score #rc_lvl djzc444_pd.calc matches 2 unless predicate djzc444_pd:input_sneak if score #rc_par djzc444_pd.calc matches 1 run rotate @s ~0.05 ~-0.14
+execute if score #rc_lvl djzc444_pd.calc matches 2 if predicate djzc444_pd:input_sneak if score #rc_par djzc444_pd.calc matches 0 run rotate @s ~-0.03 ~-0.08
+execute if score #rc_lvl djzc444_pd.calc matches 2 if predicate djzc444_pd:input_sneak if score #rc_par djzc444_pd.calc matches 1 run rotate @s ~0.03 ~-0.08
 
 execute if score #rc_lvl djzc444_pd.calc matches 3 unless entity @s[tag=pd_amr_scope] if score #rc_par djzc444_pd.calc matches 0 run rotate @s ~-0.10 ~-0.30
 execute if score #rc_lvl djzc444_pd.calc matches 3 unless entity @s[tag=pd_amr_scope] if score #rc_par djzc444_pd.calc matches 1 run rotate @s ~0.10 ~-0.30
