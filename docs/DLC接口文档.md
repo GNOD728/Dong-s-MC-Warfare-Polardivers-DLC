@@ -96,3 +96,19 @@
    - 启用态注入：`type_choose_status_bar_api`、`type_choose_label_api`（「极地潜兵」）、`tp_system_label_api`（「轨道空降舱」）；关闭 DLC 时自动移除并重建聚合。
    - 启用 DLC（`dlc/enable`）时若宿主处于兼容模式（`api=0`），将自动置 `api djzc.option = 1`（不激活 `djzc999` 示例 Addon 与 `debug=1`）以确保界面立即可见。
 5. **对局与兵种生命周期联动**：通过 `#djzc999:on_game_start`、`#djzc999:on_game_end`、`#djzc999:on_class_change`、`#djzc999:on_second` 原生响应开局/结算清理、切兵离队与每秒时钟。
+
+
+## PVE 防守模式（冬季战场）
+
+- 通过 djzc:api 的 map_selection_label_api、map_selection_body_api 与管理员专区挂载。djzc444_pd.pve_ui 为 trigger，1 选图启用，2 停用，11 至 20 选择难度，30 打开难度设置。原 40 至 49 不再允许普通玩家直接触发。管理员使用 /function djzc444_pd:dialog/pve_eggs_dialog，pve/admin_egg 参数 id 为 41 至 47 单发、48 全套、49 清场。
+- djzc444_pd.pve 存储 #enabled、#running、#diff、#wave、#wave_state、#duration、#wave_rem（剩余秒数）、#batch、#hp_mult、#rest 等。#C1 至 #D3 按半秒采样，8 次激活，争夺暂停，无进攻方每次减 1。djzc444_pd.pve_calc 为临时计算。djzc444_pd.pve_lx 记录路线 0 正面、1 北、2 南，pve_lz 记录目标 X，pve_stuck 为绕路剩余秒数，均使用 djzc444_pd 前缀。
+- djzc444_pd:pve storage 存储 ui、bar、mob_hp、spawn_pool、cur_sp、dest、target、cell 和 chunks。冬季战场对局期间最多增加 227 个进攻走廊区块的强加载，仅释放本局添加的区块。BossBar 为 djzc444_pd:pve_wave。高难度 8 至 10 波间无休，所有难度共用 1024 只 PVE 怪物的存活上限，重甲与刷怪蛋计入总数。每批为 #batch 乘以非旁观 CT 人数除以 4 后向上取整的组数，零人不增援。满员跳过，不累计欠额。djzc444_pd.pve_calc 中 #players、#groups、#four、#admitted 分别为人数、组数、除数和刷怪蛋初始化时已接纳的数量。A 点前线池通过 cur_sp.exit 从南侧出口增援。
+- pd_pve_mob、pd_pve_new 标记敌军和待初始化实体。兵种后缀为 assault、sanlian、berserk、witch、evoker、heavy、captain，分组为 pd_pve_capper、pd_pve_hunter。pd_pve_goal 标记路线实体，另有 pd_pve_center、pd_pve_north、pd_pve_south。pd_pve_bait 仅用于清理旧版本。
+- A/B 在 0 可占，1 或 -1 已失守。C/D 在 1 可占，-1 已失守。B+ 或 C+ 为 1 时分别开放 C、D 启动器。沿用宿主 starter_x、x_occupy_by_t 和倒计时结算。
+
+- djzc444_pd.pve_fire 记录掠夺者射击冷却秒数和本模式弹药飞行 tick 数。pd_pve_transfer 标记旧点转场单位，pd_pve_shooter、pd_pve_explosive、pd_pve_aim 用于射线判断和瞄准，pd_pve_projectile、pd_pve_fresh、pd_pve_abort 标识待处理弹药。djzc444_pd:pve 的 shot 保存 Motion 与 Owner。
+- 掠夺者在 12 至 42 米内检查弹道，三连火力手在目标附近无友军时发射烟花火箭。飞行期间检查邻近友军，原版弩箭按发射者识别。此保护不覆盖女巫药水或其他范围伤害。
+
+### 1226 mapfix 选兵与传送兼容
+
+仅在冬季战场 PVE 启用时处理宿主未消费的 CT 请求。djzc.type_choose 的 1 至 8 复用宿主 choose 函数，9 进入潜兵整备。djzc.tp 的 1、2 分别选择最近和随机的非旁观队友，3 至 20 复用宿主对应的 tp 函数与 djzc:map 坐标，21 为潜兵空降。整备区判定仅检查请求者，保留宿主对普通兵种和传送的创造、调试例外。无效区域的请求立即重置，避免复活时意外执行。PVE 选图同步开启宿主扩展 API。手持呼叫器不再取消 PVE 整备。
