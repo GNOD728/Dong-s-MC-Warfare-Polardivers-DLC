@@ -1,6 +1,6 @@
 $dialog show @s {\
  type:"multi_action",pause:false,columns:2,title:[{text:"▌ 请选择一号位武器 ",color:"yellow",bold:true},{text:"· 主武器（均保留左键飞扑）",color:"dark_gray"}],\
- body:[{type:"plain_message",width:440,contents:[{text:"当前一号位：",color:"gray"},{text:"$(primary)",color:"yellow"}]},\
+ body:[{type:"plain_message",width:440,contents:[{text:"当前一号位：",color:"gray"},{text:"$(primary)",color:"$(cp)"}]},\
  {type:"plain_message",width:440,contents:{text:"标配附带：治疗针 ×4 (恢复X+吸收I) · 金胡萝卜 ×32",color:"gray"}}],\
  actions:[\
  {label:{text:"AR-23 解放者",color:"yellow"},tooltip:{text:"630RPM · 14伤/发(绕过受击冷却) · 弹匣1+8(45发/匣) · A+D换弹 · 左键飞扑",color:"yellow"},action:{type:"run_command",command:"trigger djzc444_pd.ui set 31"}},\
