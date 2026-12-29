@@ -71,6 +71,8 @@ execute if entity @s[tag=pd_pve_sanlian] if score #rmod djzc444_pd.pve_calc matc
 execute if entity @s[tag=pd_pve_witch] run tag @s add pd_pve_hunter
 execute if entity @s[tag=pd_pve_witch] run tag @s remove pd_pve_capper
 
+execute store result score @s djzc444_pd.pve_x run data get entity @s Pos[0] 1
+execute store result score @s djzc444_pd.pve_z run data get entity @s Pos[2] 1
 function djzc444_pd:pve/mob_speed
 particle minecraft:angry_villager ~ ~1.5 ~ 0.4 0.4 0.4 0.05 6 force
 tag @s remove pd_pve_new

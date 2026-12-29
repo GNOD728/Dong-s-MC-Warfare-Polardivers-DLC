@@ -67,6 +67,8 @@ execute on passengers if entity @s[type=player] at @s run function djzc444_pd:st
 execute if entity @s[tag=!pd_has_pilot] if score @s djzc444_pd.m_legs matches 2.. run attribute @s minecraft:movement_speed base set 0.102
 execute if entity @s[tag=!pd_has_pilot] if score @s djzc444_pd.m_legs matches 1 run attribute @s minecraft:movement_speed base set 0.0663
 execute if entity @s[tag=!pd_has_pilot] if score @s djzc444_pd.m_legs matches ..0 run attribute @s minecraft:movement_speed base set 0.0
+execute if entity @s[tag=!pd_has_pilot] as @e[type=interaction,tag=pd_mech_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s attack run data remove entity @s attack
+execute if entity @s[tag=!pd_has_pilot] as @e[type=interaction,tag=pd_mech_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction run data remove entity @s interaction
 execute if entity @s[tag=!pd_has_pilot] positioned ~ ~6.0 ~ as @e[type=interaction,tag=pd_mech_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 
 # 5) 行走践踏伤害：仅有人驾驶且真实移动时，对脚下 3.2 格内非驾驶员实体造成 25 点穿盾伤害（敌我不分）

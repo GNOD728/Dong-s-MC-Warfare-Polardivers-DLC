@@ -39,3 +39,11 @@ execute if score #running djzc444_pd.pve matches 1 if score #wave_rem djzc444_pd
 
 scoreboard objectives add djzc444_pd.pve_fire dummy
 execute as @e[tag=pd_pve_mob] run function djzc444_pd:pve/mob_speed
+
+# 首次升级时清除大厅遗留的旧模式标志，不干预正在运行的对局
+execute unless score #round_v2 djzc444_pd.pve matches 1 unless score game djzc.gameflow matches 1 if score #enabled djzc444_pd.pve matches 1 run function djzc444_pd:pve/disable
+scoreboard players set #round_v2 djzc444_pd.pve 1
+scoreboard objectives add djzc444_pd.pve_msg dummy
+scoreboard objectives add djzc444_pd.pve_x dummy
+scoreboard objectives add djzc444_pd.pve_z dummy
+scoreboard objectives add djzc444_pd.pve_idle dummy

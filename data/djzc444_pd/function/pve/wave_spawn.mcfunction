@@ -1,15 +1,10 @@
-# 从动态出怪点池轮流刷出一只怪物
-# 基础池: tp_t1, tp_t2；已被 T(怪物) 占领的点位 (A/B 为 1 或 -1，C/D 为 -1) 自动加入前线出怪点池
+# 未破防的战线保留对应 T 出生点。A/B 丢失后以新前线为起点，C 丢失后从 C 进攻 D。
 data modify storage djzc444_pd:pve spawn_pool set value []
-data modify storage djzc444_pd:pve spawn_pool append from storage djzc:map tp_t1
-data modify storage djzc444_pd:pve spawn_pool append from storage djzc:map tp_t2
-execute if score A djzc.gameflow matches 1 run function djzc444_pd:pve/front_a
-execute if score B djzc.gameflow matches 1 run data modify storage djzc444_pd:pve spawn_pool append from storage djzc:map tp_b
+execute if score A djzc.gameflow matches 0 run data modify storage djzc444_pd:pve spawn_pool append from storage djzc:map tp_t1
+execute if score B djzc.gameflow matches 0 run data modify storage djzc444_pd:pve spawn_pool append from storage djzc:map tp_t2
+execute unless score C djzc.gameflow matches -1 unless score A djzc.gameflow matches 0 run function djzc444_pd:pve/front_a
+execute unless score C djzc.gameflow matches -1 unless score B djzc.gameflow matches 0 run data modify storage djzc444_pd:pve spawn_pool append from storage djzc:map tp_b
 execute if score C djzc.gameflow matches -1 run data modify storage djzc444_pd:pve spawn_pool append from storage djzc:map tp_c
-execute if score D djzc.gameflow matches -1 run data modify storage djzc444_pd:pve spawn_pool append from storage djzc:map tp_d
-
-execute if score A djzc.gameflow matches -1 run function djzc444_pd:pve/front_a
-execute if score B djzc.gameflow matches -1 run data modify storage djzc444_pd:pve spawn_pool append from storage djzc:map tp_b
 execute store result score #pool_n djzc444_pd.pve_calc run data get storage djzc444_pd:pve spawn_pool
 execute unless score #pool_n djzc444_pd.pve_calc matches 1.. run return 0
 scoreboard players operation #pick_i djzc444_pd.pve_calc = #spawn_idx djzc444_pd.pve

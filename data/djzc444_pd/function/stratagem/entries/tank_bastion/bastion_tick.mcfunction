@@ -69,6 +69,8 @@ execute if entity @s[tag=!pd_has_driver] run attribute @s minecraft:movement_spe
 
 # 驱动主驾驶位
 execute on passengers if entity @s[type=player] at @s run function djzc444_pd:stratagem/entries/tank_bastion/driver_tick
+execute if entity @s[tag=!pd_has_driver] as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s attack run data remove entity @s attack
+execute if entity @s[tag=!pd_has_driver] as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction run data remove entity @s interaction
 execute if entity @s[tag=!pd_has_driver] positioned ~ ~6.0 ~ as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~ ~
 
 # 5) 重型履带碾压：仅有人驾驶且真实移动时，对车下 5.0 格内非乘员实体造成 45 点穿盾伤害（敌我不分）

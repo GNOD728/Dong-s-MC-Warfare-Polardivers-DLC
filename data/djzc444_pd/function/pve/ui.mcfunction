@@ -1,7 +1,5 @@
-scoreboard players set #pve_cmd djzc444_pd.pve_calc 0
-scoreboard players operation #pve_cmd djzc444_pd.pve_calc = @s djzc444_pd.pve_ui
-scoreboard players reset @s djzc444_pd.pve_ui
-scoreboard players enable @s djzc444_pd.pve_ui
+# Only invoked through a player-issued /function.
+$scoreboard players set #pve_cmd djzc444_pd.pve_calc $(id)
 
 execute if score #pve_cmd djzc444_pd.pve_calc matches 1 if score game djzc.gameflow matches 1 run return 0
 execute if score #pve_cmd djzc444_pd.pve_calc matches 1 run scoreboard players set api djzc.option 1
@@ -14,10 +12,9 @@ execute if score #pve_cmd djzc444_pd.pve_calc matches 1 run function djzc444_pd:
 execute if score #pve_cmd djzc444_pd.pve_calc matches 1 run tellraw @a [{text:"▌ 极地潜兵 PVE ",color:"gold",bold:true},{text:"已选择「冬季战场 · PVE防守模式」！所有玩家将自动编入 CT 阵营。",color:"green"}]
 execute if score #pve_cmd djzc444_pd.pve_calc matches 1 run function djzc444_pd:dialog/pve_difficulty
 
-execute if score #pve_cmd djzc444_pd.pve_calc matches 2 run scoreboard players set #enabled djzc444_pd.pve 0
-execute if score #pve_cmd djzc444_pd.pve_calc matches 2 run function djzc444_pd:pve/stop
-execute if score #pve_cmd djzc444_pd.pve_calc matches 2 run function djzc444_pd:api/sync_slots
-execute if score #pve_cmd djzc444_pd.pve_calc matches 2 run tellraw @a [{text:"▌ 极地潜兵 PVE ",color:"gold",bold:true},{text:"已关闭 PVE 防守模式，恢复原版 PVP。",color:"gray"}]
+execute if score #pve_cmd djzc444_pd.pve_calc matches 2..3 run function djzc444_pd:pve/disable
+execute if score #pve_cmd djzc444_pd.pve_calc matches 2..3 run tellraw @a {text:"已退出 PVE，允许自由选择 T 或 CT。",color:"aqua"}
+execute if score #pve_cmd djzc444_pd.pve_calc matches 3 run function djzc444:dialog/map_selection_router
 
 execute if score #pve_cmd djzc444_pd.pve_calc matches 11..20 run scoreboard players operation #diff djzc444_pd.pve = #pve_cmd djzc444_pd.pve_calc
 execute if score #pve_cmd djzc444_pd.pve_calc matches 11..20 run scoreboard players remove #diff djzc444_pd.pve 10

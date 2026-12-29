@@ -1,3 +1,4 @@
+bossbar set djzc444_pd:pve_wave players @a
 # 刷新顶部波次 BossBar
 data modify storage djzc444_pd:pve bar set value {diff:4,wave:1,alive:0,rem:0}
 execute store result storage djzc444_pd:pve bar.diff int 1 run scoreboard players get #diff djzc444_pd.pve

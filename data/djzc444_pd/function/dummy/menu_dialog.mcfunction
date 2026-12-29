@@ -13,5 +13,5 @@ $dialog show @s {\
   {label:{text:"领取：潜兵重甲蛋 (200 HP)",color:"gold"},tooltip:{text:"潜兵重甲（下界合金头/胸/腿+铁靴 · 19护甲/9韧性/EPF 20，触发反器材45伤）",color:"gold"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 9"}},\
   {label:{text:"领取：标准铁甲蛋 (20 HP)",color:"aqua"},tooltip:{text:"真实玩家 20 HP + 保护V 铁甲 · 专测实战击杀枪数 / TTK",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 10"}},\
   {label:{text:"一键回满假人血量",color:"green"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 11"}},\
-  {label:{text:"一键清除全部假人",color:"red"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 12"}}\
+  {label:{text:"一键清除全部假人",color:"red"},action:{type:"run_command",command:"function djzc444_pd:dummy/clear"}}\
  ]}

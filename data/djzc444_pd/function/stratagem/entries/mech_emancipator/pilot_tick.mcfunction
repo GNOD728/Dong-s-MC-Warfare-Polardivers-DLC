@@ -16,9 +16,9 @@ execute anchored eyes positioned ^ ^ ^1.5 as @e[type=interaction,tag=pd_mech_ctr
 # 检测左键 (attack → 左机炮) 与右键 (interaction → 右机炮)
 tag @e[type=horse,tag=pd_mech_cur,limit=1] remove pd_trig_l
 tag @e[type=horse,tag=pd_mech_cur,limit=1] remove pd_trig_r
-execute as @e[type=interaction,tag=pd_mech_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s attack run tag @e[type=horse,tag=pd_mech_cur,limit=1] add pd_trig_l
+execute as @e[type=interaction,tag=pd_mech_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s attack on attacker on vehicle if entity @s[type=horse,tag=pd_mech_cur] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tag @s add pd_trig_l
 execute as @e[type=interaction,tag=pd_mech_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s attack run data remove entity @s attack
-execute as @e[type=interaction,tag=pd_mech_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction run tag @e[type=horse,tag=pd_mech_cur,limit=1] add pd_trig_r
+execute as @e[type=interaction,tag=pd_mech_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction on target on vehicle if entity @s[type=horse,tag=pd_mech_cur] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tag @s add pd_trig_r
 execute as @e[type=interaction,tag=pd_mech_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction run data remove entity @s interaction
 
 execute if entity @e[type=horse,tag=pd_mech_cur,tag=pd_trig_l] run function djzc444_pd:stratagem/entries/mech_emancipator/fire_left

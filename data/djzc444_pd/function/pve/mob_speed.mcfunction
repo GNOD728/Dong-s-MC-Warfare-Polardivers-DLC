@@ -1,3 +1,4 @@
+attribute @s minecraft:step_height base set 1.05
 attribute @s minecraft:movement_speed base set 0.43
 execute if entity @s[type=vindicator] run attribute @s minecraft:movement_speed base set 0.49
 execute if entity @s[type=ravager] run attribute @s minecraft:step_height base set 1.2

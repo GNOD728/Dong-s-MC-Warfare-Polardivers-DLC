@@ -1,5 +1,7 @@
-# PVE 只接管尚未消费的请求，按发起者检查整备区。宿主叶函数继续判断兵种和点位权限。
+# PVP 和 PVE 只接管尚未消费的请求，按发起者检查整备区。宿主叶函数继续判断兵种和点位权限。
 execute unless score debug djzc.option matches 1 unless entity @s[gamemode=creative] unless predicate djzc444:height_under40 run return run function djzc444_pd:pve/deny_travel
+execute unless entity @s[team=CT] unless entity @s[team=T] run tellraw @s {text:"请先选择阵营，再使用传送系统。",color:"yellow"}
+execute unless entity @s[team=CT] unless entity @s[team=T] run return run scoreboard players reset @s djzc.tp
 tag @s remove pd_editing
 execute if score @s djzc.tp matches 1..2 run return run function djzc444_pd:pve/teammate
 execute if score @s djzc.tp matches 3 run return run function djzc444:tp/tp_a with storage djzc:map tp_a

@@ -9,14 +9,14 @@ scoreboard players operation @e[type=horse,tag=pd_bastion_cur,limit=1] djzc444_p
 execute if entity @s[team=CT] as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join CT @s
 execute if entity @s[team=T] as @e[type=armor_stand,tag=pd_mech_lock] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run team join T @s
 
-# 将左右键捕获体同步至驾驶员视眼前方 1.5 格
-execute anchored eyes positioned ^ ^ ^1.5 as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~-0.55 ~
+# 将左右键捕获体同步至驾驶员视眼前方 0.95 格
+execute anchored eyes positioned ^ ^ ^0.95 as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tp @s ~ ~-0.55 ~
 
 tag @e[type=horse,tag=pd_bastion_cur,limit=1] remove pd_trig_l
 tag @e[type=horse,tag=pd_bastion_cur,limit=1] remove pd_trig_r
-execute as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s attack run tag @e[type=horse,tag=pd_bastion_cur,limit=1] add pd_trig_l
+execute as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s attack on attacker on vehicle if entity @s[type=horse,tag=pd_bastion_cur] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tag @s add pd_trig_l
 execute as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s attack run data remove entity @s attack
-execute as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction run tag @e[type=horse,tag=pd_bastion_cur,limit=1] add pd_trig_r
+execute as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction on target on vehicle if entity @s[type=horse,tag=pd_bastion_cur] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id run tag @s add pd_trig_r
 execute as @e[type=interaction,tag=pd_bastion_ctrl] if score @s djzc444_pd.mech_id = #cur_mid djzc444_pd.mech_id if data entity @s interaction run data remove entity @s interaction
 
 # 左键：120mm 反坦克主炮

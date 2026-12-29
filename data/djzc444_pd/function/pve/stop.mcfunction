@@ -11,3 +11,5 @@ bossbar set djzc444_pd:pve_wave players
 kill @e[type=marker,tag=pd_pve_goal]
 
 execute if data storage djzc444_pd:pve chunks[-1] run function djzc444_pd:pve/release with storage djzc444_pd:pve chunks[-1]
+
+scoreboard players reset @a djzc444_pd.pve_msg

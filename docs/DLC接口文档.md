@@ -23,14 +23,14 @@
 ### 2.1 `djzc444_pd.dlc`（DLC 开关与管理员专区）
 | 分值 | 对应功能 | 入口函数 |
 | :--- | :--- | :--- |
-| `1` / `2` | 启用 / 禁用极地潜兵 DLC | `djzc444_pd:dlc/enable`, `disable` |
+| 已停用 `1` / `2` | OP 直接执行函数启用 / 禁用极地潜兵 DLC | `djzc444_pd:dlc/enable`, `disable` |
 | `3` | 打开 DLC 开关与欢迎菜单 | `djzc444_pd:dlc/menu` |
 | `4` / `5` | 静音 / 恢复欢迎弹窗 | `djzc444_pd:dlc/mute`, `unmute` |
 | `6` | 打开测试假人刷怪蛋菜单 | `djzc444_pd:dummy/menu` |
 | `7`–`10`, `14` | 发放无甲 / 轻甲 / 中甲 / 重甲 / 标准20HP 假人刷怪蛋 | `djzc444_pd:dummy/spawn_*` |
-| `11` / `12` | 治愈 / 清理全部假人 | `djzc444_pd:dummy/heal_all`, `clear` |
+| `11` / `12` | 治愈 / 清理全部假人（12 已停用，清理由 OP 直接执行函数） | `djzc444_pd:dummy/heal_all`, `clear` |
 | `13` | 一键领取无甲+轻+中+重四档假人刷怪蛋 | `djzc444_pd:dummy/spawn_trio` |
-| `15` / `16` / `17` | 一键清理载具 / 炮台 / 全部部署物 | `djzc444_pd:admin/clear_*` |
+| 已停用 `15` / `16` / `17` | OP 直接执行函数一键清理载具 / 炮台 / 全部部署物 | `djzc444_pd:admin/clear_*` |
 | `18` | 打开「极地潜兵管理专区」主面板 | `djzc444_pd:admin/op_panel` |
 | `20` | 打开 Debug 快速装备库 | `djzc444_pd:admin/debug_gear` |
 | `21`–`35` | Debug 一键领取对应战备/装备（仅 `debug djzc.option=1`） | `djzc444_pd:admin/give_debug_gear` |
@@ -100,9 +100,9 @@
 
 ## PVE 防守模式（冬季战场）
 
-- 通过 djzc:api 的 map_selection_label_api、map_selection_body_api 与管理员专区挂载。djzc444_pd.pve_ui 为 trigger，1 选图启用，2 停用，11 至 20 选择难度，30 打开难度设置。原 40 至 49 不再允许普通玩家直接触发。管理员使用 /function djzc444_pd:dialog/pve_eggs_dialog，pve/admin_egg 参数 id 为 41 至 47 单发、48 全套、49 清场。
+- 通过 djzc:api 的 map_selection_label_api、map_selection_body_api 与管理员专区挂载。djzc444_pd.pve_ui 仅保留 30 打开难度设置。玩家直接执行 /function djzc444_pd:pve/ui {id:1} 选图启用，id 为 2 停用，3 停用后选图，11 至 20 设置难度。上述写操作要求原版 /function 权限。原 40 至 49 不再允许普通玩家直接触发。管理员使用 /function djzc444_pd:dialog/pve_eggs_dialog，pve/admin_egg 参数 id 为 41 至 47 单发、48 全套、49 清场。
 - djzc444_pd.pve 存储 #enabled、#running、#diff、#wave、#wave_state、#duration、#wave_rem（剩余秒数）、#batch、#hp_mult、#rest 等。#C1 至 #D3 按半秒采样，8 次激活，争夺暂停，无进攻方每次减 1。djzc444_pd.pve_calc 为临时计算。djzc444_pd.pve_lx 记录路线 0 正面、1 北、2 南，pve_lz 记录目标 X，pve_stuck 为绕路剩余秒数，均使用 djzc444_pd 前缀。
-- djzc444_pd:pve storage 存储 ui、bar、mob_hp、spawn_pool、cur_sp、dest、target、cell 和 chunks。冬季战场对局期间最多增加 227 个进攻走廊区块的强加载，仅释放本局添加的区块。BossBar 为 djzc444_pd:pve_wave。高难度 8 至 10 波间无休，所有难度共用 1024 只 PVE 怪物的存活上限，重甲与刷怪蛋计入总数。每批为 #batch 乘以非旁观 CT 人数除以 4 后向上取整的组数，零人不增援。满员跳过，不累计欠额。djzc444_pd.pve_calc 中 #players、#groups、#four、#admitted 分别为人数、组数、除数和刷怪蛋初始化时已接纳的数量。A 点前线池通过 cur_sp.exit 从南侧出口增援。
+- djzc444_pd:pve storage 存储 ui、bar、mob_hp、spawn_pool、cur_sp、dest、target、cell 和 chunks。冬季战场对局期间最多增加 255 个进攻走廊区块的强加载，仅释放本局添加的区块。BossBar 为 djzc444_pd:pve_wave。高难度 8 至 10 波间无休，所有难度共用 1024 只 PVE 怪物的存活上限，重甲与刷怪蛋计入总数。每批为 #batch 乘以非旁观 CT 人数除以 4 后向上取整的组数，零人不增援。满员跳过，不累计欠额。djzc444_pd.pve_calc 中 #players、#groups、#four、#admitted 分别为人数、组数、除数和刷怪蛋初始化时已接纳的数量。A 点前线池通过 cur_sp.exit 从南侧出口增援。
 - pd_pve_mob、pd_pve_new 标记敌军和待初始化实体。兵种后缀为 assault、sanlian、berserk、witch、evoker、heavy、captain，分组为 pd_pve_capper、pd_pve_hunter。pd_pve_goal 标记路线实体，另有 pd_pve_center、pd_pve_north、pd_pve_south。pd_pve_bait 仅用于清理旧版本。
 - A/B 在 0 可占，1 或 -1 已失守。C/D 在 1 可占，-1 已失守。B+ 或 C+ 为 1 时分别开放 C、D 启动器。沿用宿主 starter_x、x_occupy_by_t 和倒计时结算。
 
@@ -111,4 +111,12 @@
 
 ### 1226 mapfix 选兵与传送兼容
 
-仅在冬季战场 PVE 启用时处理宿主未消费的 CT 请求。djzc.type_choose 的 1 至 8 复用宿主 choose 函数，9 进入潜兵整备。djzc.tp 的 1、2 分别选择最近和随机的非旁观队友，3 至 20 复用宿主对应的 tp 函数与 djzc:map 坐标，21 为潜兵空降。整备区判定仅检查请求者，保留宿主对普通兵种和传送的创造、调试例外。无效区域的请求立即重置，避免复活时意外执行。PVE 选图同步开启宿主扩展 API。手持呼叫器不再取消 PVE 整备。
+只要加载本数据包，PVP、PVE 和 DLC 功能关闭时都会逐人处理宿主未消费的原版请求。T 与 CT 分别使用各自的板载兵坐标和队友范围。潜兵专属 9 号选兵、21 号传送仅在 DLC 启用时处理。djzc.type_choose 的 1 至 8 复用宿主 choose 函数，9 进入潜兵整备。djzc.tp 的 1、2 分别选择最近和随机的非旁观队友，3 至 20 复用宿主对应的 tp 函数与 djzc:map 坐标，21 为潜兵空降。整备区判定仅检查请求者，保留宿主对普通兵种和传送的创造、调试例外。无效区域的请求立即重置，避免复活时意外执行。PVE 选图同步开启宿主扩展 API。手持呼叫器不再取消 PVE 整备。
+
+### PVE 对局隔离与战线推进
+
+- 进入 PVE 后由 djzc:api 的 map_selection_api 挂接 djzc444_pd:dialog/pve_maps。原入口暂存于 djzc444_pd:pve 的 prior_map。pve/ui 的 id 为 2 时退出，为 3 时退出并打开原地图列表。结算自动退出，恢复先前入口。#round_v2 djzc444_pd.pve 用于一次性清除旧版大厅残留开关。
+- djzc444_pd:pve_kill 监听玩家击杀 pd_pve_mob，奖励函数立即撤回进度。仅正式防守局 CT 击杀调用 djzc444:score/kill_normal，计入 djzc.score 和 djzc.count_kill。djzc444_pd.pve_msg 为击杀提示剩余 tick。时间条复用 djzc_game:time，波次条同时显示 djzc.time 的分和秒。
+- A、B 失守后分别替换 T1、T2 出生点，C 失守后增援集中从 C 出发。djzc444_pd.pve_x 和 djzc444_pd.pve_z 保存进度采样坐标，djzc444_pd.pve_idle 记录连续滞留秒数。远离战斗时尝试侧向绕行，pd_pve_waypoint 仅为瞬时导航标记。
+
+- 堡垒和解放者的交互记录按点击者当前坐骑与 mech_id 校验，空座清除记录。AC-8 以点击者 uid 核对 owner，移除旧临时标签 pd_has_ac_ctrl_tmp。堡垒左键主炮，右键同轴机枪。

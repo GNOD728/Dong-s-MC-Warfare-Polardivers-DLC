@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "nbt": "{Tags:[\"pd_pve_mob\"]}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "djzc444_pd:pve/kill_credit"
+  }
+}

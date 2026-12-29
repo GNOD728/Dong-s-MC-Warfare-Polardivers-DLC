@@ -1,6 +1,6 @@
 execute unless data storage djzc:api addon_registered.djzc444_pd run function djzc444_pd:api/register
-execute as @a[scores={djzc444_pd.dlc=1}] run function djzc444_pd:dlc/enable
-execute as @a[scores={djzc444_pd.dlc=2}] run function djzc444_pd:dlc/disable
+scoreboard players reset @a[scores={djzc444_pd.dlc=1}] djzc444_pd.dlc
+scoreboard players reset @a[scores={djzc444_pd.dlc=2}] djzc444_pd.dlc
 execute as @a[scores={djzc444_pd.dlc=3}] run function djzc444_pd:dlc/menu
 execute as @a[scores={djzc444_pd.dlc=4}] run function djzc444_pd:dlc/mute
 execute as @a[scores={djzc444_pd.dlc=5}] run function djzc444_pd:dlc/unmute
@@ -10,12 +10,12 @@ execute as @a[scores={djzc444_pd.dlc=8}] at @s run function djzc444_pd:dummy/spa
 execute as @a[scores={djzc444_pd.dlc=9}] at @s run function djzc444_pd:dummy/spawn_netherite
 execute as @a[scores={djzc444_pd.dlc=10}] at @s run function djzc444_pd:dummy/spawn_iron20
 execute as @a[scores={djzc444_pd.dlc=11}] run function djzc444_pd:dummy/heal_all
-execute as @a[scores={djzc444_pd.dlc=12}] run function djzc444_pd:dummy/clear
+scoreboard players reset @a[scores={djzc444_pd.dlc=12}] djzc444_pd.dlc
 execute as @a[scores={djzc444_pd.dlc=13}] at @s run function djzc444_pd:dummy/spawn_trio
 execute as @a[scores={djzc444_pd.dlc=14}] at @s run function djzc444_pd:dummy/spawn_light
-execute as @a[scores={djzc444_pd.dlc=15}] run function djzc444_pd:admin/clear_vehicles
-execute as @a[scores={djzc444_pd.dlc=16}] run function djzc444_pd:admin/clear_sentries
-execute as @a[scores={djzc444_pd.dlc=17}] run function djzc444_pd:admin/clear_all_deployables
+scoreboard players reset @a[scores={djzc444_pd.dlc=15}] djzc444_pd.dlc
+scoreboard players reset @a[scores={djzc444_pd.dlc=16}] djzc444_pd.dlc
+scoreboard players reset @a[scores={djzc444_pd.dlc=17}] djzc444_pd.dlc
 execute as @a[scores={djzc444_pd.dlc=18}] run function djzc444_pd:admin/op_panel
 execute as @a[scores={djzc444_pd.dlc=20}] run function djzc444_pd:admin/debug_gear
 execute as @a[scores={djzc444_pd.dlc=21..38}] run function djzc444_pd:admin/give_debug_gear
@@ -26,7 +26,12 @@ scoreboard players enable @a djzc444_pd.dlc
 execute as @e[type=husk,tag=pd_dummy_init] at @s run function djzc444_pd:dummy/init_spawned
 execute as @e[type=husk,tag=pd_dummy,tag=!pd_dummy_init] at @s run function djzc444_pd:dummy/tick
 function djzc444_pd:pve/tick
+# 1226 宿主会因其他玩家在地表而跳过所有人的请求。只处理未被消费的原版编号。
+execute as @a[scores={djzc.type_choose=1..8}] at @s run function djzc444_pd:pve/choose
+execute as @a[scores={djzc.tp=1..20}] at @s run function djzc444_pd:pve/travel
 execute unless score #enabled djzc444_pd.dlc matches 1 run return 0
+execute unless score debug djzc.option matches 1 as @a[scores={djzc.type_choose=9},predicate=!djzc444:height_under40] at @s run function djzc444_pd:pve/deny_choose
+execute unless score debug djzc.option matches 1 as @a[scores={djzc.tp=21},predicate=!djzc444:height_under40] at @s run function djzc444_pd:pve/deny_travel
 execute if score debug djzc.option matches 0 as @a[predicate=djzc444:height_under40,scores={djzc.type_choose=9}] at @s run function djzc444_pd:class/open_loadout
 execute if score debug djzc.option matches 1 as @a[scores={djzc.type_choose=9}] at @s run function djzc444_pd:class/open_loadout
 execute as @a[tag=pd_editing,scores={djzc.tp=1..}] run tag @s remove pd_editing
@@ -134,3 +139,7 @@ execute as @a[tag=pd_pelican_bailout] if predicate djzc444_pd:on_ground run adva
 execute as @a[tag=pd_pelican_bailout] if predicate djzc444_pd:on_ground run tag @s remove pd_pelican_bailout
 scoreboard players add #clock djzc444_pd.tick20 1
 execute if score #clock djzc444_pd.tick20 matches 20.. run scoreboard players set #clock djzc444_pd.tick20 0
+
+# 放在武器 HUD 后面，击杀后短时显示分数
+execute if score #running djzc444_pd.pve matches 1 as @a[scores={djzc444_pd.pve_msg=1..}] run title @s actionbar [{text:"击杀 +",color:"green"},{score:{name:"#kill",objective:"djzc.option"}},{text:"  ·  本局得分 ",color:"gold"},{score:{name:"@s",objective:"djzc.score"}}]
+scoreboard players remove @a[scores={djzc444_pd.pve_msg=1..}] djzc444_pd.pve_msg 1

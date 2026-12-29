@@ -9,8 +9,6 @@ execute if entity @s[tag=pd_in_mech] run return 0
 
 # 确保该玩家拥有专属交互捕获体
 tag @s remove pd_has_ac_ctrl
-execute as @e[type=interaction,tag=pd_ac_ctrl] if score @s djzc444_pd.owner = #ac_uid djzc444_pd.uid run tag @a[scores={djzc444_pd.uid=1..},tag=pd_diver] add pd_has_ac_ctrl_tmp
-tag @a remove pd_has_ac_ctrl_tmp
 tag @s add pd_ac_owner_cur
 execute as @e[type=interaction,tag=pd_ac_ctrl] if score @s djzc444_pd.owner = #ac_uid djzc444_pd.uid run tag @a[tag=pd_ac_owner_cur,limit=1] add pd_has_ac_ctrl
 execute if entity @s[tag=!pd_has_ac_ctrl] anchored eyes positioned ^ ^ ^1.5 run summon minecraft:interaction ~ ~-0.4 ~ {Tags:["pd_ac_ctrl","pd_ac_ctrl_new"],width:0.8f,height:0.8f,response:0b}
@@ -23,9 +21,9 @@ execute anchored eyes positioned ^ ^ ^1.5 as @e[type=interaction,tag=pd_ac_ctrl]
 # 检测左键 (attack → 切换 穿甲高爆/高射空爆) 与右键 (interaction → 开火)
 tag @s remove pd_ac_ltrig
 tag @s remove pd_ac_rtrig
-execute as @e[type=interaction,tag=pd_ac_ctrl] if score @s djzc444_pd.owner = #ac_uid djzc444_pd.uid if data entity @s attack run tag @a[tag=pd_ac_owner_cur,limit=1] add pd_ac_ltrig
+execute as @e[type=interaction,tag=pd_ac_ctrl] if score @s djzc444_pd.owner = #ac_uid djzc444_pd.uid if data entity @s attack on attacker if entity @s[type=player,tag=pd_ac_owner_cur] if score @s djzc444_pd.uid = #ac_uid djzc444_pd.uid run tag @s add pd_ac_ltrig
 execute as @e[type=interaction,tag=pd_ac_ctrl] if score @s djzc444_pd.owner = #ac_uid djzc444_pd.uid if data entity @s attack run data remove entity @s attack
-execute as @e[type=interaction,tag=pd_ac_ctrl] if score @s djzc444_pd.owner = #ac_uid djzc444_pd.uid if data entity @s interaction run tag @a[tag=pd_ac_owner_cur,limit=1] add pd_ac_rtrig
+execute as @e[type=interaction,tag=pd_ac_ctrl] if score @s djzc444_pd.owner = #ac_uid djzc444_pd.uid if data entity @s interaction on target if entity @s[type=player,tag=pd_ac_owner_cur] if score @s djzc444_pd.uid = #ac_uid djzc444_pd.uid run tag @s add pd_ac_rtrig
 execute as @e[type=interaction,tag=pd_ac_ctrl] if score @s djzc444_pd.owner = #ac_uid djzc444_pd.uid if data entity @s interaction run data remove entity @s interaction
 
 execute if entity @s[tag=pd_ac_ltrig] run function djzc444_pd:stratagem/entries/ac8_autocannon/toggle_mode
