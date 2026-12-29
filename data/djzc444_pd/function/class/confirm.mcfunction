@@ -107,6 +107,8 @@ function djzc444_pd:weapon/give_stim
 give @s minecraft:golden_carrot 32
 function djzc444_pd:weapon/give_caller
 function djzc444:weapon/books_all
+# 触发冬战 1.0.7.2-1226/1229 官方切兵种钩子（兼容「人手一把191」开关与卧姿/弹头安全清理）
+function #djzc999:on_class_change
 function djzc444_pd:stratagem/hud/ensure
 function djzc444_pd:stratagem/hud/refresh
 tellraw @s {text:"▌ 极地潜兵已整备，请选择传送点。",color:"gold"}

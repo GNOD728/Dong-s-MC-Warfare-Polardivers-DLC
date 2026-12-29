@@ -6,6 +6,14 @@ scoreboard players set @s djzc444_pd.drop_invul 0
 attribute @s minecraft:fall_damage_multiplier base set 1.0
 attribute @s minecraft:jump_strength base set 0.42
 scoreboard players set @s djzc444_pd.lib_burst -1
+scoreboard players set @s djzc444_pd.lib_hold 0
+scoreboard players set @s djzc444_pd.lib_rld 0
+scoreboard players set @s djzc444_pd.scorch_hold 0
+scoreboard players set @s djzc444_pd.scorch_rld 0
+scoreboard players set @s djzc444_pd.scythe_hold 0
+scoreboard players set @s djzc444_pd.dag_hold 0
+scoreboard players set @s djzc444_pd.peace_rld 0
+scoreboard players set @s djzc444_pd.rclick 0
 scoreboard players set @s djzc444_pd.amr_ammo 0
 scoreboard players set @s djzc444_pd.amr_cd 0
 
