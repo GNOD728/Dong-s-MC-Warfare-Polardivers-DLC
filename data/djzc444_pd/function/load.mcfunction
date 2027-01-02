@@ -78,7 +78,7 @@ scoreboard objectives add djzc444_pd.hp_max dummy
 scoreboard players add #enabled djzc444_pd.dlc 0
 scoreboard players add #next_uid djzc444_pd.uid 0
 scoreboard players add #clock djzc444_pd.tick20 0
-tellraw @a [{text:"▌ 极地潜兵  ",color:"gold"},{text:"1.0.7.2-1229-Alpha2.1 已加载 · 已适配冬季战场 v1.0.7.2-1229 官方 API（扩展模式下生效）",color:"yellow"}]
+tellraw @a [{text:"▌ 极地潜兵  ",color:"gold"},{text:"1.0.7.2-RC1-Alpha2.1 已加载 · 已适配冬季战场 v1.0.7.2-RC1 官方 API（扩展模式下生效）",color:"yellow"}]
 execute as @a[tag=!pd_no_prompt] run function djzc444_pd:dlc/menu
 function djzc444_pd:stratagem/load
 function djzc444_pd:pve/load
