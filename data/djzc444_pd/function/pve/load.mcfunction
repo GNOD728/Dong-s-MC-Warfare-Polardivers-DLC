@@ -47,3 +47,9 @@ scoreboard objectives add djzc444_pd.pve_msg dummy
 scoreboard objectives add djzc444_pd.pve_x dummy
 scoreboard objectives add djzc444_pd.pve_z dummy
 scoreboard objectives add djzc444_pd.pve_idle dummy
+
+scoreboard players add #bots djzc444_pd.pve 0
+
+scoreboard objectives add djzc444_pd.bot_x dummy
+scoreboard objectives add djzc444_pd.bot_z dummy
+scoreboard objectives add djzc444_pd.bot_phase dummy

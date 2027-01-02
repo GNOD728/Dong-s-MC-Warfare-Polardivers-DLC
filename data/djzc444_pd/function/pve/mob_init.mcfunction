@@ -36,6 +36,7 @@ execute if entity @s[tag=pd_pve_captain] run attribute @s minecraft:armor_toughn
 execute if entity @s[tag=pd_pve_captain] run attribute @s minecraft:attack_damage base set 14.0
 execute if entity @s[tag=pd_pve_captain] run data modify entity @s Glowing set value 1b
 
+execute if entity @s[tag=pd_bot] run function djzc444_pd:pve/bot/stats
 # 2) 按当前难度倍率 #hp_mult（80~110）缩放最大生命值
 execute unless score #hp_mult djzc444_pd.pve matches 1.. run scoreboard players set #hp_mult djzc444_pd.pve 115
 scoreboard players operation #base_hp djzc444_pd.pve_calc *= #hp_mult djzc444_pd.pve
@@ -73,6 +74,7 @@ execute if entity @s[tag=pd_pve_witch] run tag @s remove pd_pve_capper
 
 execute store result score @s djzc444_pd.pve_x run data get entity @s Pos[0] 1
 execute store result score @s djzc444_pd.pve_z run data get entity @s Pos[2] 1
-function djzc444_pd:pve/mob_speed
+execute unless entity @s[tag=pd_bot] run function djzc444_pd:pve/mob_speed
+execute if entity @s[tag=pd_bot] run function djzc444_pd:pve/bot/setup
 particle minecraft:angry_villager ~ ~1.5 ~ 0.4 0.4 0.4 0.05 6 force
 tag @s remove pd_pve_new

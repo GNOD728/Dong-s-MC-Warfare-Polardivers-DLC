@@ -1,3 +1,8 @@
+scoreboard players set #spawn_ok djzc444_pd.pve_calc 0
+execute if score #bots djzc444_pd.pve matches 1 if entity @e[tag=pd_bot_deploy,team=T] store result score #drop djzc444_pd.pve_calc run random value 1..12
+execute if score #bots djzc444_pd.pve matches 1 if score #drop djzc444_pd.pve_calc matches 1 as @e[tag=pd_bot_deploy,team=T,limit=1,sort=random] at @s unless entity @a[team=CT,distance=..12] run function djzc444_pd:pve/bot/deploy
+execute if score #bots djzc444_pd.pve matches 1 if score #spawn_ok djzc444_pd.pve_calc matches 1 run return 1
+execute if score #bots djzc444_pd.pve matches 1 run return run function djzc444_pd:pve/bot/roll
 execute store result score #tmp_r djzc444_pd.pve_calc run random value 0..99
 # 1=掠夺突击兵 2=三连火力手 3=斧刃狂战士 4=毒药支援兵 5=唤魔精英 6=重甲劫掠兽 7=袭击队长
 scoreboard players set #mtype djzc444_pd.pve_calc 1

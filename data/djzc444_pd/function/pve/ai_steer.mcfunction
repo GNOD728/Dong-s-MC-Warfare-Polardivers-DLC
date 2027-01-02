@@ -13,6 +13,8 @@ execute as @e[type=marker,tag=pd_pve_center] at @s run function djzc444_pd:pve/f
 execute unless score A djzc.gameflow matches 0 run function djzc444_pd:pve/rally with storage djzc:map tp_a
 execute unless score B djzc.gameflow matches 0 run function djzc444_pd:pve/rally with storage djzc:map tp_b
 execute if score C djzc.gameflow matches -1 run function djzc444_pd:pve/rally with storage djzc:map tp_c
-execute as @e[tag=pd_pve_mob,team=T] at @s run function djzc444_pd:pve/ai_steer_to
+execute as @e[tag=pd_pve_mob,team=T,tag=!pd_bot_air,tag=!pd_bot_giant] at @s run function djzc444_pd:pve/ai_steer_to
 
 execute as @e[type=pillager,tag=pd_pve_mob,team=T] at @s run function djzc444_pd:pve/ranged
+
+execute as @e[tag=pd_bot,team=T] at @s run function djzc444_pd:pve/bot/act

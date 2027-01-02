@@ -11,6 +11,7 @@ $dialog show @s {\
   {label:{text:"快速获取潜兵战备/装备 (Debug)",color:"aqua",bold:true},tooltip:{text:"仅 Debug 模式可用：一键直接领取全部 13 项战备与潜兵标配装备，无需搓招",color:"aqua"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 20"}},\
   {label:{text:"一键领取潜兵标配 (Debug)",color:"gold"},tooltip:{text:"仅 Debug 模式可用：一键补齐解放者+4治疗针+32金胡萝卜+呼叫器",color:"gold"},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 32"}},\
   {label:{text:"数值测试假人刷怪蛋面板",color:"yellow",bold:true},action:{type:"run_command",command:"trigger djzc444_pd.dlc set 6"}},\
+  {label:{text:"机器人测试部署",color:"red"},action:{type:"run_command",command:"function djzc444_pd:pve/bot/menu"}},\
   {label:{text:"PVE 袭击怪物刷怪蛋面板",color:"red",bold:true},tooltip:{text:"领取 7 种 PVE 强化袭击势力刷怪蛋，并支持一键清场",color:"red"},action:{type:"run_command",command:"function djzc444_pd:dialog/pve_eggs_dialog"}},\
   {label:{text:"清除全部测试假人",color:"red"},action:{type:"run_command",command:"function djzc444_pd:dummy/clear"}},\
   {label:{text:"一键清理所有载具",color:"aqua"},action:{type:"run_command",command:"function djzc444_pd:admin/clear_vehicles"}},\

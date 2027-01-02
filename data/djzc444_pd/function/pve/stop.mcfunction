@@ -3,6 +3,7 @@ kill @e[tag=pd_pve_projectile]
 scoreboard players set #running djzc444_pd.pve 0
 scoreboard players set #wave_state djzc444_pd.pve 0
 scoreboard players set #wave_rem djzc444_pd.pve 0
+kill @e[tag=pd_bot_skin]
 kill @e[tag=pd_pve_mob]
 function djzc444_pd:pve/bait_sync
 bossbar set djzc444_pd:pve_wave visible false

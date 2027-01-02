@@ -100,7 +100,7 @@
 
 ## PVE 防守模式（冬季战场）
 
-- 通过 djzc:api 的 map_selection_label_api、map_selection_body_api 与管理员专区挂载。djzc444_pd.pve_ui 仅保留 30 打开难度设置。玩家直接执行 /function djzc444_pd:pve/ui {id:1} 选图启用，id 为 2 停用，3 停用后选图，11 至 20 设置难度。上述写操作要求原版 /function 权限。原 40 至 49 不再允许普通玩家直接触发。管理员使用 /function djzc444_pd:dialog/pve_eggs_dialog，pve/admin_egg 参数 id 为 41 至 47 单发、48 全套、49 清场。
+- 通过 djzc:api 的 map_selection_label_api、map_selection_body_api 与管理员专区挂载。djzc444_pd.pve_ui 仅保留 30 打开难度设置。玩家直接执行 /function djzc444_pd:pve/ui {id:1} 打开敌军选择，id 为 2 停用，3 停用后选图，4 启用机器人，5 启用劫掠者，11 至 20 设置难度。上述写操作要求原版 /function 权限。原 40 至 49 不再允许普通玩家直接触发。管理员使用 /function djzc444_pd:dialog/pve_eggs_dialog，pve/admin_egg 参数 id 为 41 至 47 单发、48 全套、49 清场。
 - djzc444_pd.pve 存储 #enabled、#running、#diff、#wave、#wave_state、#duration、#wave_rem（剩余秒数）、#batch、#hp_mult、#rest 等。#C1 至 #D3 按半秒采样，8 次激活，争夺暂停，无进攻方每次减 1。djzc444_pd.pve_calc 为临时计算。djzc444_pd.pve_lx 记录路线 0 正面、1 北、2 南，pve_lz 记录目标 X，pve_stuck 为绕路剩余秒数，均使用 djzc444_pd 前缀。
 - djzc444_pd:pve storage 存储 ui、bar、mob_hp、spawn_pool、cur_sp、dest、target、cell 和 chunks。冬季战场对局期间最多增加 255 个进攻走廊区块的强加载，仅释放本局添加的区块。BossBar 为 djzc444_pd:pve_wave。高难度 8 至 10 波间无休，所有难度共用 1024 只 PVE 怪物的存活上限，重甲与刷怪蛋计入总数。每批为 #batch 乘以非旁观 CT 人数除以 4 后向上取整的组数，零人不增援。满员跳过，不累计欠额。djzc444_pd.pve_calc 中 #players、#groups、#four、#admitted 分别为人数、组数、除数和刷怪蛋初始化时已接纳的数量。A 点前线池通过 cur_sp.exit 从南侧出口增援。
 - pd_pve_mob、pd_pve_new 标记敌军和待初始化实体。兵种后缀为 assault、sanlian、berserk、witch、evoker、heavy、captain，分组为 pd_pve_capper、pd_pve_hunter。pd_pve_goal 标记路线实体，另有 pd_pve_center、pd_pve_north、pd_pve_south。pd_pve_bait 仅用于清理旧版本。
@@ -120,3 +120,15 @@
 - A、B 失守后分别替换 T1、T2 出生点，C 失守后增援集中从 C 出发。djzc444_pd.pve_x 和 djzc444_pd.pve_z 保存进度采样坐标，djzc444_pd.pve_idle 记录连续滞留秒数。远离战斗时尝试侧向绕行，pd_pve_waypoint 仅为瞬时导航标记。
 
 - 堡垒和解放者的交互记录按点击者当前坐骑与 mech_id 校验，空座清除记录。AC-8 以点击者 uid 核对 owner，移除旧临时标签 pd_has_ac_ctrl_tmp。堡垒左键主炮，右键同轴机枪。
+
+## 1229-preview 机械军团
+
+- OP 通过地图选择进入 djzc444_pd:dialog/pve_enemy，先选敌军再选难度。对局中锁定敌军，难度修改仅影响新兵。#bots djzc444_pd.pve 持久记录选择，0 劫掠者，1 机器人。地图入口 id 1 不再直接启动。pve_ui 的 30 仅查看难度。
+- djzc444_pd:pve/bot/menu 是管理员测试面板，bot/test 接收 unit 字符串，编号与 docs/机器人配平.md 的 ID 一致。每个单位复用 pd_pve_mob、T 队、击杀和 1024 上限。测试结束用 /function djzc444_pd:pve/admin_egg {id:49}，会清除双方阵营的所有 PVE 敌军。
+- 新标签 pd_bot、pd_bot_fresh、pd_bot_skin、pd_bot_<兵种 ID>、pd_bot_<技能>。技能为 rifle、melee、rapid、rocket、deploy、flame、air、ground。ground 复用宿主 GF，air 复用 AF，空中单位不占点、不压启动器。展示部件为载体乘客，每 5 tick 更新近处动画，每 20 tick 回收孤儿。伤害和归属只看载体。重甲由 armor 达到 17 进入原有反装甲检测。
+- djzc444_pd.pve_calc 新增临时分数 #skin_clock、#mounted、#pick、#cal、#drop。djzc444_pd:pve 新增 yaw、level、enemy、ui.enemy、ui.level、bar.enemy、bar.level。波次增援按 1/12 概率尝试改由统帅、运输舰或移动工厂部署一名装甲兵或蹂躏者，失败回退正常出怪，不增加总预算。
+- 当前分支适配冬季战场 1.0.7.2-RC1，1229-preview 为早期测试环境。原版选兵、传送已按玩家判断，保留仅处理未消费请求的旧版兼容逻辑。未覆盖宿主文件。
+
+### 机械军团部件动画与出场限制
+
+djzc444_pd.bot_x、djzc444_pd.bot_z 记录坐标乘 16，djzc444_pd.bot_phase 记录步态 0 至 4。djzc444_pd.pve_calc 临时分数 #sweep、#move、#xNow、#zNow 用于清理和位移采样，#rate、#carry、#tanks 用于出场预算与限制。pd_joint_<部件> 标记每个展示乘客，pd_stride_0、pd_stride_1 交替，pd_recoil、pd_kick、pd_held 控制后坐和回弹。djzc444_pd:firing 是射击减速修饰器。pd_bot_tank、pd_bot_giant 用于波次数量控制，测试菜单可单独部署。部件使用原版方块物品，custom_model_data.strings[0] 为 pd_<兵种>_<部件>，custom_data 保存 idle、ahead、back 三个姿态。机械材质包可选，按字符串替换模型，未匹配物品回落到原版。

@@ -1,3 +1,7 @@
+scoreboard players add #skin_clock djzc444_pd.pve_calc 1
+execute if score #skin_clock djzc444_pd.pve_calc matches 5.. run function djzc444_pd:pve/bot/render
+execute if score #running djzc444_pd.pve matches 1 as @e[tag=pd_bot_giant] at @s run function djzc444_pd:pve/bot/advance
+execute as @e[tag=pd_bot_air] at @s run function djzc444_pd:pve/bot/fly
 # 极地潜兵 PVE 防守模式每 tick 驱动（处理 trigger UI + 刷怪蛋初始化 + 对局启停 + 占点）
 execute as @a[scores={djzc444_pd.pve_ui=..-1}] run scoreboard players reset @s djzc444_pd.pve_ui
 execute as @a[scores={djzc444_pd.pve_ui=30}] at @s run function djzc444_pd:dialog/pve_difficulty
